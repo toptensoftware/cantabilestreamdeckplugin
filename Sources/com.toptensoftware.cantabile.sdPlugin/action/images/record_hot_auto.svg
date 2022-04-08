@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="19.049999mm"
+   height="19.049999mm"
+   viewBox="0 0 19.049999 19.049999"
+   version="1.1"
+   id="svg19813"
+   inkscape:version="1.1.1 (3bf5ae0d25, 2021-09-20)"
+   sodipodi:docname="record_hot_auto.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview19815"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:document-units="mm"
+     showgrid="false"
+     fit-margin-top="0"
+     fit-margin-left="0"
+     fit-margin-right="0"
+     fit-margin-bottom="0"
+     inkscape:zoom="5.1241863"
+     inkscape:cx="-20.783788"
+     inkscape:cy="40.006352"
+     inkscape:window-width="1920"
+     inkscape:window-height="1018"
+     inkscape:window-x="-1926"
+     inkscape:window-y="428"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1"
+     showguides="false" />
+  <defs
+     id="defs19810" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-79.285851,-80.52504)">
+    <rect
+       style="fill:#000000;stroke:none;stroke-width:440.514;stop-color:#000000"
+       id="background"
+       width="19.049999"
+       height="19.049999"
+       x="79.285851"
+       y="80.52504" />
+    <circle
+       style="fill:#990000;fill-opacity:1;stroke:#ff0000;stroke-width:0.489818;stop-color:#000000"
+       id="path849"
+       cx="88.810852"
+       cy="90.050041"
+       r="5.9530001" />
+    <circle
+       style="fill:none;fill-opacity:1;stroke:#00e100;stroke-width:1.1757;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;stop-color:#000000"
+       id="circle8751"
+       cx="88.810852"
+       cy="90.050041"
+       r="7.7190166" />
+  </g>
+</svg>

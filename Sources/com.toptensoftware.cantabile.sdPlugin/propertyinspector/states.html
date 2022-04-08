@@ -1,0 +1,63 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <title>com.toptensoftware.cantabile PI</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../common/css/sdpi.css">
+</head>
+
+<body>
+    <div class="sdpi-wrapper hidden">
+
+        <div type="select" class="sdpi-item">
+            <div class="sdpi-item-label">Action</div>
+            <select class="sdpi-item-value select" data-setting="action">
+                <option value="next">Next State (Instant)</option>
+                <option value="prev">Previous State (Instant)</option>
+                <option value="nextDelayed">Next State (Delayed)</option>
+                <option value="prevDelayed">Previous State (Delayed)</option>
+                <option value="nextPage">Next Page</option>
+                <option value="prevPage">Previous Page</option>
+                <option value="loadByIndex">Load State By Index</option>
+            </select>
+        </div>
+
+        <div class="sdpi-item" data-show='currentSettings.action == "loadByIndex"'>
+            <div class="sdpi-item-label">State Index:</div>
+            <input class="sdpi-item-value" type="number" data-setting="index" >
+        </div>
+
+        <div class="sdpi-item" data-show='currentSettings.action == "nextPage"'>
+            <div class="sdpi-item-label">Page Size</div>
+            <input class="sdpi-item-value" type="number" data-setting="pageSize" >
+        </div>
+
+        <div class="sdpi-item" data-show='currentSettings.action.endsWith("Page")'>
+            <div class="sdpi-item-label">Horz. Arrow</div>
+            <div class="sdpi-item-value">
+                <div class="sdpi-item-child">
+                    <input id="horizontalArrows" type="checkbox" data-setting='horizontalArrows' >
+                    <label for="horizontalArrows" class="sdpi-item-label"><span></span></label>
+                </div>
+            </div>
+        </div>
+
+        <div type="color" class="sdpi-item" >
+            <div class="sdpi-item-label">Back Color</div>
+            <input type="color" class="sdpi-item-value" value="#000000" data-setting="backColor" >
+        </div>
+
+        <div type="color" class="sdpi-item" >
+            <div class="sdpi-item-label">Fore Color</div>
+            <input type="color" class="sdpi-item-value" value="#000000" data-setting="foreColor" >
+        </div>
+
+    </div>
+
+    <script src="../common/common.js"></script>
+    <script src="pi.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,137 @@
+{
+    "Actions": [
+        {
+            "Icon": "action/images/actionAppControl",
+            "Name": "Application Control",
+            "PropertyInspectorPath": "propertyinspector/appControl.html",
+            "States": 
+            [
+                {
+                    "Image": "action/images/blank"
+                }
+            ],
+            "SupportedInMultiActions": true,
+            "Tooltip": "Live Mode, All Sounds Off and Continue buttons",
+            "UUID": "com.toptensoftware.cantabile.appcontrol"
+        },
+        {
+            "Icon": "action/images/actionMetronome",
+            "Name": "Metronome",
+            "PropertyInspectorPath": "propertyinspector/metronome.html",
+            "States": 
+            [
+                {
+                    "Image": "action/images/blank"
+                }
+            ],
+            "SupportedInMultiActions": true,
+            "Tooltip": "Metronome Tempo, Time Signature and Volume Controls",
+            "UUID": "com.toptensoftware.cantabile.metronome"
+        },
+        {
+            "Icon": "action/images/actionRecord",
+            "Name": "Record",
+            "PropertyInspectorPath": "propertyinspector/record.html",
+            "States": 
+            [
+                {
+                    "Image": "action/images/blank"
+                }
+            ],
+            "SupportedInMultiActions": true,
+            "Tooltip": "Record and Auto-Record Controls",
+            "UUID": "com.toptensoftware.cantabile.record"
+        },
+        {
+            "Icon": "action/images/actionShowNotes",
+            "Name": "Show Notes",
+            "PropertyInspectorPath": "propertyinspector/showNotes.html",
+            "States": 
+            [
+                {
+                    "Image": "action/images/blank"
+                }
+            ],
+            "SupportedInMultiActions": true,
+            "Tooltip": "Buttons for scrolling show notes",
+            "UUID": "com.toptensoftware.cantabile.shownotes"
+        },
+        {
+            "Icon": "action/images/actionStates",
+            "Name": "States",
+            "PropertyInspectorPath": "propertyinspector/states.html",
+            "States": 
+            [
+                {
+                    "Image": "action/images/blank"
+                }
+            ],
+            "SupportedInMultiActions": false,
+            "Tooltip": "Actions for switching states",
+            "UUID": "com.toptensoftware.cantabile.states"
+        },
+        {
+            "Icon": "action/images/actionStringExpression",
+            "Name": "String Expression",
+            "PropertyInspectorPath": "propertyinspector/stringExpression.html",
+            "States": 
+            [
+                {
+                    "Image": "action/images/blank"
+                }
+            ],
+            "SupportedInMultiActions": false,
+            "Tooltip": "Display Cantabile string expressions",
+            "UUID": "com.toptensoftware.cantabile.stringexpression"
+        },
+        {
+            "Icon": "action/images/actionTempo",
+            "Name": "Tempo",
+            "PropertyInspectorPath": "propertyinspector/tempo.html",
+            "States": 
+            [
+                {
+                    "Image": "action/images/blank",
+                    "TitleAlignment": "bottom"
+                }
+            ],
+            "SupportedInMultiActions": true,
+            "Tooltip": "Show Tempo, Tempo Flasher and Tap Tempo",
+            "UUID": "com.toptensoftware.cantabile.tempo"
+        },
+        {
+            "Icon": "action/images/actionTransport",
+            "Name": "Transport",
+            "PropertyInspectorPath": "propertyinspector/transport.html",
+            "States": 
+            [
+                {
+                    "Image": "action/images/blank"
+                }
+            ],
+            "SupportedInMultiActions": false,
+            "Tooltip": "Master Transport Controls",
+            "UUID": "com.toptensoftware.cantabile.transport"
+        }
+    ],
+    "SDKVersion": 2,
+    "Author": "Topten Software",
+    "CodePath": "index.html",
+    "PropertyInspectorPath": "propertyinspector/index.html",
+    "Description": "Control Cantabile from your Stream Deck",
+    "Name": "Cantabile",
+    "Icon": "pluginIcon",
+    "Category": "Cantabile",
+    "CategoryIcon": "pluginIcon",
+    "URL": "https://www.cantabilesoftware.com/",
+    "Version": "1.0.0",
+    "OS": [
+        {
+            "Platform": "windows",
+            "MinimumVersion": "10"
+        }
+    ],
+    "Software": {
+        "MinimumVersion": "5.0"
+    }
+}

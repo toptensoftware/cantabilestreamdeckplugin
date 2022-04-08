@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="72"
+   height="72"
+   viewBox="0 0 19.049999 19.049999"
+   version="1.1"
+   id="svg19813"
+   inkscape:version="1.1.1 (3bf5ae0d25, 2021-09-20)"
+   sodipodi:docname="metronome_sounds.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview19815"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:document-units="mm"
+     showgrid="false"
+     fit-margin-top="0"
+     fit-margin-left="0"
+     fit-margin-right="0"
+     fit-margin-bottom="0"
+     inkscape:zoom="4"
+     inkscape:cx="3.125"
+     inkscape:cy="22.75"
+     inkscape:window-width="1920"
+     inkscape:window-height="1018"
+     inkscape:window-x="-1926"
+     inkscape:window-y="428"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1"
+     units="px"
+     inkscape:snap-global="false" />
+  <defs
+     id="defs19810" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-79.285851,-80.52504)">
+    <rect
+       style="fill:#000000;stroke:none;stroke-width:440.514;stop-color:#000000"
+       id="background"
+       width="19.050001"
+       height="19.050001"
+       x="79.285851"
+       y="80.52504" />
+    <path
+       id="path54735"
+       style="vector-effect:none;fill:#9c9c9c;fill-opacity:1;stroke:none;stroke-width:0.00284498;stop-color:#000000"
+       d="m 85.263255,84.758576 -2.802404,10.026702 0.560287,0.556429 h 6.164579 l 0.560288,-0.556429 -1.607531,-5.750313 0.845901,-1.343596 0.363447,0.216782 0.575725,-0.616895 -0.498534,-0.299121 0.614967,-0.977062 -0.146019,-0.08878 -0.616252,0.97867 -0.483096,-0.28947 -0.29333,0.786267 0.337073,0.201987 -0.761631,1.208381 -1.132926,-4.053755 z m 0.116439,1.628178 h 1.389654 l 0.800613,3.23172 -1.500233,2.381128 h -2.080526 z m 2.247519,3.461496 0.532627,2.151352 h -1.887354 z" />
+    <path
+       id="path97119"
+       style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#9c9c9c;fill-opacity:1;stroke:none;stroke-width:0.00199979;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
+       d="m 92.412023,85.446423 c 4.139204,1.25712 4.024607,7.64415 -0.04997,8.406822 v 0 l -0.172435,-0.921228 c 3.084579,-0.577366 3.174863,-5.609401 -0.04997,-6.588815 v 0 z m -0.468613,1.874454 c 2.298194,0.697987 2.234819,4.230251 -0.04997,4.657913 v 0 l -0.172433,-0.921229 c 1.29479,-0.242356 1.333853,-2.419624 -0.04997,-2.839904 v 0 z" />
+    <path
+       id="path97301"
+       style="font-variation-settings:normal;vector-effect:none;fill:#ff0000;fill-opacity:1;stroke:none;stroke-width:0.00139157;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000"
+       d="m 91.767823,91.965534 c -0.141049,0.14105 -0.370543,0.140354 -0.512567,-0.0017 -0.142998,-0.142999 -0.14272,-0.371448 -0.0017,-0.512498 l 1.801501,-1.801508 -1.801501,-1.801479 c -0.14105,-0.141016 -0.140284,-0.37053 0.0017,-0.512533 0.142999,-0.142984 0.371448,-0.142755 0.512567,-0.0017 l 1.801432,1.801487 1.8015,-1.801487 c 0.14105,-0.141008 0.370543,-0.140298 0.512567,0.0017 0.142929,0.142992 0.14272,0.371469 0.0017,0.512526 l -1.8015,1.801486 1.8015,1.801508 c 0.140981,0.14098 0.140285,0.370474 -0.0017,0.512498 -0.142998,0.142998 -0.371448,0.142789 -0.512498,0.0017 l -1.8015,-1.801521 z" />
+  </g>
+</svg>
