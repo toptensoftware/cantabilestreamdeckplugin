@@ -30,24 +30,32 @@ function statesAction(json)
 
             let value;
             let backColor = settings.backColor;
+            let foreColor = settings.foreColor;
 
             if (C.songStates.items && resolvedIndex >= 0 && resolvedIndex < C.songStates.items.length)
             {
                 let s = C.songStates.items[resolvedIndex];
                 value = (s.pr + 1) + "\n" + s.name;
 
-                if (settings.useStateColor)
+                if (settings.showActive && C.songStates?.currentState == s)
+                {
+                    foreColor = settings.hilightForeColor ?? "#FFFFFF";
+                    backColor = settings.hilightBackColor ?? "#0487f3";
+                }
+                else if (settings.useStateColor)
                 {
                     if (C.application.colors && s.color>0 && s.color < C.application.colors.length)
                     {
                         backColor = util.blendColors(backColor + "FF", C.application.colors[s.color].back);
                     }
                 }
+
             }
             else
                 value = "-";
 
-            image.setText(value, backColor, settings.foreColor);
+
+            image.setText(value, backColor, foreColor);
         }
         else
         {
@@ -173,6 +181,7 @@ function statesAction(json)
         if (settings.action == "loadByIndex")
         {
             C.songStates.on('changed', onSongStatesChanged);
+            C.songStates.on('currentStateChanged', onSongStatesChanged);
             statePageEvents.on('changed', onSongStatesChanged);
             C.application.on('changed', onAppColorsChanged);
         }
@@ -192,6 +201,7 @@ function statesAction(json)
         if (watching)
         {
             C.songStates.off('changed', onSongStatesChanged);
+            C.songStates.off('currentStateChanged', onSongStatesChanged);
             statePageEvents.off('changed', onSongStatesChanged);
             C.songStates.close();
             watching = false;
@@ -222,6 +232,8 @@ function statesAction(json)
                     foreColor: "#848484",
                     pageSize: 12,
                     useStateColor: true,
+                    hilightBackColor: "#0487f3",
+                    hilightForeColor: "#FFFFFF",
                 };
                 $SD.api.setSettings(json.context, settings);
             }

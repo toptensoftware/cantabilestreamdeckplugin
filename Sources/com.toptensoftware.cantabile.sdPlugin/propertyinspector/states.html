@@ -63,6 +63,26 @@
             <input type="color" class="sdpi-item-value" value="#000000" data-setting="foreColor" >
         </div>
 
+        <div class="sdpi-item" data-show='currentSettings.action == "loadByIndex"' >
+            <div class="sdpi-item-label">Highlight Active</div>
+            <div class="sdpi-item-value">
+                <div class="sdpi-item-child">
+                    <input id="showActive" type="checkbox" data-setting='showActive' >
+                    <label for="showActive" class="sdpi-item-label"><span></span></label>
+                </div>
+            </div>
+        </div>
+
+
+        <div type="color" class="sdpi-item" data-show='currentSettings.action == "loadByIndex" && currentSettings.showActive'>
+            <div class="sdpi-item-label">Current Back</div>
+            <input type="color" class="sdpi-item-value" value="#0487f3" data-setting="hilightBackColor" >
+        </div>
+
+        <div type="color" class="sdpi-item" data-show='currentSettings.action == "loadByIndex" && currentSettings.showActive'>
+            <div class="sdpi-item-label">Current Fore</div>
+            <input type="color" class="sdpi-item-value" value="#FFFFFF" data-setting="hiliteForeColor" >
+        </div>
     </div>
 
     <script src="../common/common.js"></script>
