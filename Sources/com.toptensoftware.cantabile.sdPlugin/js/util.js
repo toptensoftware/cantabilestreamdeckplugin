@@ -66,4 +66,54 @@ var util = {};
         return "?".concat(Object.keys(obj).map(e => `${encodeURIComponent(e)}=${encodeURIComponent(obj[e])}`).join("&"))
     }
 
+    function getHexComponent(hex, pos)
+    {
+        return hex.substr(1 + pos * 2, 2);
+    }
+
+    function hexToRGBA(hex)
+    {
+        return {
+          R: parseInt(getHexComponent(hex, 0), 16),
+          G: parseInt(getHexComponent(hex, 1), 16),
+          B: parseInt(getHexComponent(hex, 2), 16),
+          A: parseInt(getHexComponent(hex, 3), 16),
+        }
+    }
+
+    function formatHexComponent(val)
+    {
+        val = Math.round(val);
+        if (val < 0) return "00";
+        if (val > 255) return "FF";
+        return val.toString(16).padStart(2, 0)
+    }
+
+    function RGBAToHex(rgba)
+    {
+        return `#${formatHexComponent(rgba.R)}${formatHexComponent(rgba.G)}${formatHexComponent(rgba.B)}${formatHexComponent(rgba.A)}`
+    }
+
+    util.blendColors = function(back, fore)
+    {
+      let fore_rgba = hexToRGBA(fore);
+      let back_rgba = hexToRGBA(back);
+
+      if (fore_rgba.A == 255)
+        return fore;
+
+      let Aa = fore_rgba.A / 255;
+      let Ba = back_rgba.A / 255;
+      let OneMinusAa = 1.0 - Aa;
+
+      let blended = {
+        R: (fore_rgba.R * Aa / 255 + back_rgba.R * Ba * OneMinusAa / 255) * 255,
+        G: (fore_rgba.G * Aa / 255 + back_rgba.G * Ba * OneMinusAa / 255) * 255,
+        B: (fore_rgba.B * Aa / 255 + back_rgba.B * Ba * OneMinusAa / 255) * 255,
+        A: (Aa + Ba * OneMinusAa) * 255,
+      };
+
+      return RGBAToHex(blended);
+    }
+    
 })();

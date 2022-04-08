@@ -1,7 +1,15 @@
+// Set default max listeners
+Cantabile.EventEmitter.defaultMaxListeners = 32;
+
+// Create Cantabile object
 var C = new Cantabile();
-C.socketUrl = "ws://10.1.1.168:35007/api/socket/";
+C.socketUrl = "ws://localhost:35007/api/socket/";
+
+// Connect
 C.on('stateChanged', state => console.log(`STATE: ${state}`));
 C.connect();
-C.songStates.setMaxListeners(32);
+
+// Open application object
+C.application.open();
 
 

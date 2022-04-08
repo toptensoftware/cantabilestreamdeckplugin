@@ -29,15 +29,25 @@ function statesAction(json)
             let resolvedIndex = resolveIndex();
 
             let value;
+            let backColor = settings.backColor;
+
             if (C.songStates.items && resolvedIndex >= 0 && resolvedIndex < C.songStates.items.length)
             {
                 let s = C.songStates.items[resolvedIndex];
                 value = (s.pr + 1) + "\n" + s.name;
+
+                if (settings.useStateColor)
+                {
+                    if (C.application.colors && s.color>0 && s.color < C.application.colors.length)
+                    {
+                        backColor = util.blendColors(backColor + "FF", C.application.colors[s.color].back);
+                    }
+                }
             }
             else
                 value = "-";
 
-            image.setText(value, settings.backColor, settings.foreColor);
+            image.setText(value, backColor, settings.foreColor);
         }
         else
         {
@@ -112,6 +122,11 @@ function statesAction(json)
         updateImage();
     }
 
+    function onAppColorsChanged()
+    {
+        updateImage();
+    }
+
     function updatePageInfo()
     {
         // Create default page info if none
@@ -158,7 +173,8 @@ function statesAction(json)
         if (settings.action == "loadByIndex")
         {
             C.songStates.on('changed', onSongStatesChanged);
-            statePageEvents.on('changed', onSongStatesChanged)
+            statePageEvents.on('changed', onSongStatesChanged);
+            C.application.on('changed', onAppColorsChanged);
         }
 
         C.songStates.open();
@@ -205,6 +221,7 @@ function statesAction(json)
                     backColor: "#000000",
                     foreColor: "#848484",
                     pageSize: 12,
+                    useStateColor: true,
                 };
                 $SD.api.setSettings(json.context, settings);
             }
