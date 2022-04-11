@@ -7,7 +7,7 @@
    viewBox="0 0 19.049999 19.049999"
    version="1.1"
    id="svg19813"
-   inkscape:version="1.1.1 (3bf5ae0d25, 2021-09-20)"
+   inkscape:version="1.1 (c68e22c387, 2021-05-23)"
    sodipodi:docname="arrow_right.svg"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
@@ -28,12 +28,12 @@
      fit-margin-right="0"
      fit-margin-bottom="0"
      inkscape:zoom="4"
-     inkscape:cx="69.125"
+     inkscape:cx="56.375"
      inkscape:cy="35.75"
-     inkscape:window-width="1920"
-     inkscape:window-height="1018"
-     inkscape:window-x="-1926"
-     inkscape:window-y="428"
+     inkscape:window-width="1280"
+     inkscape:window-height="738"
+     inkscape:window-x="-6"
+     inkscape:window-y="-6"
      inkscape:window-maximized="1"
      inkscape:current-layer="path1228"
      inkscape:snap-global="false"
@@ -56,7 +56,7 @@
     <g
        id="path1228">
       <path
-         style="color:#000000;fill:#e6e6e6;-inkscape-stroke:none;fill-opacity:1"
+         style="color:#000000;fill:#848484;-inkscape-stroke:none;fill-opacity:1;font-variation-settings:normal;opacity:1;vector-effect:none;stroke:none;stroke-width:0.489818;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;stop-opacity:1"
          d="m 87.603516,86.59375 -0.714844,0.646484 2.542969,2.810547 -2.542969,2.808594 0.714844,0.648437 3.128906,-3.457031 z"
          id="path15722" />
     </g>

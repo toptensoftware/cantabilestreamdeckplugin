@@ -31,13 +31,13 @@ A StreamDeck plugin to control Cantabile
     - button grid
     - show states with colors
     - show active item
+    - disable pager arrows
+    - multiple device
+
     - a button that shows current state and launches picker
     - embed picker profile (for standard and XL)
-    - show/hide program number
-    - disable pager arrows
-    - option to show/hide program number
+
     - page indicator
-    - multiple device
 
 * Set List
     - choose set list button ?
@@ -49,6 +49,14 @@ A StreamDeck plugin to control Cantabile
     - inc/dec (with db delta)
     - set explicit (eg: 0db)
     - option to show current value (always, only when changed, only when changed by another button)
+* Invoke UI Command
+* Invoke Arbitrary Binding
+* Busy State indicator
+* Inject MIDI
+* Connection Settings
+* Show error state?
+* Set list search?
+
 * Countdown Timer
     - long press to reset
     - show remaining time
@@ -61,11 +69,5 @@ A StreamDeck plugin to control Cantabile
     - gain
     - next/previous state
     - invoke custom button
-* Invoke UI Command
-* Invoke Arbitrary Binding
-* Busy State indicator
 
 
-* Inject MIDI
-* Connection Settings
-* Show error state?

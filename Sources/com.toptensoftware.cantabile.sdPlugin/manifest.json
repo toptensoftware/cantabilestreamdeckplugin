@@ -114,6 +114,14 @@
             "UUID": "com.toptensoftware.cantabile.transport"
         }
     ],
+    "Profiles": [
+		{
+			"Name": "Profiles/ChooseState", 
+			"ReadOnly": true,
+			"DeviceType": 0,
+            "DontAutoSwitchWhenInstalled": true
+		}
+    ],
     "SDKVersion": 2,
     "Author": "Topten Software",
     "CodePath": "index.html",

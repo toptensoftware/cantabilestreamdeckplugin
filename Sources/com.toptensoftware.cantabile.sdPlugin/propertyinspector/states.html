@@ -13,6 +13,7 @@
         <div type="select" class="sdpi-item">
             <div class="sdpi-item-label">Action</div>
             <select class="sdpi-item-value select" data-setting="action">
+                <option value="choose">Choose State</option>
                 <option value="next">Next State (Instant)</option>
                 <option value="prev">Previous State (Instant)</option>
                 <option value="nextDelayed">Next State (Delayed)</option>
@@ -37,17 +38,27 @@
             <div class="sdpi-item-label">Horz. Arrow</div>
             <div class="sdpi-item-value">
                 <div class="sdpi-item-child">
-                    <input id="horizontalArrows" type="checkbox" data-setting='horizontalArrows' >
+                    <input id="horizontalArrows" type="checkbox" data-broadcast data-setting='horizontalArrows' >
                     <label for="horizontalArrows" class="sdpi-item-label"><span></span></label>
                 </div>
             </div>
         </div>
 
-        <div class="sdpi-item" data-show='currentSettings.action == "loadByIndex"' >
+        <div class="sdpi-item" data-show='currentSettings.action == "loadByIndex" || currentSettings.action == "choose"' >
+            <div class="sdpi-item-label">Show Prog. No.</div>
+            <div class="sdpi-item-value">
+                <div class="sdpi-item-child">
+                    <input id="showProgramNumber" type="checkbox" data-broadcast data-setting='showProgramNumber' >
+                    <label for="showProgramNumber" class="sdpi-item-label"><span></span></label>
+                </div>
+            </div>
+        </div>
+
+        <div class="sdpi-item" data-show='currentSettings.action == "loadByIndex" || currentSettings.action == "choose"' >
             <div class="sdpi-item-label">Use State Color</div>
             <div class="sdpi-item-value">
                 <div class="sdpi-item-child">
-                    <input id="useStateColor" type="checkbox" data-setting='useStateColor' >
+                    <input id="useStateColor" type="checkbox" data-broadcast data-setting='useStateColor' >
                     <label for="useStateColor" class="sdpi-item-label"><span></span></label>
                 </div>
             </div>
@@ -55,19 +66,19 @@
 
         <div type="color" class="sdpi-item" >
             <div class="sdpi-item-label">Back Color</div>
-            <input type="color" class="sdpi-item-value" value="#000000" data-setting="backColor" >
+            <input type="color" class="sdpi-item-value" value="#000000" data-broadcast data-setting="backColor" >
         </div>
 
         <div type="color" class="sdpi-item" >
             <div class="sdpi-item-label">Fore Color</div>
-            <input type="color" class="sdpi-item-value" value="#000000" data-setting="foreColor" >
+            <input type="color" class="sdpi-item-value" value="#000000" data-broadcast data-setting="foreColor" >
         </div>
 
         <div class="sdpi-item" data-show='currentSettings.action == "loadByIndex"' >
             <div class="sdpi-item-label">Highlight Active</div>
             <div class="sdpi-item-value">
                 <div class="sdpi-item-child">
-                    <input id="showActive" type="checkbox" data-setting='showActive' >
+                    <input id="showActive" type="checkbox" data-broadcast data-setting='showActive' >
                     <label for="showActive" class="sdpi-item-label"><span></span></label>
                 </div>
             </div>
@@ -75,13 +86,13 @@
 
 
         <div type="color" class="sdpi-item" data-show='currentSettings.action == "loadByIndex" && currentSettings.showActive'>
-            <div class="sdpi-item-label">Current Back</div>
-            <input type="color" class="sdpi-item-value" value="#0487f3" data-setting="hilightBackColor" >
+            <div class="sdpi-item-label">Active Back</div>
+            <input type="color" class="sdpi-item-value" value="#0487f3" data-broadcast data-setting="hilightBackColor" >
         </div>
 
         <div type="color" class="sdpi-item" data-show='currentSettings.action == "loadByIndex" && currentSettings.showActive'>
-            <div class="sdpi-item-label">Current Fore</div>
-            <input type="color" class="sdpi-item-value" value="#FFFFFF" data-setting="hiliteForeColor" >
+            <div class="sdpi-item-label">Active Fore</div>
+            <input type="color" class="sdpi-item-value" value="#FFFFFF" data-broadcast data-setting="hilightForeColor" >
         </div>
     </div>
 

@@ -1,9 +1,10 @@
+
 /* global $SD */
 $SD.on('connected', jsn => {
     debugLog('Connected Plugin:', jsn);
 
-    // This is a map of handlers for each of the action instances, keyed of the context
-    let handlers = {};
+    // This is a map of handlers for each of the action instances, keyed on the context
+    let activeActions = new Map();
 
     // This is a map of available actions
     let actions = {
@@ -32,7 +33,7 @@ $SD.on('connected', jsn => {
             let handler = actions[a](jsonObj);
 
             // Cache it
-            handlers[jsonObj.context] = handler;
+            activeActions.set(jsonObj.context,  handler);
 
             // Pass it the initial settings
             handler.onDidReceiveSettings?.(jsonObj);
@@ -40,7 +41,7 @@ $SD.on('connected', jsn => {
 
         $SD.on(a + '.didReceiveSettings', jsonObj => {
             const settings = jsonObj.payload.settings;
-            const handler = handlers[jsonObj.context];
+            const handler = activeActions.get(jsonObj.context);
             if(settings && handler)
                 handler.onDidReceiveSettings?.(jsonObj);
         });
@@ -48,21 +49,37 @@ $SD.on('connected', jsn => {
         $SD.on(a + '.willDisappear', jsonObj => {
             //console.log("willDisappear", jsonObj.context);
 
-            const handler = handlers[jsonObj.context];
+            const handler = activeActions.get(jsonObj.context);
             if (handler)
                 handler.onWillDisappear?.(jsonObj);
         });
 
         $SD.on(a + '.keyDown', jsonObj => {
-            const handler = handlers[jsonObj.context];
+            const handler = activeActions.get(jsonObj.context);
             if (handler)
                 handler.onKeyDown?.(jsonObj);
         });
 
         $SD.on(a + '.keyUp', jsonObj => {
-            const handler = handlers[jsonObj.context];
+            const handler = activeActions.get(jsonObj.context);
             if (handler)
                 handler.onKeyUp?.(jsonObj);
+        });
+
+        $SD.on(a + '.sendToPlugin', jsonObj => {
+            if (jsonObj.payload?.event == "broadcastSettings")
+            {
+                for (let kv of activeActions)
+                {
+                    kv[1].onBroadcastSettings?.(jsonObj);
+                }
+            }
+            else
+            {
+                const handler = activeActions.get(jsonObj.context);
+                if (handler)
+                    handler.onSendToPlugin?.(jsonObj);
+            }
         });
     }
 

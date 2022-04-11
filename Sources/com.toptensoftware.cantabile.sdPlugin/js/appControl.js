@@ -58,7 +58,7 @@ function appControlAction(json)
                     break;
 
                 case "goBack":
-                    $SD.api.switchToProfile(json.context, json.device, null);
+                    $SD.api.switchToProfile(null, json.device, null);
                     break;
             }
         },
