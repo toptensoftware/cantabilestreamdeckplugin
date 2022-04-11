@@ -9,7 +9,8 @@ C.socketUrl = "ws://localhost:35007/api/socket/";
 C.on('stateChanged', state => console.log(`STATE: ${state}`));
 C.connect();
 
-// Open application object
+// Open objects
 C.application.open();
+C.songStates.open();
 
 

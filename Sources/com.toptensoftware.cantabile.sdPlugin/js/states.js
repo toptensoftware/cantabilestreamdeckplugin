@@ -2,6 +2,7 @@
 // to all active buttons.
 // The emitted event will be `{deviceId}.onPageInfo`
 let statePageEvents = new Cantabile.EventEmitter();
+let devicePageInfo = new Map();
 
 
 function statesAction(json)
@@ -13,6 +14,9 @@ function statesAction(json)
     let isPageController = false;
     let watchExpr;
     let currentStateName;
+
+    // Get page info for this device
+    pageInfo = devicePageInfo.get(json.device) ?? null;
 
     // Work out the actual item index by combining our index
     // setting with the current page base
@@ -156,7 +160,7 @@ function statesAction(json)
         switch (settings.action)
         {
             case "choose":
-                $SD.api.switchToProfile(null, json.device, "Profiles/ChooseState");
+                $SD.api.switchToProfile(null, json.device, "Profiles/Cantabile Choose State");
                 break;
 
             case "next": 
@@ -193,9 +197,12 @@ function statesAction(json)
 
             case "loadByIndex": 
                 C.songStates.loadStateByIndex(resolveIndex(), false);
-                setTimeout(() => {
-                    $SD.api.switchToProfile(null, json.device, null);
-                }, 300);
+                if (settings.exitProfile)
+                {
+                    setTimeout(() => {
+                        $SD.api.switchToProfile(null, json.device, null);
+                    }, 300);
+                }
                 break;
         }
     }
@@ -217,13 +224,14 @@ function statesAction(json)
     {
         // Create default page info if none
         if (!pageInfo)
+        {
             pageInfo = 
             { 
                 page: 0,
                 pageCount: 0,
                 pageSize: settings.pageSize,
             };
-
+        }
 
         // Get total number of items
         let totalItems =  C.songStates.items?.length ?? 0;
@@ -232,6 +240,9 @@ function statesAction(json)
         pageInfo.pageCount = Math.floor(totalItems / pageInfo.pageSize);
         if (totalItems % pageInfo.pageSize)
             pageInfo.pageCount++;
+
+        // Work out new page
+        pageInfo.page = Math.floor(C.songStates.currentStateIndex / pageInfo.pageSize);
 
         // Work out new actual offset
         if (pageInfo.page >= pageInfo.pageCount)
@@ -247,6 +258,7 @@ function statesAction(json)
     // same device/view
     function broadcastPageInfo(info)
     {
+        devicePageInfo.set(json.device, info);
         statePageEvents.emit(`${json.device}.onPageInfo`, pageInfo);
     }
 
@@ -265,7 +277,7 @@ function statesAction(json)
 
         // If this the page controller then create the page info
         // and monitor Cantabile for changes
-        if (settings.action == "nextPage" && pageInfo == null)
+        if (settings.action == "nextPage")
         {
             C.songStates.on('changed', updatePageInfo);
             updatePageInfo();
@@ -320,7 +332,6 @@ function statesAction(json)
             statePageEvents.off(`${json.device}.onPageInfo`, onPageInfo);
             C.songStates.close();
             watching = false;
-            isPageController = false;    
         }
 
         // Stop watching expression
@@ -376,6 +387,10 @@ function statesAction(json)
 
             // Not interested in broadcasts from self (already received via didReceiveSettings)
             if (jsonEvent.context == json.context)
+                return;
+
+            // Quit if different device
+            if (jsonEvent.device != json.device)
                 return;
 
             // loadByIndex

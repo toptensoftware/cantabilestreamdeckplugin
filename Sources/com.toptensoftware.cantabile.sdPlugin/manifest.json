@@ -116,7 +116,7 @@
     ],
     "Profiles": [
 		{
-			"Name": "Profiles/ChooseState", 
+			"Name": "Profiles/Cantabile Choose State", 
 			"ReadOnly": true,
 			"DeviceType": 0,
             "DontAutoSwitchWhenInstalled": true

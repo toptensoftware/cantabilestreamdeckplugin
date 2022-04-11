@@ -33,7 +33,10 @@ $SD.on('connected', jsn => {
             let handler = actions[a](jsonObj);
 
             // Cache it
-            activeActions.set(jsonObj.context,  handler);
+            activeActions.set(jsonObj.context,  {
+                json: jsonObj,
+                handler: handler
+            });
 
             // Pass it the initial settings
             handler.onDidReceiveSettings?.(jsonObj);
@@ -41,44 +44,42 @@ $SD.on('connected', jsn => {
 
         $SD.on(a + '.didReceiveSettings', jsonObj => {
             const settings = jsonObj.payload.settings;
-            const handler = activeActions.get(jsonObj.context);
-            if(settings && handler)
-                handler.onDidReceiveSettings?.(jsonObj);
+            const action = activeActions.get(jsonObj.context);
+            if(settings && action)
+                action.handler.onDidReceiveSettings?.(jsonObj);
         });
 
         $SD.on(a + '.willDisappear', jsonObj => {
             //console.log("willDisappear", jsonObj.context);
 
-            const handler = activeActions.get(jsonObj.context);
-            if (handler)
-                handler.onWillDisappear?.(jsonObj);
+            const action = activeActions.get(jsonObj.context);
+            action?.handler.onWillDisappear?.(jsonObj);
         });
 
         $SD.on(a + '.keyDown', jsonObj => {
-            const handler = activeActions.get(jsonObj.context);
-            if (handler)
-                handler.onKeyDown?.(jsonObj);
+            const action = activeActions.get(jsonObj.context);
+            action?.handler.onKeyDown?.(jsonObj);
         });
 
         $SD.on(a + '.keyUp', jsonObj => {
-            const handler = activeActions.get(jsonObj.context);
-            if (handler)
-                handler.onKeyUp?.(jsonObj);
+            const action = activeActions.get(jsonObj.context);
+            action?.handler.onKeyUp?.(jsonObj);
         });
 
         $SD.on(a + '.sendToPlugin', jsonObj => {
             if (jsonObj.payload?.event == "broadcastSettings")
             {
+                const handler = activeActions.get(jsonObj.context);
+                jsonObj.device = handler.json.device;
                 for (let kv of activeActions)
                 {
-                    kv[1].onBroadcastSettings?.(jsonObj);
+                    kv[1].handler.onBroadcastSettings?.(jsonObj);
                 }
             }
             else
             {
-                const handler = activeActions.get(jsonObj.context);
-                if (handler)
-                    handler.onSendToPlugin?.(jsonObj);
+                const action = activeActions.get(jsonObj.context);
+                action.handler.onSendToPlugin?.(jsonObj);
             }
         });
     }
