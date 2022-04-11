@@ -1,5 +1,5 @@
 // Set default max listeners
-Cantabile.EventEmitter.defaultMaxListeners = 32;
+Cantabile.EventEmitter.defaultMaxListeners = 64;
 
 // Create Cantabile object
 var C = new Cantabile();

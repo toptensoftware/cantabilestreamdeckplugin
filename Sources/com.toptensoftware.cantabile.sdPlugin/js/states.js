@@ -15,6 +15,29 @@ function statesAction(json)
     let watchExpr;
     let currentStateName;
 
+    /*
+    // Work out new default index
+    if (settings.action == "loadByIndex")
+    {
+        let didSetIndex = false;
+        for (var aa of activeActions)
+        {
+            if (aa[1].json.device == json.device)
+            {
+                let index = aa[1].handler.getIndex?.();
+                if (index !== undefined)
+                {
+                    if (!settings.hasOwnProperty("index") || index == settings.index)
+                    {
+                        settings.index = parseInt(index) + 1;
+                        didSetIndex = true;
+                    }
+                }
+            }
+        }
+    }
+    */
+
     // Get page info for this device
     pageInfo = devicePageInfo.get(json.device) ?? null;
 
@@ -160,7 +183,17 @@ function statesAction(json)
         switch (settings.action)
         {
             case "choose":
-                $SD.api.switchToProfile(null, json.device, "Profiles/Cantabile Choose State");
+                let deviceType = $SD.applicationInfo.devices.find(x=>x.id == json.device)?.type;
+                switch (deviceType)
+                {
+                    case 0:
+                        $SD.api.switchToProfile(null, json.device, "Profiles/Cantabile Choose State");
+                        break;
+
+                    case 2:
+                        $SD.api.switchToProfile(null, json.device, "Profiles/Cantabile Choose State XL");
+                        break;
+                }
                 break;
 
             case "next": 
@@ -411,6 +444,13 @@ function statesAction(json)
                 $SD.api.setSettings(json.context, settings);
                 updateImage();
             }
+        },
+        getIndex: function() 
+        { 
+            if (settings.action == "loadByIndex")
+                return settings.index;
+            else
+                return -1;
         }
     }
 }

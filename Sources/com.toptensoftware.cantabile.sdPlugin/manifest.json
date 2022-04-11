@@ -120,6 +120,12 @@
 			"ReadOnly": true,
 			"DeviceType": 0,
             "DontAutoSwitchWhenInstalled": true
+		},
+		{
+			"Name": "Profiles/Cantabile Choose State XL", 
+			"ReadOnly": true,
+			"DeviceType": 2,
+            "DontAutoSwitchWhenInstalled": true
 		}
     ],
     "SDKVersion": 2,

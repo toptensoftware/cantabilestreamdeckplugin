@@ -1,10 +1,10 @@
 
+// This is a map of handlers for each of the action instances, keyed on the context
+let activeActions = new Map();
+
 /* global $SD */
 $SD.on('connected', jsn => {
     debugLog('Connected Plugin:', jsn);
-
-    // This is a map of handlers for each of the action instances, keyed on the context
-    let activeActions = new Map();
 
     // This is a map of available actions
     let actions = {
