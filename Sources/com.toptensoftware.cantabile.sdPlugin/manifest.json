@@ -57,6 +57,21 @@
             "UUID": "com.toptensoftware.cantabile.shownotes"
         },
         {
+            "Icon": "action/images/actionSetList",
+            "Name": "Set List",
+            "PropertyInspectorPath": "propertyinspector/setlist.html",
+            "States": 
+            [
+                {
+                    "Image": "action/images/blank"
+                }
+            ],
+            "SupportedInMultiActions": false,
+            "Tooltip": "Actions for switching between songs in a set list",
+            "UUID": "com.toptensoftware.cantabile.setlist",
+            "DisableCaching": true
+        },
+        {
             "Icon": "action/images/actionStates",
             "Name": "States",
             "PropertyInspectorPath": "propertyinspector/states.html",
@@ -68,7 +83,8 @@
             ],
             "SupportedInMultiActions": false,
             "Tooltip": "Actions for switching states",
-            "UUID": "com.toptensoftware.cantabile.states"
+            "UUID": "com.toptensoftware.cantabile.states",
+            "DisableCaching": true
         },
         {
             "Icon": "action/images/actionStringExpression",
@@ -123,6 +139,18 @@
 		},
 		{
 			"Name": "Profiles/Cantabile Choose State XL", 
+			"ReadOnly": true,
+			"DeviceType": 2,
+            "DontAutoSwitchWhenInstalled": true
+		},
+		{
+			"Name": "Profiles/Cantabile Choose Song", 
+			"ReadOnly": true,
+			"DeviceType": 0,
+            "DontAutoSwitchWhenInstalled": true
+		},
+		{
+			"Name": "Profiles/Cantabile Choose Song XL", 
 			"ReadOnly": true,
 			"DeviceType": 2,
             "DontAutoSwitchWhenInstalled": true

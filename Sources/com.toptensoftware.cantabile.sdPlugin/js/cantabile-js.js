@@ -810,7 +810,7 @@ var Cantabile = function (_EventEmitter) {
 		/**
    * Provides access to master transport controls
    *
-   * @property song
+   * @property transport
    * @type {Song} 
    */
 		_this.transport = new (require('./Transport'))(_this);
@@ -1849,6 +1849,8 @@ var SetList = function (_EndPoint) {
 	}, {
 		key: 'currentSongIndex',
 		get: function get() {
+			if (!this._currentSong) return -1;
+			if (!this._data) return -1;
 			return this._data.items.indexOf(this._currentSong);
 		}
 

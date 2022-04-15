@@ -30,9 +30,9 @@
      inkscape:window-height="1018"
      id="namedview23"
      showgrid="false"
-     inkscape:zoom="28.963094"
-     inkscape:cx="6.4219659"
-     inkscape:cy="120.25649"
+     inkscape:zoom="10.24"
+     inkscape:cx="3.4179687"
+     inkscape:cy="109.57031"
      inkscape:window-x="-6"
      inkscape:window-y="-6"
      inkscape:window-maximized="1"
@@ -375,6 +375,22 @@
             </g>
           </g>
         </g>
+        <rect
+           style="fill:#2d2d2d;fill-opacity:1;stroke:none;stroke-width:0.648441;stop-color:#000000"
+           id="rect885"
+           width="1.6452273"
+           height="1.6452273"
+           x="163.98524"
+           y="636.70721"
+           inkscape-export-transparent="1">
+          <title
+             id="title883">action/images/actionSetList</title>
+        </rect>
+        <path
+           id="path889"
+           style="opacity:1;vector-effect:none;fill:#9c9c9c;fill-opacity:1;stroke:none;stroke-width:0.00594089;stop-color:#000000;stop-opacity:1"
+           d="m 165.39064,636.99615 0.001,0.74491 c -0.0384,-0.0192 -0.11158,-0.0889 -0.28189,-0.009 -0.16471,0.0777 -0.21264,0.29555 -0.10228,0.37292 0.15751,0.11051 0.49344,-0.034 0.4971,-0.23393 l -0.001,-1.16391 -0.94966,0.24679 0.001,0.9964 c -0.0384,-0.0192 -0.11143,-0.0889 -0.28188,-0.009 -0.16473,0.0777 -0.21264,0.29555 -0.10228,0.37292 0.15751,0.11051 0.49344,-0.034 0.4971,-0.23393 l -10e-4,-0.8908 z"
+           sodipodi:nodetypes="ccccccccccccc" />
       </g>
     </g>
   </g>

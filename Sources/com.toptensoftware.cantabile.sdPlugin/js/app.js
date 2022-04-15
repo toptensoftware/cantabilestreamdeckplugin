@@ -11,6 +11,7 @@ $SD.on('connected', jsn => {
         'com.toptensoftware.cantabile.appcontrol': appControlAction,
         'com.toptensoftware.cantabile.metronome': metronomeAction,
         'com.toptensoftware.cantabile.record': recordAction,
+        'com.toptensoftware.cantabile.setlist': setlistAction,
         'com.toptensoftware.cantabile.states': statesAction,
         'com.toptensoftware.cantabile.stringexpression': stringExpressionAction,
         'com.toptensoftware.cantabile.shownotes': showNotesAction,

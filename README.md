@@ -21,10 +21,6 @@ A StreamDeck plugin to control Cantabile
     - sounds on/off
 * Info
     - Variable Expression
-
-
-## TODO
-
 * States
     - next/previous (delay/instant)
     - explicit
@@ -34,16 +30,15 @@ A StreamDeck plugin to control Cantabile
     - disable pager arrows
     - multiple device
 
-    - a button that shows current state and launches picker
-    - embed picker profile (for standard and XL)
 
-    - page indicator
+## TODO
 
 * Set List
     - choose set list button ?
     - next/previous  (delayed/instant)
     - explicit
     - button grid
+    
 * Gain Control
     - choose target (master output, master input, port name, metronome, plugin, rack, media player, object by index)
     - inc/dec (with db delta)
@@ -71,3 +66,5 @@ A StreamDeck plugin to control Cantabile
     - invoke custom button
 
 
+Other Misc:
+    - page indicators

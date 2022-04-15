@@ -2,7 +2,7 @@
 // to all active buttons.
 // The emitted event will be `{deviceId}.onPageInfo`
 let statePageEvents = new Cantabile.EventEmitter();
-let devicePageInfo = new Map();
+let deviceStatePageInfo = new Map();
 
 
 function statesAction(json)
@@ -12,8 +12,6 @@ function statesAction(json)
     let pageInfo = null;
     let watching = false;
     let isPageController = false;
-    let watchExpr;
-    let currentStateName;
 
     /*
     // Work out new default index
@@ -39,7 +37,7 @@ function statesAction(json)
     */
 
     // Get page info for this device
-    pageInfo = devicePageInfo.get(json.device) ?? null;
+    pageInfo = deviceStatePageInfo.get(json.device) ?? null;
 
     // Work out the actual item index by combining our index
     // setting with the current page base
@@ -49,12 +47,6 @@ function statesAction(json)
         if (pageInfo)
             ri += pageInfo.page * pageInfo.pageSize;
         return ri;
-    }
-
-    function updateText(value)
-    {
-        currentStateName = value;
-        updateImage();
     }
 
     // Update the image
@@ -107,35 +99,26 @@ function statesAction(json)
             let display;
             let foreColor = settings.foreColor;
             let backColor = settings.backColor;
-            if (currentStateName === undefined)
-                display = "";
-            else if (currentStateName === "\n\n")
-                display = "Choose State";
-            else
-            {
-                let parts = currentStateName.split("\n");
-                if (parts.length == 3)
-                {
-                    if (settings.showProgramNumber)
-                        display = `${parts[1]}\n${parts[2]}`;
-                    else
-                        display = parts[2];
 
-                        if (settings.useStateColor)
+            let state = C.songStates?.currentState;
+            if (state)
+            {
+                if (settings.showProgramNumber)
+                    display = `${state.pr+1}\n${state.name}`;
+                else
+                    display = state.name;
+                
+                if (settings.useSongColor)
+                {
+                    if (C.application.colors && state.color>0 && state.color < C.application.colors.length)
                     {
-                        // Calculate the color based on the color map from Cantabile
-                        let color = parseInt(parts[0])
-                        if (C.application.colors && color>0 && color < C.application.colors.length)
-                        {
-                            backColor = util.blendColors(backColor + "FF", C.application.colors[color].back);
-                        }
+                        backColor = util.blendColors(backColor + "FF", C.application.colors[state.color].back);
                     }
                 }
-                else
-                {
-                    display = "n/a";
-                }
-
+            }
+            else
+            {
+                display = 'Choose State';
             }
 
             image.setText(display, backColor, foreColor);
@@ -143,7 +126,7 @@ function statesAction(json)
         else
         {
             // Work out image name
-            let imageName = "state_" + settings.action;
+            let imageName = "nav_" + settings.action;
             if (imageName.endsWith("Delayed"))
             {
                 // Same image as non-delayed version
@@ -291,7 +274,7 @@ function statesAction(json)
     // same device/view
     function broadcastPageInfo(info)
     {
-        devicePageInfo.set(json.device, info);
+        deviceStatePageInfo.set(json.device, info);
         statePageEvents.emit(`${json.device}.onPageInfo`, pageInfo);
     }
 
@@ -339,11 +322,12 @@ function statesAction(json)
         // watch since it's more lightweight than watching the full state list
         if (settings.action == "choose")
         {
-            watchExpr = C.variables.watch("$(StateColor)\n$(StateProgram)\n$(State)", updateText);
+            C.songStates.on('changed', onSongStatesChanged);
+            C.songStates.on('currentStateChanged', onSongStatesChanged);
+            C.application.on('changed', onAppColorsChanged);
         }
 
         // Open the song states
-        C.songStates.open();
         watching = true;
     }
 
@@ -362,17 +346,9 @@ function statesAction(json)
         {
             C.songStates.off('changed', onSongStatesChanged);
             C.songStates.off('currentStateChanged', onSongStatesChanged);
+            C.application.off('changed', onAppColorsChanged);
             statePageEvents.off(`${json.device}.onPageInfo`, onPageInfo);
-            C.songStates.close();
             watching = false;
-        }
-
-        // Stop watching expression
-        if (watchExpr)
-        {
-            watchExpr.unwatch();
-            watchExpr = null;
-            currentStateName = undefined;
         }
     }
 
