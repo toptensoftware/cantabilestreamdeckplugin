@@ -14,5 +14,5 @@ C.application.open();
 C.songStates.open();
 C.setList.open();
 C.song.open();
-
+C.bindings.open();
 

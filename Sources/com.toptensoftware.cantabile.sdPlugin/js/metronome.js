@@ -77,8 +77,7 @@ function metronomeAction(json)
 
         if (settings.action == "soundsOnOff")
         {
-            let watch = C.bindings.watch("global.metronome.enableSounds", null, null, value => {
-
+            watch = C.bindings.watch("global.metronome.enableSounds", null, null, value => {
                 isHot = value;
                 updateImage();
             });

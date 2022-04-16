@@ -1,0 +1,65 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <title>com.toptensoftware.cantabile PI</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../common/css/sdpi.css">
+</head>
+
+<body>
+    <div class="sdpi-wrapper hidden">
+
+        <div type="select" class="sdpi-item">
+            <div class="sdpi-item-label">Action</div>
+            <select class="sdpi-item-value select" data-setting="action">
+                <option value="gainInc">Increase Gain</option>
+                <option value="gainDec">Decrease Gain</option>
+            </select>
+        </div>
+
+        <div type="select" class="sdpi-item">
+            <div class="sdpi-item-label">Target</div>
+            <select class="sdpi-item-value select" data-setting="target">
+                <option value="masterOutput">Master Output Gain</option>
+                <option value="masterInput">Master Input Gain</option>
+                <option value="metronome">Metronome Volume</option>
+            </select>
+        </div>
+
+        <div type="select" class="sdpi-item">
+            <div class="sdpi-item-label">Symbol</div>
+            <select class="sdpi-item-value select" data-setting="symbol">
+                <option value="waves">Waves</option>
+                <option value="speaker">Speaker</option>
+                <option value="microphone">Microphone</option>
+                <option value="metronome">Metronome</option>
+                <option value="cable">Cable</option>
+                <option value="keys">Keys</option>
+                <option value="plusminus">Plus/Minus</option>
+            </select>
+        </div>
+
+        <div class="sdpi-item">
+            <div class="sdpi-item-label">Step dB</div>
+            <input class="sdpi-item-value" type="number" value = "0.5" data-setting="step" >
+        </div>
+
+        <div type="color" class="sdpi-item" >
+            <div class="sdpi-item-label">Back Color</div>
+            <input type="color" class="sdpi-item-value" value="#000000" data-setting="backColor" >
+        </div>
+
+        <div type="color" class="sdpi-item" >
+            <div class="sdpi-item-label">Fore Color</div>
+            <input type="color" class="sdpi-item-value" value="#000000" data-setting="foreColor" >
+        </div>
+
+    </div>
+
+    <script src="../common/common.js"></script>
+    <script src="pi.js"></script>
+
+</body>
+
+</html>

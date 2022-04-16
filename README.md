@@ -29,16 +29,15 @@ A StreamDeck plugin to control Cantabile
     - show active item
     - disable pager arrows
     - multiple device
-
-
-## TODO
-
 * Set List
     - choose set list button ?
     - next/previous  (delayed/instant)
     - explicit
     - button grid
-    
+
+
+## TODO
+  
 * Gain Control
     - choose target (master output, master input, port name, metronome, plugin, rack, media player, object by index)
     - inc/dec (with db delta)

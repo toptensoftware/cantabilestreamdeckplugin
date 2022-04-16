@@ -115,5 +115,17 @@ var util = {};
 
       return RGBAToHex(blended);
     }
+
+    util.db2s = function(db)
+    {
+        if (db < -60)
+            return 0;
+        return Math.pow(10.0, db / 20.0);
+    }
+    util.s2db = function(s)
+    {
+        return 20 * Math.log10(s);
+    }
+
     
 })();

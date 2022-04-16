@@ -1,0 +1,162 @@
+function gainControlsAction(json)
+{
+    let settings = json.payload.settings;
+    let image = new sdImage(json.context);
+    let watch;
+    let currentValue = null;
+
+    function updateImage()
+    {
+        image.setSvg(`action/images/gain_${settings.symbol}_${settings.action.substr(-3).toLowerCase()}.svg`, {
+            "#background.fill": settings.backColor,
+            "#848484": settings.foreColor ?? "#848484",
+        });
+    }
+
+    function onValueChanged(value)
+    {
+        currentValue = value;
+    }
+
+    function stopWatching()
+    {
+        watch?.unwatch();
+        watch = null;
+        currentValue = null;
+    }
+
+    function startWatching()
+    {
+        watch = C.bindings.watch(bindingPointName(), null, null, onValueChanged);
+
+        // Disconnect
+        stopWatching();
+    }
+
+    function bindingPointName()
+    {
+        switch (settings.target)
+        {
+            case "masterInput": return "global.masterLevels.inputGain";
+            case "metronome": return "global.metronome.volume";
+        }
+
+        return "global.masterLevels.outputGain"
+    }
+
+    function adjustGain(dir)
+    {
+        if (currentValue == null)
+            return null;
+
+        let oldValue = currentValue;
+
+        let db;
+        if (currentValue <= 0)
+        {
+            if (dir < 0)
+                return;
+            else
+                db = -60.
+        }
+        else
+        {
+            let step = Number(settings.step) || 0.5;
+            let pos = Math.round((Number(util.s2db(currentValue).toFixed(1)) / step));
+            db =  (pos + dir) * step;
+        }
+        currentValue = util.db2s(db);
+        if (currentValue < 0)
+            currentValue = 0;
+        if (currentValue > 2.3)
+            currentValue = 2.3;
+
+        // If cross 0db boundary snap to 0db
+        if ((currentValue < 1) != (oldValue < 1) && currentValue != 1 && oldValue != 1)
+        {
+            currentValue = 1;
+        }
+
+        C.bindings.invoke(bindingPointName(), currentValue);
+    }
+
+    function doAction()
+    {
+        switch (settings.action)
+        {
+            case "gainInc": 
+                adjustGain(1);
+                break;
+
+            case "gainDec": 
+                adjustGain(-1);
+                break;
+
+        }
+    }
+
+    function shouldRepeat()
+    {
+        switch (settings.action)
+        {
+            case "gainInc": 
+            case "gainDec": 
+                return true;
+        }
+        return false;
+    }
+
+    let interval;
+
+    return {
+
+        onKeyUp: function(jsonEvent)
+        {
+            if (interval)
+            {
+                clearInterval(interval);
+                interval = null;
+            }
+        },
+        onKeyDown: function(jsonEvent)
+        {
+            doAction();
+
+            if (shouldRepeat())
+            {
+                interval = setInterval(function ()
+                {
+                    doAction();
+                    if (interval)
+                    {
+                        clearInterval(interval);
+                        interval = setInterval(doAction, 30);
+                    }
+                }, 500);
+            }
+        },
+        onDidReceiveSettings: function(jsonEvent)
+        {
+            settings = jsonEvent?.payload?.settings || {};
+
+            // initialize default settings
+            if (!settings.hasOwnProperty('backColor'))
+            {
+                settings = {
+                    action: "gainInc",
+                    symbol: "waves",
+                    backColor: "#000000",
+                    foreColor: "#848484",
+                };
+                $SD.api.setSettings(json.context, settings);
+            }
+
+            startWatching();
+            updateImage();
+        },
+        onWillDisappear: function(jsonEvent)
+        {   
+            stopWatching();
+        }
+    }
+}

@@ -15,6 +15,20 @@
             "UUID": "com.toptensoftware.cantabile.appcontrol"
         },
         {
+            "Icon": "action/images/actionGainControls",
+            "Name": "Gain Controls",
+            "PropertyInspectorPath": "propertyinspector/gainControls.html",
+            "States": 
+            [
+                {
+                    "Image": "action/images/blank"
+                }
+            ],
+            "SupportedInMultiActions": true,
+            "Tooltip": "Controls for adjusting various gain settings",
+            "UUID": "com.toptensoftware.cantabile.gaincontrols"
+        },
+        {
             "Icon": "action/images/actionMetronome",
             "Name": "Metronome",
             "PropertyInspectorPath": "propertyinspector/metronome.html",
