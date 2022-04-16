@@ -28,14 +28,14 @@
      fit-margin-right="0"
      fit-margin-bottom="0"
      inkscape:zoom="4"
-     inkscape:cx="26.5"
+     inkscape:cx="18.875"
      inkscape:cy="34.5"
      inkscape:window-width="1920"
      inkscape:window-height="1018"
-     inkscape:window-x="-6"
-     inkscape:window-y="-6"
+     inkscape:window-x="-1926"
+     inkscape:window-y="428"
      inkscape:window-maximized="1"
-     inkscape:current-layer="g87858"
+     inkscape:current-layer="g1188"
      units="px" />
   <defs
      id="defs19810" />
@@ -56,7 +56,7 @@
        transform="translate(0.20282694,0.33067484)">
       <g
          id="g88027"
-         transform="matrix(0.90271006,0,0,0.90271006,9.820581,8.4302482)">
+         transform="matrix(0.90271006,0,0,0.90271006,10.34947,8.4302482)">
         <ellipse
            style="fill:#9c9c9c;fill-opacity:0.223529;stroke:#848484;stroke-width:0.749964;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;stop-color:#000000"
            id="path54861"
@@ -76,10 +76,10 @@
       </g>
       <g
          id="g1177"
-         transform="matrix(10.108465,0,0,10.108465,-1064.7419,-796.72334)"
-         style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#9c9c9c;fill-opacity:0.223529;stroke:#848484;stroke-width:0.0811178;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1">
+         transform="matrix(8.241864,0,0,8.241864,-852.6208,-633.0353)"
+         style="font-variation-settings:normal;opacity:1;fill:#9c9c9c;fill-opacity:0.223529;stroke:#848484;stroke-width:0.0360094;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;stop-opacity:1">
         <path
-           style="font-variation-settings:normal;vector-effect:none;fill:#9c9c9c;fill-opacity:0.223529;stroke:#848484;stroke-width:0.0811178;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
+           style="font-variation-settings:normal;fill:#9c9c9c;fill-opacity:0.223529;stroke:#848484;stroke-width:0.0360094;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;stop-opacity:1"
            d="m 113.37483,87.393929 h 0.29088 l 0.32826,-0.349049 v 1.296456 l -0.32826,-0.349042 h -0.29088 z"
            id="path935"
            sodipodi:nodetypes="ccccccc" />

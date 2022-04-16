@@ -27,13 +27,13 @@
      fit-margin-left="0"
      fit-margin-right="0"
      fit-margin-bottom="0"
-     inkscape:zoom="4"
-     inkscape:cx="18.875"
-     inkscape:cy="34.5"
+     inkscape:zoom="5.6568542"
+     inkscape:cx="-13.700194"
+     inkscape:cy="47.552931"
      inkscape:window-width="1920"
      inkscape:window-height="1018"
-     inkscape:window-x="-6"
-     inkscape:window-y="-6"
+     inkscape:window-x="-1926"
+     inkscape:window-y="428"
      inkscape:window-maximized="1"
      inkscape:current-layer="g1188"
      units="px" />
@@ -56,7 +56,7 @@
        transform="translate(0.20282694,0.33067484)">
       <g
          id="g88027"
-         transform="matrix(0.90271006,0,0,0.90271006,10.218065,8.4302874)">
+         transform="matrix(0.90271006,0,0,0.90271006,10.34947,8.4302874)">
         <ellipse
            style="fill:#9c9c9c;fill-opacity:0.223529;stroke:#848484;stroke-width:0.749964;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;stop-color:#000000"
            id="path54861"
@@ -79,9 +79,9 @@
         </g>
       </g>
       <path
-         id="path54735"
-         style="vector-effect:none;fill:#848484;fill-opacity:1;stroke:none;stroke-width:0.0032102;stop-color:#000000"
-         d="m 83.658291,83.74861 -3.162162,11.313877 0.632214,0.62786 h 6.955955 l 0.632214,-0.62786 -1.813897,-6.488507 0.954493,-1.51608 0.410105,0.244611 0.649633,-0.696089 -0.562533,-0.337521 0.693913,-1.102491 -0.164764,-0.100176 -0.695364,1.104306 -0.545113,-0.32663 -0.330985,0.887204 0.380344,0.227916 -0.859405,1.363507 -1.278366,-4.574154 z m 0.131386,1.837196 h 1.568051 l 0.903391,3.646591 -1.692825,2.686803 h -2.347612 z m 2.536043,3.905864 0.601004,2.42753 h -2.129643 z" />
+         id="path5100"
+         style="font-variation-settings:normal;opacity:1;fill:#9c9c9c;fill-opacity:0.223529;stroke:#848484;stroke-width:0.338208;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;stop-opacity:1"
+         d="m 84.327329,91.632953 2.843202,-4.516843 0.381051,0.227278 0.603599,-0.646766 -0.522671,-0.313605 0.644741,-1.024372 -0.153094,-0.09308 -0.646089,1.026059 -0.506485,-0.303486 -0.307537,0.824339 0.353399,0.211767 -2.902692,4.608707 z m -0.905995,-7.461273 -2.938101,10.512209 0.587417,0.583372 h 6.463077 l 0.587417,-0.583372 -2.937893,-10.51242 z m 3.03684,7.591646 h -4.372585 l 1.457821,-5.884628 h 1.456944 z" />
     </g>
   </g>
 </svg>
