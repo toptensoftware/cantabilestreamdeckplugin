@@ -68,6 +68,11 @@ $SD.on('connected', jsn => {
             action?.handler.onKeyUp?.(jsonObj);
         });
 
+        $SD.on(a + '.propertyInspectorDidAppear', jsonObj => {
+            const action = activeActions.get(jsonObj.context);
+            action?.handler.onPropertyInspectorDidAppear?.(jsonObj);
+        });
+
         $SD.on(a + '.sendToPlugin', jsonObj => {
             if (jsonObj.payload?.event == "broadcastSettings")
             {

@@ -1,3 +1,48 @@
+let portList = null;
+
+C.on('connected', async function() {
+
+    // Get list of available binding points
+    var bindingPoints = await C.bindings.availableBindingPoints();
+
+    // Build port list
+    portList = bindingPoints.filter(x => x.name.startsWith("global.masterLevels.audioPort.") && x.isSource).map(function(x) {
+
+        let name = x.name.substring(30);
+        let direction = name.startsWith("in.") ? "in" : "out";
+        name = name.substring(direction.length + 1);
+
+        return { name, direction, bindingPoint: x.name }
+
+    });
+
+    C.emit('portListAvailable');
+})
+
+C.on('disconnected', () => { portList = null });
+
+async function GetPortList()
+{
+    if (portList != null)
+    {
+        return Promise.resolve(portList);
+    }
+
+
+    return new Promise((resolve, reject) => {
+
+        function onPortListAvailable()
+        {
+            resolve(portList);
+            C.off('portListAvailable', onPortListAvailable);
+        }
+
+        C.on('portListAvailable', onPortListAvailable);
+    });
+}
+
+
+
 function gainControlsAction(json)
 {
     let settings = json.payload.settings;
@@ -75,6 +120,11 @@ function gainControlsAction(json)
             case "masterOutput": return "global.masterLevels.outputGain";
             case "masterInput": return "global.masterLevels.inputGain";
             case "metronome": return "global.metronome.volume";
+        }
+
+        if (settings.target.startsWith('in.') || settings.target.startsWith('out.'))
+        {
+            return "global.masterLevels.audioPort." + settings.target;
         }
 
         return "global.masterLevels.outputGain"
@@ -193,6 +243,11 @@ function gainControlsAction(json)
         onWillDisappear: function(jsonEvent)
         {   
             stopWatching();
+        },
+        onPropertyInspectorDidAppear: async function(jsonEvent)
+        {
+            let pl = await GetPortList();
+            $SD.api.sendToPropertyInspector(json.context, { portList: pl }, json.action);
         }
     }
 }

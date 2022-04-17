@@ -20,7 +20,7 @@
 
         <div type="select" class="sdpi-item">
             <div class="sdpi-item-label">Target</div>
-            <select class="sdpi-item-value select" data-setting="target">
+            <select class="sdpi-item-value select" id="target" data-setting="target">
                 <option value="masterOutput">Master Output Gain</option>
                 <option value="masterInput">Master Input Gain</option>
                 <option value="songOutput">Song Output Gain</option>
@@ -63,6 +63,59 @@
 
     <script src="../common/common.js"></script>
     <script src="pi.js"></script>
+    <script>
+        $SD.on('sendToPropertyInspector', jsonObj => {
+
+            // When the plugin is notified that this property inspector is appearing, it will automatically send
+            // a payload containing the available ports.  Use it to populate the target drop down.
+
+            if (jsonObj.payload.portList)
+            {
+                // Get the target drop down
+                let targetList = document.getElementById('target');
+
+                // Now that we've received the full port list, remove any temp placeholders added during didReceiveSettings below...
+                for (let i=targetList.options.length-1; i>=0; i--)
+                {
+                    let o = targetList.options[i];
+                    if (o.value.startsWith('in.') || o.value.startsWith('out.'))
+                        o.remove();
+                }
+
+                // ... and properly populate the list from the received port list
+                for (let i=0; i<jsonObj.payload.portList.length; i++)
+                {
+                    let p = jsonObj.payload.portList[i];
+                    targetList.appendChild(new Option(`Port: ${p.name} (${p.direction})`, `${p.direction}.${p.name}`));
+                }
+
+                // Select the correct one
+                targetList.value = currentSettings.target;
+            }
+        });
+        $SD.on('didReceiveSettings', (jsonObj) => {
+
+            // When settings are first received, we don't yet have the port list. Until we 
+            // get it, create a temporary entry for the currently selected port.
+            let targetList = document.getElementById('target');
+            if (targetList.value == "")
+            {
+                let name = currentSettings.target;
+
+                // Try to nicely format it from the target id
+                if (name.startsWith('in.'))
+                    name = `Port: ${name.substring(3)} (in)`;
+                    if (name.startsWith('out.'))
+                    name = `Port: ${name.substring(4)} (out)`;
+
+                // Add it
+                targetList.appendChild(new Option(name, currentSettings.target));
+            }
+
+            // Select it
+            targetList.value = currentSettings.target;
+        });
+    </script>
 
 </body>
 
