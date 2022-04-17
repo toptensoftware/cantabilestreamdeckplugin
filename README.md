@@ -39,8 +39,9 @@ A StreamDeck plugin to control Cantabile
 ## TODO
   
 * Gain Control
-    - choose target (master output, master input, port name, metronome)
+    - choose target (master output, master input, metronome, song, port name)
     - inc/dec (with db delta)
+    - predefined steps
     - set explicit (eg: 0db)
     - option to show current value (always, only when changed, only when changed by another button)
     

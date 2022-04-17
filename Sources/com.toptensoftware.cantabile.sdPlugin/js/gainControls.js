@@ -7,7 +7,40 @@ function gainControlsAction(json)
 
     function updateImage()
     {
-        image.setSvg(`action/images/gain_${settings.symbol}_${settings.action.substr(-3).toLowerCase()}.svg`, {
+        // Auto image based on target?
+        let symbolName = settings.symbol;
+        if (!symbolName || symbolName == "")
+        {
+            switch (settings.target)
+            {
+                case "masterOutput":
+                    symbolName = "speaker";
+                    break;
+
+                case "masterInput":
+                    symbolName = "microphone";
+                    break;
+
+                case "songOutput":
+                    symbolName = "notes";
+                    break;
+
+                case "songInput":
+                    symbolName = "microphone";
+                    break;
+
+                case "metronome":
+                    symbolName = "metronome";
+                    break;
+
+                default:
+                    symbolName = "waves";
+                    break;
+            }
+        }
+
+        // Load image
+        image.setSvg(`action/images/gain_${symbolName}_${settings.action.substr(-3).toLowerCase()}.svg`, {
             "#background.fill": settings.backColor,
             "#848484": settings.foreColor ?? "#848484",
         });
@@ -37,6 +70,9 @@ function gainControlsAction(json)
     {
         switch (settings.target)
         {
+            case "songOutput": return "global.songLevels.outputGain";
+            case "songInput": return "global.songLevels.inputGain";
+            case "masterOutput": return "global.masterLevels.outputGain";
             case "masterInput": return "global.masterLevels.inputGain";
             case "metronome": return "global.metronome.volume";
         }
