@@ -49,6 +49,7 @@ function gainControlsAction(json)
     let image = new sdImage(json.context);
     let watch;
     let currentValue = null;
+    let stops;
 
     function updateImage()
     {
@@ -105,6 +106,10 @@ function gainControlsAction(json)
 
     function startWatching()
     {
+        // Parse db stops
+        if (settings.mode == "stops")
+            stops = util.parseDbStops(settings.stops);
+
         watch = C.bindings.watch(bindingPointName(), null, null, onValueChanged);
 
         // Disconnect
@@ -122,9 +127,12 @@ function gainControlsAction(json)
             case "metronome": return "global.metronome.volume";
         }
 
-        if (settings.target.startsWith('in.') || settings.target.startsWith('out.'))
+        if (settings.target)
         {
-            return "global.masterLevels.audioPort." + settings.target;
+            if (settings.target.startsWith('in.') || settings.target.startsWith('out.'))
+            {
+                return "global.masterLevels.audioPort." + settings.target;
+            }
         }
 
         return "global.masterLevels.outputGain"
@@ -137,33 +145,45 @@ function gainControlsAction(json)
 
         let oldValue = currentValue;
 
-        let db;
-        if (currentValue <= 0)
+        if (settings.mode == "fixed")
         {
-            if (dir < 0)
-                return;
+            let db;
+            if (currentValue <= 0)
+            {
+                if (dir < 0)
+                    return;
+                else
+                    db = -60.
+            }
             else
-                db = -60.
+            {
+                let step = Number(settings.step) || 0.5;
+                let pos = Math.round((Number(util.s2db(currentValue).toFixed(1)) / step));
+                db =  (pos + dir) * step;
+            }
+            currentValue = util.db2s(db);
+            if (currentValue < 0)
+                currentValue = 0;
+            if (currentValue > 2.3)
+                currentValue = 2.3;
+
+            // If cross 0db boundary snap to 0db
+            if ((currentValue < 1) != (oldValue < 1) && currentValue != 1 && oldValue != 1)
+            {
+                currentValue = 1;
+            }
         }
         else
         {
-            let step = Number(settings.step) || 0.5;
-            let pos = Math.round((Number(util.s2db(currentValue).toFixed(1)) / step));
-            db =  (pos + dir) * step;
+            // Get next stop value
+            currentValue = util.findNextStop(stops, currentValue, dir);
         }
-        currentValue = util.db2s(db);
-        if (currentValue < 0)
-            currentValue = 0;
-        if (currentValue > 2.3)
-            currentValue = 2.3;
 
-        // If cross 0db boundary snap to 0db
-        if ((currentValue < 1) != (oldValue < 1) && currentValue != 1 && oldValue != 1)
+        // Set new value (if changed)
+        if (currentValue != oldValue)
         {
-            currentValue = 1;
+            C.bindings.invoke(bindingPointName(), currentValue);
         }
-
-        C.bindings.invoke(bindingPointName(), currentValue);
     }
 
     function doAction()
@@ -230,7 +250,11 @@ function gainControlsAction(json)
             {
                 settings = {
                     action: "gainInc",
-                    symbol: "waves",
+                    target: "masterOutput",
+                    symbol: "",
+                    step: 0.5,
+                    mode: "fixed",
+                    stops: "-Inf 0 3 6 -45 -30  -20 -15 -9 -6 -3",
                     backColor: "#000000",
                     foreColor: "#848484",
                 };

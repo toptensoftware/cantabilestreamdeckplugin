@@ -44,9 +44,22 @@
             </select>
         </div>
 
-        <div class="sdpi-item">
+        <div type="select" class="sdpi-item">
+            <div class="sdpi-item-label">Step Mode</div>
+            <select class="sdpi-item-value select" data-setting="mode">
+                <option value="fixed">Fixed Steps</option>
+                <option value="stops">Explicit Stops</option>
+            </select>
+        </div>
+
+        <div class="sdpi-item" data-show="currentSettings.mode=='fixed'">
             <div class="sdpi-item-label">Step dB</div>
             <input class="sdpi-item-value" type="number" value = "0.5" data-setting="step" >
+        </div>
+
+        <div class="sdpi-item" data-show="currentSettings.mode=='stops'">
+            <div class="sdpi-item-label">Stops (dB)</div>
+            <input class="sdpi-item-value" type="text" value = "-Inf -45 -30 -20 -15 -9 -6 -3 0 3 6" data-setting="stops" >
         </div>
 
         <div type="color" class="sdpi-item" >

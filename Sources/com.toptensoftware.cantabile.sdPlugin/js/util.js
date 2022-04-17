@@ -127,5 +127,35 @@ var util = {};
         return 20 * Math.log10(s);
     }
 
+    util.parseDbStops = function(str)
+    {
+      if (!str)
+        return;
+      // Parse the split points into a sorted array of scalar values
+      let stops = str.split(' ')
+                      .filter(x=>!!x)
+                      .map(x=> x.toLowerCase() == "-inf" ? 0 : util.db2s(Number(x)));
+      stops.sort();
+      return stops;
+    }
+
+    // Find next stop point
+    util.findNextStop = function(stops, from, dir)
+    {
+        for (let i=0; i<stops.length; i++)
+        {
+            let val = stops[dir < 0 ? stops.length - 1 - i : i];
+            let delta = (val - from);
+
+            // Don't get stuck on same value due to float rounding in Cantabile
+            if (Math.abs(delta) < 0.00001)
+              delta = 0;
+              
+            if (delta * dir > 0)
+                return val;
+        }
+
+        return stops[dir < 0 ? 0 : stops.length - 1];
+    }
     
 })();
