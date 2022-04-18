@@ -18,6 +18,7 @@
                 <option value="continue">Next Part or Song</option>
                 <option value="goBack">Exit Stream Deck Page</option>
                 <option value="uiCommand">Invoke UI Command</option>
+                <option value="bindingPoint">Invoke Binding Point</option>
             </select>
         </div>
 
@@ -26,6 +27,28 @@
             <select class="sdpi-item-value select" id="command" data-setting="command">
             </select>
         </div>
+
+        <div type="select" class="sdpi-item" data-show="currentSettings.action == 'bindingPoint'">
+            <div class="sdpi-item-label">Binding Point</div>
+            <select class="sdpi-item-value select" id="bindingPoint" data-setting="bindingPoint">
+            </select>
+        </div>
+
+        <div class="sdpi-item" data-show="currentBindingPoint().indicies?.length > 0">
+            <div class="sdpi-item-label">Indicies</div>
+            <input class="sdpi-item-value" type="text" data-setting="bindingPointIndicies" >
+        </div>
+
+        <div class="sdpi-item" data-show="currentBindingPoint().kind != 'command'">
+            <div class="sdpi-item-label">Value</div>
+            <input class="sdpi-item-value" type="text" data-setting="bindingPointValue" >
+        </div>
+
+        <div class="sdpi-item" data-show="currentBindingPoint().parameterKind != 'none'">
+            <div class="sdpi-item-label">Parameter</div>
+            <input class="sdpi-item-value" type="text" data-setting="bindingPointParameter" >
+        </div>
+
 
         <div type="color" class="sdpi-item" >
             <div class="sdpi-item-label">Back Color</div>
@@ -41,7 +64,19 @@
 
     <script src="../common/common.js"></script>
     <script src="pi.js"></script>
-    <script>
+<script>
+
+    let bindingPointList = null;
+
+    function currentBindingPoint()
+    {
+        if (!bindingPointList)
+            return {};
+        if (currentSettings.action != 'bindingPoint')
+            return {};
+        return bindingPointList.find(x => x.name == currentSettings.bindingPoint);
+    }
+
     $SD.on('sendToPropertyInspector', jsonObj => {
 
         // When the plugin is notified that this property inspector is appearing, it will automatically send
@@ -68,6 +103,32 @@
             // Select the correct one
             commandList.value = currentSettings.command;
         }
+
+        if (jsonObj.payload.bindingPoints)
+        {
+            bindingPointList = jsonObj.payload.bindingPoints;
+
+            let bindingPointDropdown = document.getElementById('bindingPoint');
+
+            // Now that we've received the full port list, remove any temp placeholders added during didReceiveSettings below...
+            for (let i=bindingPointDropdown.options.length-1; i>=0; i--)
+            {
+                bindingPointDropdown.options[i].remove();
+            }
+
+            // ... and properly populate the list from the received port list
+            for (let i=0; i<bindingPointList.length; i++)
+            {
+                let bp = jsonObj.payload.bindingPoints[i];
+                bindingPointDropdown.appendChild(new Option(bp.displayName, bp.name));
+            }
+
+            // Select the correct one
+            bindingPointDropdown.value = currentSettings.bindingPoint;
+
+            showFields();
+        }
+
     });
 
     $SD.on('didReceiveSettings', (jsonObj) => {

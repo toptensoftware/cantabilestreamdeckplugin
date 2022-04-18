@@ -41,7 +41,7 @@ function appActionsAction(json)
 
     return {
 
-        onKeyUp: function(jsonEvent)
+        onKeyUp: async function(jsonEvent)
         {
             switch (settings.action)
             {
@@ -63,6 +63,26 @@ function appActionsAction(json)
 
                 case "uiCommand":
                     C.commands.invoke(settings.command);
+                    break;
+
+                case "bindingPoint":
+                    // Get the binding point
+                    let bps = await GetBindingPoints('target');
+                    let bp = bps.find(x => x.name == settings.bindingPoint);
+
+                    // Work out params, value etc...
+                    let indicies = null;
+                    let value = null;
+                    let param = null;
+                    if (bp.indicies?.length)
+                        indicies = JSON5.parse('[' + settings.bindingPointIndicies + ']');
+                    if (bp.kind != 'command' && settings.bindingPointValue != "")
+                        value = JSON5.parse(settings.bindingPointValue);
+                    if (bp.parameterKind != 'none' && settings.bindingPointParameter != "")
+                        param = JSON5.parse(settings.bindingPointParameter);
+
+                    // Invoke it
+                    C.bindings.invoke(settings.bindingPoint, value, indicies, param);
                     break;
             }
         },
@@ -90,7 +110,8 @@ function appActionsAction(json)
         onPropertyInspectorDidAppear: async function(jsonEvent)
         {
             let cl = await GetCommandList();
-            $SD.api.sendToPropertyInspector(json.context, { commandList: cl }, json.action);
+            let bp = await GetBindingPoints("target");
+            $SD.api.sendToPropertyInspector(json.context, { commandList: cl, bindingPoints: bp }, json.action);
         },
    }
 }

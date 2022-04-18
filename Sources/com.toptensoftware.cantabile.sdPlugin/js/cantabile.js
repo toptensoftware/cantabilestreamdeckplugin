@@ -19,13 +19,22 @@ C.commands.open();
 
 
 
+let bindingPoints = null;
+let sourceBindingPoints = null;
+let targetBindingPoints = null;
 let portList = null;
 let commandList = null;
 
 C.on('connected', async function() {
 
     // Get list of available binding points
-    var bindingPoints = await C.bindings.availableBindingPoints();
+    bindingPoints = await C.bindings.availableBindingPoints();
+    bindingPoints.sort((a, b) => a.displayName.localeCompare(b.displayName));
+    sourceBindingPoints = bindingPoints.filter(x=>x.isSource);
+    targetBindingPoints = bindingPoints.filter(x=>!x.isSource);
+
+    // Notify
+    C.emit('bindingPointsAvailable');
 
     // Build port list
     portList = bindingPoints.filter(x => x.name.startsWith("global.masterLevels.audioPort.") && x.isSource).map(function(x) {
@@ -38,6 +47,7 @@ C.on('connected', async function() {
 
     });
 
+    // Notify
     C.emit('portListAvailable');
 })
 
@@ -52,6 +62,34 @@ C.on('disconnected', () => {
     portList = null;
     commandList = null;
 });
+
+async function GetBindingPoints(kind)
+{
+    if (bindingPoints != null)
+    {
+        return Promise.resolve(forKind());
+    }
+
+    return new Promise((resolve, reject) => {
+
+        function onBindingsAvailable()
+        {
+            resolve(forKind());
+            C.off('bindingsAvailable', onBindingsAvailable);
+        }
+
+        C.on('bindingsAvailable', onBindingsAvailable);
+    });
+
+    function forKind()
+    {
+        if (kind == "source")
+            return sourceBindingPoints;
+        if (kind == "target")
+            return targetBindingPoints;
+        return bindingPoints;
+    }
+}
 
 async function GetPortList()
 {
