@@ -50,6 +50,10 @@ function gainControlsAction(json)
     let watch;
     let currentValue = null;
     let stops;
+    let showValueUntil = 0;
+    let hideValueUntil = 0;
+    let valueTimer = null;
+    let interval;
 
     function updateImage()
     {
@@ -102,6 +106,56 @@ function gainControlsAction(json)
     function onValueChanged(value)
     {
         currentValue = value;
+
+        if (settings.showValue == "change")
+            showValueUntil = Date.now() + 1000;
+
+        updateTitle();
+    }
+
+    function updateTitle()
+    {
+        let now = Date.now();
+
+        if (valueTimer)
+            clearTimeout(valueTimer);
+
+        // Work out whether to show value or not
+        let show;
+        switch (settings.showValue)
+        {
+            case "always":
+                show = true;
+                break;
+
+            case "never":
+                show = false;
+                break;
+
+            case "change":
+            case "localChange":
+                if (now < hideValueUntil)
+                {
+                    valueTimer = setTimeout(function () {
+                         showValueUntil = 0;
+                         updateTitle();
+                     }, hideValueUntil - now);
+                }
+                else
+                {
+                    show = now < showValueUntil;
+                    if (show)
+                    {
+                        valueTimer = setTimeout(updateTitle, showValueUntil - now);
+                    }
+                }
+                break;
+        }
+
+        if (show)
+            $SD.api.setTitle(json.context, util.formatDb(currentValue));
+        else
+            $SD.api.setTitle(json.context, "");
     }
 
     function stopWatching()
@@ -190,11 +244,15 @@ function gainControlsAction(json)
         if (currentValue != oldValue)
         {
             C.bindings.invoke(bindingPointName(), currentValue);
+            $SD.broadcast(json.device, json.context, { localGainAdjust: settings.target });
         }
     }
 
     function doAction()
     {
+        hideValueUntil = Date.now() + 550;
+        showValueUntil = 0;
+
         switch (settings.action)
         {
             case "gainInc": 
@@ -208,6 +266,7 @@ function gainControlsAction(json)
             case "gainSet":
                 currentValue = settings.dB == "" ? 0 : util.db2s(settings.dB);
                 C.bindings.invoke(bindingPointName(), currentValue);
+                $SD.broadcast(json.device, json.context, { localGainAdjust: settings.target });
                 break;
 
         }
@@ -224,8 +283,6 @@ function gainControlsAction(json)
         return false;
     }
 
-    let interval;
-
     return {
 
         onKeyUp: function(jsonEvent)
@@ -235,6 +292,7 @@ function gainControlsAction(json)
                 clearInterval(interval);
                 interval = null;
             }
+            
         },
         onKeyDown: function(jsonEvent)
         {
@@ -252,6 +310,7 @@ function gainControlsAction(json)
                     }
                 }, 500);
             }
+            updateTitle();
         },
         onDidReceiveSettings: function(jsonEvent)
         {
@@ -284,6 +343,16 @@ function gainControlsAction(json)
         {
             let pl = await GetPortList();
             $SD.api.sendToPropertyInspector(json.context, { portList: pl }, json.action);
+        },
+        onBroadcast: function(senderContext, payload)
+        {
+            if (payload.localGainAdjust == settings.target)
+            {
+                hideValueUntil = 0;
+                showValueUntil = Date.now() + 1000;
+                updateTitle();
+            }
         }
+
     }
 }

@@ -157,5 +157,14 @@ var util = {};
 
         return stops[dir < 0 ? 0 : stops.length - 1];
     }
+
+    // Format a scalar gain value in db
+    util.formatDb = function(val)
+    {
+        if (val == 0)
+          return "-∞";
+        return util.s2db(val).toFixed(1) + " dB";
+    }
+
     
 })();

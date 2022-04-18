@@ -91,4 +91,15 @@ $SD.on('connected', jsn => {
         });
     }
 
+    $SD.broadcast = function(device, senderContext, payload)
+    {
+        for (let kv of activeActions)
+        {
+            if ((!device || kv[1].json.device == device) && kv[1].json.context != senderContext)
+            {
+                kv[1].handler.onBroadcast?.(senderContext, payload);
+            }
+        }
+    }
+
 });
