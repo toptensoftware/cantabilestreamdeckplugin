@@ -43,19 +43,24 @@ A StreamDeck plugin to control Cantabile
     - inc/dec (with db delta)
     - predefined steps
     - set explicit (eg: 0db)
-    - option to show current value (always, only when changed, only when changed by another button)
+        - option to show current value (always, only when changed, only when changed by another button)
     
 * Invoke UI Command
 * Invoke Arbitrary Binding
-* Busy State indicator
 * Inject MIDI
+* Busy State indicator
 * Connection Settings
 * Show error state?
 * Set list search?
-
 * Countdown Timer
     - long press to reset
     - show remaining time
+
+Later
+
+* Other Misc:
+    - page indicators
+
 * Plugin (by index or name)
     - bypass
     - preset next/previous
@@ -66,6 +71,3 @@ A StreamDeck plugin to control Cantabile
     - next/previous state
     - invoke custom button
 
-
-Other Misc:
-    - page indicators

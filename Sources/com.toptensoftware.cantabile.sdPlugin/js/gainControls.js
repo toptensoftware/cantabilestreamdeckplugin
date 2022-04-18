@@ -80,13 +80,20 @@ function gainControlsAction(json)
                     break;
 
                 default:
-                    symbolName = "waves";
+                    if (settings.target.startsWith('in.') || settings.target.startsWith('out.'))
+                        symbolName = "cable";
+                    else
+                        symbolName = "none";
                     break;
             }
         }
 
         // Load image
-        image.setSvg(`action/images/gain_${symbolName}_${settings.action.substr(-3).toLowerCase()}.svg`, {
+        image.setSvg(`action/images/gain_${symbolName}.svg`, {
+            "#Inc.display": settings.action == "gainInc" ? "show" : "none",
+            "#Dec.display": settings.action == "gainDec" ? "show" : "none",
+            "#dB.display": settings.action == "gainSet"  ? "show" : "none",
+            "$(x)": settings.dB == "" ? "-∞" : settings.dB,
             "#background.fill": settings.backColor,
             "#848484": settings.foreColor ?? "#848484",
         });
@@ -196,6 +203,11 @@ function gainControlsAction(json)
 
             case "gainDec": 
                 adjustGain(-1);
+                break;
+
+            case "gainSet":
+                currentValue = settings.dB == "" ? 0 : util.db2s(settings.dB);
+                C.bindings.invoke(bindingPointName(), currentValue);
                 break;
 
         }
