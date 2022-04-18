@@ -1,0 +1,91 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <title>com.toptensoftware.cantabile PI</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../common/css/sdpi.css">
+</head>
+
+<body>
+    <div class="sdpi-wrapper hidden">
+
+        <div type="select" class="sdpi-item">
+            <div class="sdpi-item-label">Action</div>
+            <select class="sdpi-item-value select" data-setting="action">
+                <option value="liveMode">Live Mode</option>
+                <option value="allSoundsOff">All Sounds Off</option>
+                <option value="continue">Next Part or Song</option>
+                <option value="goBack">Exit Stream Deck Page</option>
+                <option value="uiCommand">Invoke UI Command</option>
+            </select>
+        </div>
+
+        <div type="select" class="sdpi-item" data-show="currentSettings.action == 'uiCommand'">
+            <div class="sdpi-item-label">Command</div>
+            <select class="sdpi-item-value select" id="command" data-setting="command">
+            </select>
+        </div>
+
+        <div type="color" class="sdpi-item" >
+            <div class="sdpi-item-label">Back Color</div>
+            <input type="color" data-setting="backColor" class="sdpi-item-value" value="#000000" >
+        </div>
+
+        <div type="color" class="sdpi-item" >
+            <div class="sdpi-item-label">Fore Color</div>
+            <input type="color" data-setting="foreColor" class="sdpi-item-value" value="#848484" >
+        </div>
+
+    </div>
+
+    <script src="../common/common.js"></script>
+    <script src="pi.js"></script>
+    <script>
+    $SD.on('sendToPropertyInspector', jsonObj => {
+
+        // When the plugin is notified that this property inspector is appearing, it will automatically send
+        // a payload containing the available commands.  Use it to populate the command drop down.
+
+        if (jsonObj.payload.commandList)
+        {
+            // Get the command list drop down
+            let commandList = document.getElementById('command');
+
+            // Now that we've received the full port list, remove any temp placeholders added during didReceiveSettings below...
+            for (let i=commandList.options.length-1; i>=0; i--)
+            {
+                commandList.options[i].remove();
+            }
+
+            // ... and properly populate the list from the received port list
+            for (let i=0; i<jsonObj.payload.commandList.length; i++)
+            {
+                let c = jsonObj.payload.commandList[i];
+                commandList.appendChild(new Option(c.name, c.id));
+            }
+
+            // Select the correct one
+            commandList.value = currentSettings.command;
+        }
+    });
+
+    $SD.on('didReceiveSettings', (jsonObj) => {
+
+        // When settings are first received, we don't yet have the port list. Until we 
+        // get it, create a temporary entry for the currently selected port.
+        let commandList = document.getElementById('command');
+        if (commandList.value == "")
+        {
+            // Add it
+            commandList.appendChild(new Option(currentSettings.command, currentSettings.command));
+        }
+
+        // Select it
+        commandList.value = currentSettings.command;
+    });
+</script>
+
+</body>
+
+</html>

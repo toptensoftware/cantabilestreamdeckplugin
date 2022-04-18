@@ -1,4 +1,4 @@
-function appControlAction(json)
+function appActionsAction(json)
 {
     let settings = json.payload.settings;
     let image = new sdImage(json.context);
@@ -8,7 +8,7 @@ function appControlAction(json)
 
     function updateImage()
     {
-        image.setSvg(`action/images/appcontrol_${settings.action}${isHot ? "_hot" : ""}.svg`, {
+        image.setSvg(`action/images/appactions_${settings.action}${isHot ? "_hot" : ""}.svg`, {
             "#background.fill": settings.backColor,
             "#848484": settings.foreColor ?? "#848484",
         });
@@ -60,6 +60,10 @@ function appControlAction(json)
                 case "goBack":
                     $SD.api.switchToProfile(null, json.device, null);
                     break;
+
+                case "uiCommand":
+                    C.commands.invoke(settings.command);
+                    break;
             }
         },
         onDidReceiveSettings: function(jsonEvent)
@@ -82,6 +86,11 @@ function appControlAction(json)
         onWillDisappear: function(jsonEvent)
         {   
             stopWatching();
-        }
-    }
+        },
+        onPropertyInspectorDidAppear: async function(jsonEvent)
+        {
+            let cl = await GetCommandList();
+            $SD.api.sendToPropertyInspector(json.context, { commandList: cl }, json.action);
+        },
+   }
 }

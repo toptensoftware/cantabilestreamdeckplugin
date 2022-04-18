@@ -8,7 +8,7 @@ $SD.on('connected', jsn => {
 
     // This is a map of available actions
     let actions = {
-        'com.toptensoftware.cantabile.appcontrol': appControlAction,
+        'com.toptensoftware.cantabile.appactions': appActionsAction,
         'com.toptensoftware.cantabile.gaincontrols': gainControlsAction,
         'com.toptensoftware.cantabile.metronome': metronomeAction,
         'com.toptensoftware.cantabile.record': recordAction,

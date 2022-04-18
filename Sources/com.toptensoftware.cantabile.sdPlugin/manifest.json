@@ -1,9 +1,9 @@
 {
     "Actions": [
         {
-            "Icon": "action/images/actionAppControl",
-            "Name": "Application Control",
-            "PropertyInspectorPath": "propertyinspector/appControl.html",
+            "Icon": "action/images/actionAppActions",
+            "Name": "Cantabile Actions",
+            "PropertyInspectorPath": "propertyinspector/appActions.html",
             "States": 
             [
                 {
@@ -11,8 +11,8 @@
                 }
             ],
             "SupportedInMultiActions": true,
-            "Tooltip": "Live Mode, All Sounds Off and Continue buttons",
-            "UUID": "com.toptensoftware.cantabile.appcontrol"
+            "Tooltip": "Invoke Cantabile UI commands, bindings, triggers and other miscellaneous commands",
+            "UUID": "com.toptensoftware.cantabile.appactions"
         },
         {
             "Icon": "action/images/actionGainControls",
