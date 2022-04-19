@@ -18,6 +18,7 @@ $SD.on('connected', jsn => {
         'com.toptensoftware.cantabile.shownotes': showNotesAction,
         'com.toptensoftware.cantabile.tempo': tempoAction,
         'com.toptensoftware.cantabile.transport': transportAction,
+        'com.toptensoftware.cantabile.transpose': transposeAction,
     };
 
     // Register event handlers for all action types

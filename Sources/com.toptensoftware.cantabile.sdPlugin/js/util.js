@@ -166,5 +166,40 @@ var util = {};
         return util.s2db(val).toFixed(1) + " dB";
     }
 
+    util.formatInterval = function(interval)
+    {
+      if (!interval)
+        return "0";
+
+      let direction = interval < 0 ? -1 : 1;
+      interval = Math.abs(interval);
+
+      let octaves = Math.floor(interval / 12);
+      let semis = interval % 12;
+
+      return `${direction < 0 ? "-" : "+"}${octaves}.${semis}`;
+    }
+
+    util.parseInterval = function(str)
+    {
+      if (!str)
+        return 0;
+
+      let parts = str.split('.');
+      if (parts.length < 1 || parts.length > 2)
+        return 0;
+
+      let octaves = parseInt(parts[0]) || 0;
+      let semis = parseInt(parts.length == 2 ? parts[1] : 0) || 0;
+
+      let sign = octaves < 0 ? -1 : 1;
+      octaves = Math.abs(octaves);
+
+      let interval = (octaves * 12 + semis) * sign;
+      if (interval < -127 || interval > 127)
+          return 0;
+
+      return interval;
+    }
     
 })();

@@ -9,7 +9,7 @@
    inkscape:export-filename="C:\Users\Brad\Projects\CantabileStreamDeckPlugin\Sources\com.toptensoftware.cantabile.sdPlugin\pluginIcon@2x.png"
    inkscape:export-xdpi="192"
    inkscape:export-ydpi="192"
-   inkscape:version="1.1.1 (3bf5ae0d25, 2021-09-20)"
+   inkscape:version="1.1 (c68e22c387, 2021-05-23)"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg"
@@ -26,17 +26,17 @@
      guidetolerance="10"
      inkscape:pageopacity="0"
      inkscape:pageshadow="2"
-     inkscape:window-width="1920"
-     inkscape:window-height="1018"
+     inkscape:window-width="1280"
+     inkscape:window-height="738"
      id="namedview23"
      showgrid="false"
-     inkscape:zoom="10.24"
-     inkscape:cx="38.476563"
-     inkscape:cy="123.82813"
+     inkscape:zoom="6.279337"
+     inkscape:cx="82.970543"
+     inkscape:cy="129.95002"
      inkscape:window-x="-6"
      inkscape:window-y="-6"
      inkscape:window-maximized="1"
-     inkscape:current-layer="g5776"
+     inkscape:current-layer="g5025"
      inkscape:pagecheckerboard="0"
      width="210px"
      showguides="true"
@@ -451,6 +451,42 @@
            style="opacity:1;vector-effect:none;fill:#9c9c9c;fill-opacity:1;stroke:none;stroke-width:0.00594089;stop-color:#000000;stop-opacity:1"
            d="m 165.39064,636.99615 0.001,0.74491 c -0.0384,-0.0192 -0.11158,-0.0889 -0.28189,-0.009 -0.16471,0.0777 -0.21264,0.29555 -0.10228,0.37292 0.15751,0.11051 0.49344,-0.034 0.4971,-0.23393 l -0.001,-1.16391 -0.94966,0.24679 0.001,0.9964 c -0.0384,-0.0192 -0.11143,-0.0889 -0.28188,-0.009 -0.16473,0.0777 -0.21264,0.29555 -0.10228,0.37292 0.15751,0.11051 0.49344,-0.034 0.4971,-0.23393 l -10e-4,-0.8908 z"
            sodipodi:nodetypes="ccccccccccccc" />
+        <rect
+           style="fill:#2d2d2d;fill-opacity:1;stroke:none;stroke-width:0.648441;stop-color:#000000"
+           id="rect895"
+           width="1.6452273"
+           height="1.6452273"
+           x="168.92093"
+           y="636.70721"
+           inkscape-export-transparent="1">
+          <title
+             id="title893">action/images/actionTranspose</title>
+        </rect>
+        <g
+           id="g981"
+           transform="translate(-0.27352239,0.27615301)">
+          <path
+             style="fill:#000000;fill-opacity:0;stroke:#9c9c9c;stroke-width:0.0822618px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+             d="m 169.19445,637.2456 h 1.64523"
+             id="path862" />
+          <path
+             id="path5258"
+             style="fill:#9c9c9c;fill-opacity:1;stroke:none;stroke-width:0.113171;stop-color:#000000"
+             d="m 169.72613,636.92295 c -0.25022,0 -0.44225,0.10388 -0.44167,0.32444 4.3e-4,0.17645 0.21148,0.33705 0.46169,0.33705 0.25023,0 0.45082,-0.12475 0.44722,-0.33176 -0.004,-0.19411 -0.21702,-0.32973 -0.46724,-0.32973 z m -0.0249,0.0453 c 0.0992,10e-4 0.18028,0.10245 0.21528,0.23854 0.0393,0.15284 0.009,0.2965 -0.10927,0.32313 -0.10034,0.0224 -0.20922,-0.0501 -0.25156,-0.23037 -0.0361,-0.15363 -0.008,-0.30009 0.10822,-0.32719 0.0131,-0.004 0.0252,-0.005 0.0374,-0.005 z" />
+        </g>
+      </g>
+      <g
+         id="g10050"
+         transform="matrix(0.65716564,0,0,0.65716564,171.90963,250.06912)"
+         style="stroke-width:1.52169">
+        <path
+           id="rect908-9"
+           style="font-variation-settings:normal;vector-effect:none;fill:#9c9c9c;fill-opacity:1;stroke:none;stroke-width:5.45152;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000"
+           d="m 490.49298,733.38399 h 10.21938 l -5.10958,4.65659 z" />
+        <path
+           id="path10046"
+           style="font-variation-settings:normal;vector-effect:none;fill:#9c9c9c;fill-opacity:1;stroke:none;stroke-width:5.45152;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000"
+           d="m 490.49298,726.04058 h 10.21938 l -5.10958,-4.65659 z" />
       </g>
     </g>
   </g>

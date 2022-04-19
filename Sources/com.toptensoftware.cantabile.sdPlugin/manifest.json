@@ -142,6 +142,20 @@
             "SupportedInMultiActions": false,
             "Tooltip": "Master Transport Controls",
             "UUID": "com.toptensoftware.cantabile.transport"
+        },
+        {
+            "Icon": "action/images/actionTranspose",
+            "Name": "Transpose",
+            "PropertyInspectorPath": "propertyinspector/transpose.html",
+            "States": 
+            [
+                {
+                    "Image": "action/images/blank"
+                }
+            ],
+            "SupportedInMultiActions": false,
+            "Tooltip": "Transpose Controls",
+            "UUID": "com.toptensoftware.cantabile.transpose"
         }
     ],
     "Profiles": [
