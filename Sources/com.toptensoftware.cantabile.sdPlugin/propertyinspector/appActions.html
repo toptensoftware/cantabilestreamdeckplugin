@@ -70,10 +70,11 @@
 
     function currentBindingPoint()
     {
-        if (!bindingPointList)
-            return {};
-        if (currentSettings.action != 'bindingPoint')
-            return {};
+        if (!bindingPointList || currentSettings.action != 'bindingPoint')
+            return {
+                kind: "command",
+                parameterKind: "none",
+            };
         return bindingPointList.find(x => x.name == currentSettings.bindingPoint);
     }
 
