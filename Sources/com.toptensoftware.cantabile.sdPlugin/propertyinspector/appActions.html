@@ -13,6 +13,7 @@
         <div type="select" class="sdpi-item">
             <div class="sdpi-item-label">Action</div>
             <select class="sdpi-item-value select" data-setting="action">
+                <option value="powerButton">Power Button</option>
                 <option value="liveMode">Live Mode</option>
                 <option value="allSoundsOff">All Sounds Off</option>
                 <option value="continue">Next Part or Song</option>
@@ -58,6 +59,10 @@
         <div type="color" class="sdpi-item" >
             <div class="sdpi-item-label">Fore Color</div>
             <input type="color" data-setting="foreColor" class="sdpi-item-value" value="#848484" >
+        </div>
+
+        <div class="sdpi-item" id="only_a_button">
+            <button onclick="openConnectionSettings()" class="sdpi-item-value">Connection Settings</button>
         </div>
 
     </div>
@@ -146,6 +151,13 @@
         // Select it
         commandList.value = currentSettings.command;
     });
+
+    function openConnectionSettings()
+    {
+        window.xtWindow = window.open('connectionSettings.html', 'Connection Settings');
+        setTimeout(() => window.xtWindow.postMessage('initPropertyInspector', '*'), 1500);
+    }
+
 </script>
 
 </body>

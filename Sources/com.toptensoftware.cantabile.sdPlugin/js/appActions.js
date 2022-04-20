@@ -3,14 +3,32 @@ function appActionsAction(json)
     let settings = json.payload.settings;
     let image = new sdImage(json.context);
     let watch;
+    let watching;
     let isHot = false;
+    let attemptingEngineStart = false;
 
 
     function updateImage()
     {
+        let foreColor = settings.foreColor ?? "#848484";
+        if (settings.action == "powerButton")
+        {
+            if (attemptingEngineStart)
+            {
+                foreColor = "#FF5500";
+            }
+            else if (C.state == "connected")
+            {
+                if (C.application.busy)
+                    foreColor = "#FF5500";
+                else
+                    foreColor = "#00FF00";
+            }
+        }
+        
         image.setSvg(`action/images/appactions_${settings.action}${isHot ? "_hot" : ""}.svg`, {
             "#background.fill": settings.backColor,
-            "#848484": settings.foreColor ?? "#848484",
+            "#848484": foreColor,
         });
     }
 
@@ -18,9 +36,16 @@ function appActionsAction(json)
     {
         watch?.unwatch();
         watch = null;
+
+        if (watching)
+        {
+            C.application.off('busyChanged', updateImage);
+            C.off('stateChanged', updateImage);
+        }
+        watching = false;
     }
 
-    function updateWatchLiveMode()
+    function startWatching()
     {
         // Disconnect
         stopWatching();
@@ -37,7 +62,16 @@ function appActionsAction(json)
 
             });
         }
+
+        if (settings.action == "powerButton")
+        {
+            C.application.on('busyChanged', updateImage);
+            C.on('stateChanged', updateImage);
+        }
+
+        watching = true;
     }
+
 
     return {
 
@@ -45,10 +79,26 @@ function appActionsAction(json)
         {
             switch (settings.action)
             {
+                case "powerButton": 
+                    if (C.state != "connected")
+                    {
+                        // When starting engine, give some feedback that the button press
+                        // was detected by temporarily showing the button in a busy state
+                        attemptingEngineStart = true;
+                        updateImage();
+                        attemptingEngineStart = false;
+
+                        // In case the engine fails to start (app not running, or options open), 
+                        // reset the fake busy state after 3 seconds
+                        setTimeout(updateImage, 3000);
+                    }
+                    C.engine.startStop();
+                    break;
+
                 case "liveMode": 
                     C.bindings.invoke("global.view.liveMode", isHot ? 0 : 1);
                     break;
-
+    
                 case "allSoundsOff": 
                     C.bindings.invoke("global.engine.allSoundsOff");
                     break;
@@ -100,7 +150,7 @@ function appActionsAction(json)
                 $SD.api.setSettings(json.context, settings);
             }
 
-            updateWatchLiveMode();
+            startWatching();
             updateImage();
         },
         onWillDisappear: function(jsonEvent)

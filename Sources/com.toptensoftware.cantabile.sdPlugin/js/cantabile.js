@@ -3,11 +3,7 @@ Cantabile.EventEmitter.defaultMaxListeners = 64;
 
 // Create Cantabile object
 var C = new Cantabile();
-C.socketUrl = "ws://localhost:35007/api/socket/";
-
-// Connect
 C.on('stateChanged', state => console.log(`STATE: ${state}`));
-C.connect();
 
 // Open objects
 C.application.open();
@@ -17,6 +13,13 @@ C.song.open();
 C.bindings.open();
 C.commands.open();
 
+function connectCantabile(host)
+{
+    // Disconnect, change host and reconnect
+    C.disconnect();
+    C.host = host;
+    C.connect();
+}
 
 
 let bindingPoints = null;

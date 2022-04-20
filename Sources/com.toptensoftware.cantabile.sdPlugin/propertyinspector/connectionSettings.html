@@ -1,0 +1,34 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <title>com.toptensoftware.cantabile PI</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../common/css/sdpi.css">
+</head>
+
+<body>
+    <div class="sdpi-wrapper">
+
+        <h1>Connection Settings</h1>
+
+        <div class="sdpi-item">
+            <div class="sdpi-item-label">Host</div>
+            <input class="sdpi-item-value" type="text" value="http://localhost:35007/" >
+        </div>
+
+    </div>
+
+    <script src="../common/common.js"></script>
+    <script>
+
+    $SD.api.getGlobalSettings();
+    $SD.on('didReceiveGlobalSettings', (jsonObj) => {
+        alert("Oi!");
+    });
+
+    </script>
+
+</body>
+
+</html>

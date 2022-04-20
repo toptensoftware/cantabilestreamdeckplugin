@@ -6,6 +6,12 @@ let activeActions = new Map();
 $SD.on('connected', jsn => {
     debugLog('Connected Plugin:', jsn);
 
+    // Request global settings
+    $SD.on('didReceiveGlobalSettings', (jsonObj) => {
+        connectCantabile(jsonObj?.payload?.settings?.hostUrl ?? "http://localhost:35007/");
+    });
+    $SD.api.getGlobalSettings();
+
     // This is a map of available actions
     let actions = {
         'com.toptensoftware.cantabile.appactions': appActionsAction,

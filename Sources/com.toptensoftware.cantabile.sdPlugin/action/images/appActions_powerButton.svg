@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="19.049999mm"
+   height="19.049999mm"
+   viewBox="0 0 19.049999 19.049999"
+   version="1.1"
+   id="svg19813"
+   inkscape:version="1.1.1 (3bf5ae0d25, 2021-09-20)"
+   sodipodi:docname="appActions_powerButton.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview19815"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:document-units="mm"
+     showgrid="false"
+     fit-margin-top="0"
+     fit-margin-left="0"
+     fit-margin-right="0"
+     fit-margin-bottom="0"
+     inkscape:zoom="5.1241863"
+     inkscape:cx="-32.005081"
+     inkscape:cy="40.006352"
+     inkscape:window-width="1920"
+     inkscape:window-height="1018"
+     inkscape:window-x="-6"
+     inkscape:window-y="-6"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g994" />
+  <defs
+     id="defs19810" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-79.285851,-80.52504)">
+    <g
+       id="g994"
+       transform="matrix(0.52121516,0,0,0.52121516,80.992623,82.231812)">
+      <rect
+         style="fill:#000000;stroke:none;stroke-width:845.167;stop-color:#000000"
+         id="background"
+         width="36.549206"
+         height="36.549206"
+         x="-3.2746024"
+         y="-3.2746024" />
+      <path
+         style="fill:#848484;fill-opacity:0.3764706;stroke:#848484;stroke-width:0.69836629;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-variation-settings:normal;opacity:1;vector-effect:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
+         d="m 23.64,16.564998 c 0,4.730174 -3.865191,8.57037 -8.64,8.57037 -4.774809,0 -8.6399996,-3.840196 -8.6399996,-8.57037 0,-3.5076 2.1443295,-6.6232561 5.3636356,-7.9330978 L 10.641116,5.9548525 C 6.3471499,7.7019418 3.4800004,11.867836 3.4800004,16.564998 c 0,6.331885 5.160748,11.459259 11.5199996,11.459259 6.359252,0 11.52,-5.127374 11.52,-11.459259 0,-4.658494 -2.820182,-8.7969334 -7.061654,-10.5691336 L 18.350938,8.66265 C 21.530932,9.9913362 23.64,13.086261 23.64,16.564998 Z m -7.053496,-12.9096848 10e-4,-1.6780356 -2.880003,-0.00141 -0.0075,12.0781304 2.880004,0.0014 z"
+         id="path1108" />
+    </g>
+  </g>
+</svg>
