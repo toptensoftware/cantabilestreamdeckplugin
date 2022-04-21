@@ -179,12 +179,28 @@ function statesAction(json)
                 }
                 break;
 
+            case "first": 
+                C.songStates.loadFirstState(false);
+                break;
+
+            case "last": 
+                C.songStates.loadLastState(false);
+                break;
+
             case "next": 
                 C.songStates.loadNextState(1, false, false);
                 break;
 
             case "prev": 
                 C.songStates.loadNextState(-1, false, false);
+                break;
+
+            case "firstDelayed": 
+                C.songStates.loadFirstState(true);
+                break;
+
+            case "lastDelayed": 
+                C.songStates.loadLastState(true);
                 break;
 
             case "nextDelayed": 

@@ -183,12 +183,28 @@ function setlistAction(json)
                 }
                 break;
 
+            case "first": 
+                C.setList.loadFirstSong(false);
+                break;
+
+            case "last": 
+                C.setList.loadLastSong(false);
+                break;
+
             case "next": 
                 C.setList.loadNextSong(1, false, false);
                 break;
 
             case "prev": 
                 C.setList.loadNextSong(-1, false, false);
+                break;
+
+            case "firstDelayed": 
+                C.setList.loadFirstSong(true);
+                break;
+
+            case "lastDelayed": 
+                C.setList.loadLastSong(true);
                 break;
 
             case "nextDelayed": 

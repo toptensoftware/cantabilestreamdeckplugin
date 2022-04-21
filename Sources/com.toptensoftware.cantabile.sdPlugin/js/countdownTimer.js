@@ -12,6 +12,7 @@ function countdownTimerAction(json)
 
     let longHoldTimeout = false;
 
+    // From here: https://stackoverflow.com/a/18473154/77002
     function polarToCartesian(centerX, centerY, radius, angleInDegrees) {
         var angleInRadians = (angleInDegrees-90) * Math.PI / 180.0;
       
