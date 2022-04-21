@@ -54,7 +54,6 @@ function recordAction(json)
             if (!settings.hasOwnProperty('backColor'))
             {
                 settings = {
-                    action: "play",
                     backColor: "#000000",
                     foreColor: "#848484",
                 };

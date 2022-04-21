@@ -15,6 +15,20 @@
             "UUID": "com.toptensoftware.cantabile.appactions"
         },
         {
+            "Icon": "action/images/actionCountdownTimer",
+            "Name": "Countdown Timer",
+            "PropertyInspectorPath": "propertyinspector/countdownTimer.html",
+            "States": 
+            [
+                {
+                    "Image": "action/images/blank"
+                }
+            ],
+            "SupportedInMultiActions": true,
+            "Tooltip": "Control Cantabile's built-in countdown timer",
+            "UUID": "com.toptensoftware.cantabile.countdowntimer"
+        },
+        {
             "Icon": "action/images/actionGainControls",
             "Name": "Gain Controls",
             "PropertyInspectorPath": "propertyinspector/gainControls.html",

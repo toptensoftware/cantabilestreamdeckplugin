@@ -201,5 +201,54 @@ var util = {};
 
       return interval;
     }
-    
+
+    util.formatSeconds = function(seconds)
+    {
+      if (seconds >= 3600)
+          return `${Math.floor(seconds / 3600)}:${(Math.floor(seconds / 60) % 60).toString().padStart(2, 0)}:${(seconds%60).toString().padStart(2, 0)}`;
+      else
+        return `${Math.floor(seconds/60).toString().padStart(2, 0)}:${(seconds%60).toString().padStart(2, 0)}`;
+    }
+
+    util.parseSeconds = function(str)
+    {
+      if (str.endsWith("h"))
+      {
+        return Number(str.substring(0, str.length - 1)) * 60 * 60;
+      }
+
+      if (str.endsWith("m"))
+      {
+        return Number(str.substring(0, str.length - 1)) * 60;
+      }
+
+      if (str.endsWith("s"))
+      {
+        return Number(str.substring(0, str.length - 1));
+      }
+
+      var parts = str.split(':');
+      if (parts.length == 1)
+        return parseInt(parts[0]);
+
+      if (parts.length == 2)
+        return parseInt(parts[0]) * 60 + parseInt(parts[1]);
+
+      if (parts.length == 3)
+        return parseInt(parts[0]) * 3600 + parseInt(parts[1]) * 60 + parseInt(parts[2]);
+
+      return 0;
+    }
+
+    util.parseSecondsList = function(str)
+    {
+      if (!str)
+        return [];
+      // Parse the split points into a sorted array of scalar values
+      return str.split(' ')
+                      .filter(x=>!!x)
+                      .map(x=> util.parseSeconds(x));
+    }
+
+
 })();
