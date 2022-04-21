@@ -143,7 +143,7 @@ function appActionsAction(json)
             if (!settings.hasOwnProperty('backColor'))
             {
                 settings = {
-                    action: "liveMode",
+                    action: "powerButton",
                     backColor: "#000000",
                     foreColor: "#848484",
                 };

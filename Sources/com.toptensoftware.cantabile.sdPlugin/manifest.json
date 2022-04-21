@@ -194,6 +194,7 @@
     "Category": "Cantabile",
     "CategoryIcon": "pluginIcon",
     "URL": "https://www.cantabilesoftware.com/",
+    "DefaultWindowSize": [330, 410],
     "Version": "1.0.0",
     "OS": [
         {
