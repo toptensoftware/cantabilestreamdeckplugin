@@ -8,7 +8,7 @@ $SD.on('connected', jsn => {
 
     // Request global settings
     $SD.on('didReceiveGlobalSettings', (jsonObj) => {
-        connectCantabile(jsonObj?.payload?.settings?.hostUrl ?? "http://localhost:35007/");
+        connectCantabile(jsonObj?.payload?.settings?.host ?? "http://localhost:35007/");
     });
     $SD.api.getGlobalSettings();
 

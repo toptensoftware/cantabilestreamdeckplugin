@@ -61,7 +61,7 @@
             <input type="color" data-setting="foreColor" class="sdpi-item-value" value="#848484" >
         </div>
 
-        <div class="sdpi-item" id="only_a_button">
+        <div class="sdpi-item" >
             <button onclick="openConnectionSettings()" class="sdpi-item-value">Connection Settings</button>
         </div>
 
@@ -152,11 +152,38 @@
         commandList.value = currentSettings.command;
     });
 
-    function openConnectionSettings()
+
+    function getGlobalSettings()
     {
-        window.xtWindow = window.open('connectionSettings.html', 'Connection Settings');
-        setTimeout(() => window.xtWindow.postMessage('initPropertyInspector', '*'), 1500);
+        return new Promise((resolve, reject) => {
+
+            let rem = $SD.on('didReceiveGlobalSettings', (json) => {
+                rem();
+                resolve(json?.payload?.settings ?? {});
+            });
+            $SD.api.getGlobalSettings();
+
+        });
     }
+
+    async function openConnectionSettings()
+    {
+        // Get the settings
+        let settings = await getGlobalSettings();
+
+        // Open the window and give it the settings
+        window.xtWindow = window.open('connectionSettings.html', 'Connection Settings');
+        window.xtWindow.plugin_settings = settings;
+    }
+
+    window.addEventListener('message', function(ev) {
+    
+        if (ev.data.settings)
+        {
+            $SD.api.setGlobalSettings(null, ev.data.settings);
+        }
+
+    });
 
 </script>
 

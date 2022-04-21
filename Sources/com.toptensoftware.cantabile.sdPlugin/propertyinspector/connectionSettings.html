@@ -14,7 +14,11 @@
 
         <div class="sdpi-item">
             <div class="sdpi-item-label">Host</div>
-            <input class="sdpi-item-value" type="text" value="http://localhost:35007/" >
+            <input class="sdpi-item-value" type="text" id="host" >
+        </div>
+
+        <div class="sdpi-item" >
+            <button onclick="save()" class="sdpi-item-value">Save</button>
         </div>
 
     </div>
@@ -22,10 +26,15 @@
     <script src="../common/common.js"></script>
     <script>
 
-    $SD.api.getGlobalSettings();
-    $SD.on('didReceiveGlobalSettings', (jsonObj) => {
-        alert("Oi!");
-    });
+        // Initialize settings
+        document.getElementById("host").value = plugin_settings.host;
+
+        function save()
+        {
+            plugin_settings.host = document.getElementById("host").value;
+            window.opener.postMessage({ settings: plugin_settings });
+            window.close();
+        }
 
     </script>
 
