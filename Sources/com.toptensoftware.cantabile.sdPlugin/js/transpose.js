@@ -24,6 +24,16 @@ function transposeAction(json)
                 img = "down";
                 break;
 
+            case "transposeOctaveUp":
+            case "transposeOctaveUpSnapped":
+                img = "upOctave";
+                break;
+
+            case "transposeOctaveDown":
+            case "transposeOctaveDownSnapped":
+                img = "downOctave";
+                break;
+
             case "transposeSet":
                 let t = util.parseInterval(settings.transpose);
                 if (t < 0)
@@ -114,24 +124,6 @@ function transposeAction(json)
     }
 
 
-    function adjustTranspose(dir)
-    {
-        if (currentValue == null)
-            return null;
-
-        let oldValue = currentValue;
-
-        currentValue += dir;
-
-
-        // Set new value (if changed)
-        if (currentValue != oldValue)
-        {
-            C.bindings.invoke("global.songLevels.transpose", currentValue);
-            $SD.broadcast(json.device, json.context, { localTransposeAdjust: true });
-        }
-    }
-
     function doAction()
     {
         hideValueUntil = Date.now() + 550;
@@ -139,12 +131,24 @@ function transposeAction(json)
 
         switch (settings.action)
         {
+            /*
             case "transposeUp": 
                 adjustTranspose(1);
                 break;
 
             case "transposeDown": 
                 adjustTranspose(-1);
+               break;
+            */
+
+            case "transposeUp": 
+            case "transposeDown": 
+            case "transposeOctaveUp": 
+            case "transposeOctaveUpSnapped": 
+            case "transposeOctaveDown": 
+            case "transposeOctaveDownSnapped": 
+                C.bindings.invoke("global.songLevels." + settings.action);
+                $SD.broadcast(json.device, json.context, { localTransposeAdjust: true });
                 break;
 
             case "transposeSet":
