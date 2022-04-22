@@ -75,6 +75,7 @@ function countdownTimerAction(json)
         let progressRingD = describeArc(19.049999/2, 19.049999/2, 8.8, 0, 360 * sr / st);
 
 
+        image.disabled = C.state != "connected";
         image.setSvg(`action/images/countdownTimer.svg`, {
             "#progressRing.d": progressRingD,
             "#background.fill": settings.backColor,
@@ -200,6 +201,10 @@ function countdownTimerAction(json)
         onWillDisappear: function(jsonEvent)
         {   
             stopWatching();
+        },
+        onConnectionStateChanged: function()
+        {
+            updateImage();
         }
     }
 }

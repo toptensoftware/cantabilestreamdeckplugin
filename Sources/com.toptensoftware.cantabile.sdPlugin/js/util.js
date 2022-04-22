@@ -63,7 +63,7 @@ var util = {};
 
     util.encodeParams = function(obj)
     {
-        return "?".concat(Object.keys(obj).map(e => `${encodeURIComponent(e)}=${encodeURIComponent(obj[e])}`).join("&"))
+        return Object.keys(obj).map(e => `${encodeURIComponent(e)}=${encodeURIComponent(obj[e])}`).join("&");
     }
 
     function getHexComponent(hex, pos)

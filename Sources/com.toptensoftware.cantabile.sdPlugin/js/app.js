@@ -12,6 +12,15 @@ $SD.on('connected', jsn => {
     });
     $SD.api.getGlobalSettings();
 
+    // Notify all actions when the connection state changes
+    C.on('stateChanged', function()
+    {
+        for (let kv of activeActions)
+        {
+            kv[1].handler.onConnectionStateChanged?.();
+        }
+    });
+
     // This is a map of available actions
     let actions = {
         'com.toptensoftware.cantabile.appactions': appActionsAction,

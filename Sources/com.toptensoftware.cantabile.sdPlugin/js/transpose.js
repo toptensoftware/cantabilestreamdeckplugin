@@ -46,6 +46,7 @@ function transposeAction(json)
         }
 
         // Load image
+        image.disabled = C.state != "connected";
         image.setSvg(`action/images/transpose_${img}.svg`, {
             "$(T)": util.formatInterval(util.parseInterval(settings.transpose)),
             "#background.fill": settings.backColor,
@@ -221,6 +222,10 @@ function transposeAction(json)
         onWillDisappear: function(jsonEvent)
         {   
             stopWatching();
+        },
+        onConnectionStateChanged: function()
+        {
+            updateImage();
         },
         onBroadcast: function(senderContext, payload)
         {

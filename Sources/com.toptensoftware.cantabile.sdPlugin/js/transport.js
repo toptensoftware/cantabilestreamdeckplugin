@@ -9,22 +9,13 @@ function transportAction(json)
         svgUtils.setImage(json.context, `action/images/play.svg`);
     }
 
-    C.transport.on('stateChanged', stateChanged);
-
-    function stateChanged()
-    {
-        if (isChecked != showChecked())
-        {
-            updateImage();
-        }
-    }
-
     function updateImage()
     {
         isChecked = showChecked();
+        image.disabled = C.state != "connected";
         image.setSvg(`action/images/transport_${settings.action}${isChecked ? "_hot" : ""}.svg`, {
             "#background.fill": settings.backColor,
-            "#848484": settings.foreColor ?? "#848484",
+            "#848484": settings.foreColor ?? "#848484"
         });
     }
 
@@ -35,6 +26,35 @@ function transportAction(json)
             case "play": return C.transport.state == "playing";
             case "pause": return C.transport.state == "paused";
             deafult: return false;
+        }
+    }
+
+    function stateChanged()
+    {
+        if (isChecked != showChecked())
+        {
+            updateImage();
+        }
+    }
+
+
+    let watching = false;
+
+    function startWatching()
+    {
+        stopWatching();
+
+        C.transport.on('stateChanged', stateChanged);
+        watching = true;
+
+    }
+
+    function stopWatching()
+    {
+        if (watching)
+        {
+            C.transport.off('stateChanged', stateChanged);
+            watching = false;
         }
     }
 
@@ -64,10 +84,16 @@ function transportAction(json)
             }
 
             updateImage();
+            startWatching();
         },
         onWillDisappear: function(jsonEvent)
         {   
             C.transport.removeListener('stateChanged', stateChanged)
+            stopWatching();
+        },
+        onConnectionStateChanged: function()
+        {
+            updateImage();
         }
     }
 }

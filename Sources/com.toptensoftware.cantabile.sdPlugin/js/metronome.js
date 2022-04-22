@@ -53,6 +53,7 @@ function metronomeAction(json)
     {
         var ts = parseTimeSig();
 
+        image.disabled = C.state != "connected";
         image.setSvg(`action/images/${imageMap[settings.action]}${isHot ? "_hot" : ""}.svg`, {
             "$(T)": settings.tempo,
             "$(n)": ts?.n ?? "?",
@@ -205,6 +206,10 @@ function metronomeAction(json)
         onWillDisappear: function(jsonEvent)
         {   
             stopWatching();
+        },
+        onConnectionStateChanged: function()
+        {
+            updateImage();
         }
     }
 }

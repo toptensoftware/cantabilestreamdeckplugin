@@ -28,7 +28,7 @@
      fit-margin-right="0"
      fit-margin-bottom="0"
      inkscape:zoom="4"
-     inkscape:cx="41.375"
+     inkscape:cx="27"
      inkscape:cy="34.5"
      inkscape:window-width="1920"
      inkscape:window-height="1018"
@@ -42,24 +42,23 @@
   <g
      inkscape:label="Layer 1"
      inkscape:groupmode="layer"
-     id="layer1"
-     transform="translate(-79.285851,-80.52504)">
+     id="layer1">
     <rect
        style="fill:#000000;stroke:none;stroke-width:440.514;stop-color:#000000"
        id="background"
        width="19.050001"
        height="19.050001"
-       x="79.285851"
-       y="80.52504" />
+       x="-5.7220461e-07"
+       y="-5.7220461e-07" />
     <path
        id="rect27089"
        style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#848484;fill-opacity:1;stroke:none;stroke-width:1.19452;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
-       d="m 85.224848,92.081285 c -0.273194,-0.136597 -0.793348,-0.631608 -2.004405,-0.06043 -1.171288,0.55243 -1.511994,2.101534 -0.727712,2.651728 1.120095,0.785793 3.508724,-0.24116 3.534713,-1.663337 l -0.01203,-8.008435 h -0.802595 z" />
+       d="m 5.9389969,11.556245 c -0.273194,-0.136597 -0.793348,-0.631608 -2.004405,-0.06043 -1.171288,0.55243 -1.511994,2.101534 -0.727712,2.651728 1.120095,0.785793 3.508724,-0.24116 3.534713,-1.663337 l -0.01203,-8.0084352 h -0.802595 z" />
     <g
        id="g88027"
-       transform="matrix(0.90271006,0,0,0.90271006,8.6589802,8.7609619)">
+       transform="matrix(0.90271006,0,0,0.90271006,-70.626871,-71.764078)">
       <ellipse
-         style="fill:#9c9c9c;stroke:#848484;stroke-width:0.74996395;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;stop-color:#000000;fill-opacity:0.22352941"
+         style="fill:#9c9c9c;fill-opacity:0.223529;stroke:#848484;stroke-width:0.749964;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;stop-color:#000000"
          id="path54861"
          cx="91.72126"
          cy="90.050041"

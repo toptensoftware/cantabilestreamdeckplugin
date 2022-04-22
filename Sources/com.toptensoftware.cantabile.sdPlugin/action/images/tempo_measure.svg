@@ -28,7 +28,7 @@
      fit-margin-right="0"
      fit-margin-bottom="0"
      inkscape:zoom="5.1241863"
-     inkscape:cx="-20.783788"
+     inkscape:cx="-32.005081"
      inkscape:cy="40.006352"
      inkscape:window-width="1920"
      inkscape:window-height="1018"
@@ -41,26 +41,25 @@
   <g
      inkscape:label="Layer 1"
      inkscape:groupmode="layer"
-     id="layer1"
-     transform="translate(-79.285851,-80.52504)">
+     id="layer1">
     <rect
        style="fill:#000000;stroke:none;stroke-width:440.514;stop-color:#000000"
        id="background"
        width="19.049999"
        height="19.049999"
-       x="79.285851"
-       y="80.52504" />
+       x="0"
+       y="0" />
     <rect
        style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#00a500;fill-opacity:1;stroke-width:1.43792;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
        id="rect53942"
        width="16.352255"
        height="16.404167"
-       x="80.608765"
-       y="81.847954"
+       x="1.3229141"
+       y="1.3229141"
        ry="2.168637" />
     <path
        id="rect27089"
        style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1.43022;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
-       d="m 90.219494,91.516284 c -0.327099,-0.16355 -0.949889,-0.756236 -2.399908,-0.07236 -1.402403,0.661434 -1.810336,2.516202 -0.871301,3.174958 1.341108,0.940844 4.201054,-0.288744 4.232171,-1.991541 l -0.0144,-9.588635 h -0.960961 z" />
+       d="m 10.933643,10.991244 c -0.327099,-0.16355 -0.9498885,-0.756236 -2.3999075,-0.07236 -1.402403,0.661434 -1.810336,2.516202 -0.871301,3.174958 1.341108,0.940844 4.2010535,-0.288744 4.2321705,-1.991541 l -0.0144,-9.5886347 h -0.960961 z" />
   </g>
 </svg>

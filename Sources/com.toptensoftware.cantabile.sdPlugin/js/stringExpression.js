@@ -7,6 +7,7 @@ function stringExpressionAction(json)
 
     function onText(value)
     {
+        image.disabled = C.state != "connected";
         image.setText(value, settings.backColor, settings.foreColor);
     }
 
@@ -50,6 +51,10 @@ function stringExpressionAction(json)
         onWillDisappear: function(jsonEvent)
         {   
             unwatchText();
+        },
+        onConnectionStateChanged: function()
+        {
+            updateImage();
         }
     }
 }

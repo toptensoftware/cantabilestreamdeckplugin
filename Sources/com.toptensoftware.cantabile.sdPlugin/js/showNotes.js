@@ -6,6 +6,7 @@ function showNotesAction(json)
 
     function updateImage()
     {
+        image.disabled = C.state != "connected";
         image.setSvg(`action/images/showNotes_${settings.action}.svg`, {
             "#background.fill": settings.backColor,
             "#848484": settings.foreColor ?? "#848484",
@@ -101,7 +102,11 @@ function showNotesAction(json)
             updateImage();
         },
         onWillDisappear: function(jsonEvent)
-        {   
+        {  
+        },
+        onConnectionStateChanged: function()
+        {
+            updateImage();
         }
     }
 }

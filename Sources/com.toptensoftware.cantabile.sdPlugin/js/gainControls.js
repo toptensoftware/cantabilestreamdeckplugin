@@ -50,6 +50,7 @@ function gainControlsAction(json)
         }
 
         // Load image
+        image.disabled = C.state != "connected";
         image.setSvg(`action/images/gain_${symbolName}.svg`, {
             "#Inc.display": settings.action == "gainInc" ? "show" : "none",
             "#Dec.display": settings.action == "gainDec" ? "show" : "none",
@@ -295,6 +296,10 @@ function gainControlsAction(json)
         onWillDisappear: function(jsonEvent)
         {   
             stopWatching();
+        },
+        onConnectionStateChanged: function()
+        {
+            updateImage();
         },
         onPropertyInspectorDidAppear: async function(jsonEvent)
         {

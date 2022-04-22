@@ -25,6 +25,10 @@ function appActionsAction(json)
                     foreColor = "#00FF00";
             }
         }
+        else
+        {
+            image.disabled = C.state != "connected";
+        }
         
         image.setSvg(`action/images/appactions_${settings.action}${isHot ? "_hot" : ""}.svg`, {
             "#background.fill": settings.backColor,
@@ -156,6 +160,10 @@ function appActionsAction(json)
         onWillDisappear: function(jsonEvent)
         {   
             stopWatching();
+        },
+        onConnectionStateChanged: function()
+        {
+            updateImage();
         },
         onPropertyInspectorDidAppear: async function(jsonEvent)
         {

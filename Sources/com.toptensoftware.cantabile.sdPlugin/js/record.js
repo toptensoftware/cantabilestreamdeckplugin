@@ -24,6 +24,7 @@ function recordAction(json)
 
     function updateImage()
     {
+        image.disabled = C.state != "connected";
         image.setSvg(`action/images/record${isRecording ? "_hot" : ""}${isAutoRecord ? "_auto" : ""}.svg`, {
             "#background.fill": settings.backColor,
             "#848484": settings.foreColor ?? "#848484",
@@ -66,6 +67,11 @@ function recordAction(json)
         {   
             watch1.unwatch();
             watch2.unwatch();
+        },
+        onConnectionStateChanged: function()
+        {
+            updateImage();
         }
+
     }
 }

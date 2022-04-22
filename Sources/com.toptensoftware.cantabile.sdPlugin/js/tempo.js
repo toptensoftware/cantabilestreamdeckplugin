@@ -36,6 +36,7 @@ function tempoAction(json)
     {
         let suppressFlash = Date.now() < suppressFlashUntil;
 
+        image.disabled = C.state != "connected";
         if (!suppressFlash && isMeasure && settings.flashMeasure)
         {
             image.setSvg(imageMeasure);
@@ -143,15 +144,15 @@ function tempoAction(json)
 
             // Pre-calculate the image url query strings to save doing it every time
             // the beat on/off occurs
-            imageOff = `action/images/tempo.svg${util.encodeParams({
+            imageOff = `action/images/tempo.svg?${util.encodeParams({
                 "#background.fill": settings.backColor,
                 "#848484": settings.foreColor ?? "#848484",
             })}`;
-            imageMeasure = `action/images/tempo.svg${util.encodeParams({
+            imageMeasure = `action/images/tempo.svg?${util.encodeParams({
                 "#background.fill": settings.measureColor,
                 "#848484": settings.foreColor ?? "#848484",
             })}`;
-            imageBeat = `action/images/tempo.svg${util.encodeParams({
+            imageBeat = `action/images/tempo.svg?${util.encodeParams({
                 "#background.fill": settings.beatColor,
                 "#848484": settings.foreColor ?? "#848484",
             })}`;
@@ -164,6 +165,10 @@ function tempoAction(json)
         {   
             unwatchBeats();
             unwatchText();
+        },
+        onConnectionStateChanged: function()
+        {
+            updateImage();
         }
     }
 }

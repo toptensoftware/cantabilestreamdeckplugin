@@ -52,6 +52,8 @@ function setlistAction(json)
     // Update the image
     function updateImage()
     {
+        image.disabled = C.state != "connected";
+
         if (settings.action == "loadByIndex")
         {
             let resolvedIndex = resolveIndex();
@@ -415,6 +417,10 @@ function setlistAction(json)
         onWillDisappear: function(jsonEvent)
         {   
             stopWatching();
+        },
+        onConnectionStateChanged: function()
+        {
+            updateImage();
         },
         onBroadcastSettings: function(jsonEvent)
         {

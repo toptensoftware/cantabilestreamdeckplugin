@@ -7,7 +7,7 @@
    viewBox="0 0 19.049999 19.049999"
    version="1.1"
    id="svg19813"
-   inkscape:version="1.1 (c68e22c387, 2021-05-23)"
+   inkscape:version="1.1.1 (3bf5ae0d25, 2021-09-20)"
    sodipodi:docname="transpose_set_zero.svg"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
@@ -28,12 +28,12 @@
      fit-margin-right="0"
      fit-margin-bottom="0"
      inkscape:zoom="3.5584627"
-     inkscape:cx="44.120176"
+     inkscape:cx="28.102023"
      inkscape:cy="45.806297"
-     inkscape:window-width="1280"
-     inkscape:window-height="738"
-     inkscape:window-x="-6"
-     inkscape:window-y="-6"
+     inkscape:window-width="1920"
+     inkscape:window-height="1018"
+     inkscape:window-x="-1926"
+     inkscape:window-y="428"
      inkscape:window-maximized="1"
      inkscape:current-layer="layer1" />
   <defs
@@ -41,18 +41,17 @@
   <g
      inkscape:label="Layer 1"
      inkscape:groupmode="layer"
-     id="layer1"
-     transform="translate(-79.285851,-80.52504)">
+     id="layer1">
     <rect
        style="fill:#000000;stroke:none;stroke-width:440.514;stop-color:#000000"
        id="background"
        width="19.049999"
        height="19.049999"
-       x="79.285851"
-       y="80.52504" />
+       x="0"
+       y="0" />
     <g
        id="g16657"
-       transform="matrix(0.57635687,0,0,0.57635687,37.921521,42.979454)"
+       transform="matrix(0.57635687,0,0,0.57635687,-41.36433,-37.545586)"
        style="stroke-width:1.73504">
       <path
          style="fill:#000000;fill-opacity:0;stroke:#848484;stroke-width:0.459063px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
@@ -69,7 +68,7 @@
     </g>
     <g
        id="g88027"
-       transform="matrix(0.90271006,0,0,0.90271006,6.0131464,13.273286)"
+       transform="matrix(0.90271006,0,0,0.90271006,-73.272704,-67.251754)"
        style="display:inline">
       <g
          id="g87858"
@@ -79,13 +78,13 @@
     <text
        xml:space="preserve"
        style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.95679px;line-height:1.25;font-family:'Zombie Holocaust';-inkscape-font-specification:'Zombie Holocaust';text-align:center;letter-spacing:-0.0105833px;word-spacing:0px;text-anchor:middle;fill:#848484;fill-opacity:1;stroke:none;stroke-width:0.19892"
-       x="88.81279"
-       y="90.573959"
+       x="9.5269394"
+       y="10.04892"
        id="text112119"><tspan
          sodipodi:role="line"
          id="tspan112117"
          style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;text-anchor:middle;fill:#848484;fill-opacity:1;stroke-width:0.19892"
-         x="88.807503"
-         y="90.573959">$(T)</tspan></text>
+         x="9.5216475"
+         y="10.04892">$(T)</tspan></text>
   </g>
 </svg>

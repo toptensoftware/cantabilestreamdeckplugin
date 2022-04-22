@@ -7,7 +7,7 @@
    viewBox="0 0 19.049999 19.049999"
    version="1.1"
    id="svg19813"
-   inkscape:version="1.1 (c68e22c387, 2021-05-23)"
+   inkscape:version="1.1.1 (3bf5ae0d25, 2021-09-20)"
    sodipodi:docname="arrow_down.svg"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
@@ -28,7 +28,7 @@
      fit-margin-right="0"
      fit-margin-bottom="0"
      inkscape:zoom="4"
-     inkscape:cx="69.25"
+     inkscape:cx="54.875"
      inkscape:cy="35.625"
      inkscape:window-width="1267"
      inkscape:window-height="765"
@@ -44,21 +44,20 @@
   <g
      inkscape:label="Layer 1"
      inkscape:groupmode="layer"
-     id="layer1"
-     transform="translate(-79.285851,-80.52504)">
+     id="layer1">
     <rect
        style="fill:#000000;stroke:none;stroke-width:440.514;stop-color:#000000"
        id="background"
        width="19.049999"
        height="19.049999"
-       x="79.285851"
-       y="80.52504" />
+       x="0"
+       y="0" />
     <g
        id="path1228"
-       transform="rotate(90,88.810542,90.050778)"
+       transform="rotate(90,89.430137,10.145333)"
        style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#848484;fill-opacity:1;stroke:none;stroke-width:0.489818;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1">
       <path
-         style="color:#000000;fill:#848484;fill-opacity:1;-inkscape-stroke:none;font-variation-settings:normal;vector-effect:none;stroke:none;stroke-width:0.489818;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;stop-opacity:1"
+         style="color:#000000;font-variation-settings:normal;vector-effect:none;fill:#848484;fill-opacity:1;stroke:none;stroke-width:0.489818;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
          d="m 87.603516,86.59375 -0.714844,0.646484 2.542969,2.810547 -2.542969,2.808594 0.714844,0.648437 3.128906,-3.457031 z"
          id="path15722" />
     </g>

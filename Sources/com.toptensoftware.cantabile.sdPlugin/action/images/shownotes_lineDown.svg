@@ -8,7 +8,7 @@
    version="1.1"
    id="svg19813"
    inkscape:version="1.1.1 (3bf5ae0d25, 2021-09-20)"
-   sodipodi:docname="showNotesLineDown.svg"
+   sodipodi:docname="shownotes_lineDown.svg"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg"
@@ -28,7 +28,7 @@
      fit-margin-right="0"
      fit-margin-bottom="0"
      inkscape:zoom="5.1241863"
-     inkscape:cx="-20.881364"
+     inkscape:cx="-32.005081"
      inkscape:cy="43.323952"
      inkscape:window-width="1920"
      inkscape:window-height="1018"
@@ -41,18 +41,17 @@
   <g
      inkscape:label="Layer 1"
      inkscape:groupmode="layer"
-     id="layer1"
-     transform="translate(-79.285851,-80.52504)">
+     id="layer1">
     <rect
        style="fill:#000000;stroke:none;stroke-width:440.514;stop-color:#000000"
        id="background"
        width="19.049999"
        height="19.049999"
-       x="79.285851"
-       y="80.52504" />
+       x="0"
+       y="0" />
     <g
        id="g20947"
-       transform="matrix(7.2366913,0,0,7.2366913,-1143.4287,-4505.6974)"
+       transform="matrix(7.2366913,0,0,7.2366913,-1222.7146,-4586.2224)"
        style="stroke:#848484;stroke-opacity:1">
       <path
          id="rect20068"
@@ -68,6 +67,6 @@
     <path
        id="rect908-9"
        style="fill:#848484;fill-opacity:1;stroke-width:0.772757;stop-color:#000000"
-       d="m 96.856003,86.833531 h -6.433019 l 3.21644,6.433018 z" />
+       d="m 17.570152,6.3084913 h -6.433019 l 3.21644,6.4330177 z" />
   </g>
 </svg>
