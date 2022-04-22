@@ -57,6 +57,20 @@
             "UUID": "com.toptensoftware.cantabile.metronome"
         },
         {
+            "Icon": "action/images/actionMidi",
+            "Name": "MIDI",
+            "PropertyInspectorPath": "propertyinspector/midi.html",
+            "States": 
+            [
+                {
+                    "Image": "action/images/blank"
+                }
+            ],
+            "SupportedInMultiActions": true,
+            "Tooltip": "Send MIDI Events",
+            "UUID": "com.toptensoftware.cantabile.midi"
+        },
+        {
             "Icon": "action/images/actionRecord",
             "Name": "Record",
             "PropertyInspectorPath": "propertyinspector/record.html",

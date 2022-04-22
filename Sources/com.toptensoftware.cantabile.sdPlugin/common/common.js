@@ -951,7 +951,6 @@ window['_'] = Utils;
 
 // eslint-disable-next-line no-unused-vars
 function connectElgatoStreamDeckSocket(inPort, inUUID, inMessageType, inApplicationInfo, inActionInfo) {
-    console.log("Oi!");
     StreamDeck.getInstance().connect(arguments);
     window.$SD.api = Object.assign({ send: SDApi.send }, SDApi.common, SDApi[inMessageType]);
 }

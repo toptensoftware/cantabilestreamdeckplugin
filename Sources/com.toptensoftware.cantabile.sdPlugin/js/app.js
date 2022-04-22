@@ -27,6 +27,7 @@ $SD.on('connected', jsn => {
         'com.toptensoftware.cantabile.countdowntimer': countdownTimerAction,
         'com.toptensoftware.cantabile.gaincontrols': gainControlsAction,
         'com.toptensoftware.cantabile.metronome': metronomeAction,
+        'com.toptensoftware.cantabile.midi': midiAction,
         'com.toptensoftware.cantabile.record': recordAction,
         'com.toptensoftware.cantabile.setlist': setlistAction,
         'com.toptensoftware.cantabile.states': statesAction,

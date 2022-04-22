@@ -1,0 +1,185 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <title>com.toptensoftware.cantabile PI</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../common/css/sdpi.css">
+</head>
+
+<body>
+    <div class="sdpi-wrapper hidden">
+
+        <div type="select" class="sdpi-item">
+            <div class="sdpi-item-label">Interaction</div>
+            <select class="sdpi-item-value select" data-setting="interaction" >
+                <option value="button">Button</option>
+                <option value="momentaryButton">Momentary Button</option>
+                <option value="toggleButton">Toggle Button</option>
+            </select>
+        </div>
+
+        <div type="select" class="sdpi-item">
+            <div class="sdpi-item-label">MIDI Event</div>
+            <select class="sdpi-item-value select" data-setting="controllerKind" >
+                <option value="Note">Note</option>
+                <option value="Controller">Controller</option>
+                <option value="FineController">Controller (Fine)</option>
+                <option value="ProgramChange">Program Change</option>
+                <option value="BankedProgramChange">Program Change (Banked)</option>
+                <option value="PitchBend">Pitch Bend</option>
+                <option value="ChannelPressure">Channel Pressure</option>
+                <option value="RpnCoarse">RPN (Coarse)</option>
+                <option value="RpnFine">RPN (Fine)</option>
+                <option value="NRpnCoarse">NRPN (Coarse)</option>
+                <option value="NRpnFine">NRPN (Fine)</option>
+                <option value="MasterVolume">Master Volume</option>
+                <option value="MasterBalance">Master Balance</option>
+                <option value="MmcStop">MMC Stop</option>
+                <option value="MmcPlay">MMC Play</option>
+                <option value="MmcDeferredPlay">MMC Deferred Play</option>
+                <option value="MmcFastForward">MMC Fast Forward</option>
+                <option value="MmcRewind">MMC Rewind</option>
+                <option value="MmcRecordPunchIn">MMC Record Punch-in</option>
+                <option value="MmcRecordPunchOut">MMC Record Punch-out</option>
+                <option value="MmcRecordReady">MMC Record Ready</option>
+                <option value="MmcPause">MMC Pause</option>
+                <option value="MmcEject">MMC Eject</option>
+                <option value="MmcChase">MMC Chase</option>
+                <option value="MmcReset">MMC Reset</option>
+                <option value="SongSelect">Song Select</option>
+                <option value="ClockStart">Clock Start</option>
+                <option value="ClockContinue">Clock Continue</option>
+                <option value="ClockStop">Clock Stop</option>
+            </select>
+        </div>
+
+        <div class="sdpi-item" data-show='hasChannel()'>
+            <div class="sdpi-item-label">MIDI Channel</div>
+            <input class="sdpi-item-value" type="number" value = "0" data-setting="channel" >
+        </div>
+
+        <div class="sdpi-item" data-show='hasController()'>
+            <div class="sdpi-item-label" id="controllerName">Controller</div>
+            <input class="sdpi-item-value" type="number" value = "0" data-setting="controller" >
+        </div>
+
+        <div class="sdpi-item" data-show='hasPressedValue()'>
+            <div class="sdpi-item-label" id="pressedName">Pressed Value</div>
+            <input class="sdpi-item-value" type="number" value = "0" data-setting="pressedValue" >
+        </div>
+
+        <div class="sdpi-item" data-show='hasReleasedValue()'>
+            <div class="sdpi-item-label">Released Value</div>
+            <input class="sdpi-item-value" type="number" value = "0" data-setting="releasedValue" >
+        </div>
+
+        <div type="color" class="sdpi-item" >
+            <div class="sdpi-item-label">Back Color</div>
+            <input type="color" class="sdpi-item-value" value="#000000" data-setting="backColor" >
+        </div>
+
+        <div type="color" class="sdpi-item" >
+            <div class="sdpi-item-label">Fore Color</div>
+            <input type="color" class="sdpi-item-value" value="#848484" data-setting="foreColor" >
+        </div>
+
+        <div type="color" class="sdpi-item" data-show='currentSettings.interaction == "toggleButton"''>
+            <div class="sdpi-item-label">Active Back</div>
+            <input type="color" class="sdpi-item-value" value="#0487f3" data-broadcast data-setting="activeBackColor" >
+        </div>
+
+        <div type="color" class="sdpi-item" data-show='currentSettings.interaction == "toggleButton"''>
+            <div class="sdpi-item-label">Active Fore</div>
+            <input type="color" class="sdpi-item-value" value="#FFFFFF" data-broadcast data-setting="activeForeColor" >
+        </div>
+
+    </div>
+
+    <script src="../common/common.js"></script>
+    <script src="pi.js"></script>
+
+    <script>
+        function hasChannel()
+        {
+            switch (currentSettings.controllerKind)
+            {
+                case "Note":
+                case "Controller":
+                case "FineController":
+                case "ProgramChange":
+                case "BankedProgramChange":
+                case "PitchBend":
+                case "ChannelPressure":
+                case "RpnCoarse":
+                case "RpnFine":
+                case "NRpnCoarse":
+                case "NRpnFine":
+                    return true;
+            }
+            return false;
+        }
+
+        let controllerName = {
+            "Note": "Note Number",
+            "Controller": "Controller",
+            "FineController": "Controller",
+            "ProgramChange": "Program",
+            "BankedProgramChange": "Program",
+            "RpnCoarse": "Parameter",
+            "RpnFine": "Parameter", 
+            "NRpnCoarse": "Parameter",
+            "NRpnFine": "Parameter",
+        };
+
+        function doesControllerUseValue()
+        {
+            switch (currentSettings.controllerKind)
+            {
+                case "Note":
+                case "Controller":
+                case "FineController":
+                case "PitchBend":
+                case "ChannelPressure":
+                case "RpnCoarse":
+                case "RpnFine":
+                case "NRpnCoarse":
+                case "NRpnFine":
+                case "MasterVolume":
+                case "MasterBalance":
+                    return true;
+            }
+            return false;
+        }
+
+        function hasController()
+        {
+            var name = controllerName[currentSettings.controllerKind];
+            if (name)
+                document.getElementById("controllerName").innerHTML=name;
+            return !!name;
+        }
+
+        function hasPressedValue()
+        {
+            return doesControllerUseValue();
+        }
+
+        function hasReleasedValue()
+        {
+            if (currentSettings.interaction == "toggleButton" || 
+                currentSettings.interaction == "momentaryButton")
+            {
+                document.getElementById("pressedName").innerHTML="Pressed Value";
+                return doesControllerUseValue();
+            }
+            else
+            {
+                document.getElementById("pressedName").innerHTML="Value";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
