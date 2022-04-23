@@ -250,5 +250,17 @@ var util = {};
                       .map(x=> util.parseSeconds(x));
     }
 
+    util.parseBankedProgramNumber = function(str)
+    {
+      let parts = str.split('.');
+      let n = 0;
+      for (let i=0; i<parts.length; i++)
+      {
+        let p = parseInt(parts[i]);
+        n = n * 128 + p;
+      }
+      return n;
+    }
+
 
 })();

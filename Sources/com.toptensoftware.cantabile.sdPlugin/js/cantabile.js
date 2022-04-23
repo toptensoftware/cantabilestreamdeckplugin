@@ -25,7 +25,8 @@ function connectCantabile(host)
 let bindingPoints = null;
 let sourceBindingPoints = null;
 let targetBindingPoints = null;
-let portList = null;
+let audioPortList = null;
+let midiPortList = null;
 let commandList = null;
 
 C.on('connected', async function() {
@@ -39,8 +40,8 @@ C.on('connected', async function() {
     // Notify
     C.emit('bindingPointsAvailable');
 
-    // Build port list
-    portList = bindingPoints.filter(x => x.name.startsWith("global.masterLevels.audioPort.") && x.isSource).map(function(x) {
+    // Build audio port list
+    audioPortList = bindingPoints.filter(x => x.name.startsWith("global.masterLevels.audioPort.") && x.isSource).map(function(x) {
 
         let name = x.name.substring(30);
         let direction = name.startsWith("in.") ? "in" : "out";
@@ -49,6 +50,15 @@ C.on('connected', async function() {
         return { name, direction, bindingPoint: x.name }
 
     });
+
+    // Build MIDI port list
+    midiPortList = bindingPoints.filter(x => x.name.startsWith("midiOutputPort.") && !x.isSource).map(function(x) {
+
+        return { name: x.displayName, bindingPoint: x.name }
+
+    });
+
+
 
     // Notify
     C.emit('portListAvailable');
@@ -62,7 +72,8 @@ C.on('connected', async function() {
 })
 
 C.on('disconnected', () => { 
-    portList = null;
+    audioPortList = null;
+    midiPortList = null;
     commandList = null;
 });
 
@@ -94,11 +105,11 @@ async function GetBindingPoints(kind)
     }
 }
 
-async function GetPortList()
+async function GetAudioPortList()
 {
-    if (portList != null)
+    if (audioPortList != null)
     {
-        return Promise.resolve(portList);
+        return Promise.resolve(audioPortList);
     }
 
 
@@ -106,7 +117,27 @@ async function GetPortList()
 
         function onPortListAvailable()
         {
-            resolve(portList);
+            resolve(audioPortList);
+            C.off('portListAvailable', onPortListAvailable);
+        }
+
+        C.on('portListAvailable', onPortListAvailable);
+    });
+}
+
+async function GetMidiPortList()
+{
+    if (midiPortList != null)
+    {
+        return Promise.resolve(midiPortList);
+    }
+
+
+    return new Promise((resolve, reject) => {
+
+        function onPortListAvailable()
+        {
+            resolve(midiPortList);
             C.off('portListAvailable', onPortListAvailable);
         }
 

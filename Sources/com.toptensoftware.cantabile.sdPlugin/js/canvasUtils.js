@@ -60,6 +60,8 @@
     // }
     function* wrapText(ctx, text, maxWidth)
     {
+        if (!text)
+            text = "";
         let lineParts = [];
 
         // Helper function to finish process of the current line

@@ -42,6 +42,9 @@ $SD.on('didReceiveSettings', (jsonObj) => {
     // Store new current settings
     currentSettings = jsonObj?.payload?.settings ?? {};
 
+    // Call optional handler to configure fields before trying to set their values
+    willLoadSettings?.();
+
     // Find all fields with 'data-setting' attribute and set the value from the
     // settings object
     for (var f of document.querySelectorAll('[data-setting]'))
@@ -89,6 +92,7 @@ function sendValueToPlugin(value, param, broadcast) {
 // Show/Hide fields according to 'data-show' attribute
 function showFields()
 {
+    configureFields?.();
     for (var f of document.querySelectorAll('[data-show]'))
     {
         let condition = eval(f.getAttribute('data-show'));

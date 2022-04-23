@@ -303,7 +303,7 @@ function gainControlsAction(json)
         },
         onPropertyInspectorDidAppear: async function(jsonEvent)
         {
-            let pl = await GetPortList();
+            let pl = await GetAudioPortList();
             $SD.api.sendToPropertyInspector(json.context, { portList: pl }, json.action);
         },
         onBroadcast: function(senderContext, payload)

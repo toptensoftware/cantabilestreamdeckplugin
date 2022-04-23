@@ -11,7 +11,13 @@
     <div class="sdpi-wrapper hidden">
 
         <div type="select" class="sdpi-item">
-            <div class="sdpi-item-label">Interaction</div>
+            <div class="sdpi-item-label">Send To</div>
+            <select class="sdpi-item-value select" id="target" data-setting="target" >
+            </select>
+        </div>
+
+        <div type="select" class="sdpi-item">
+            <div class="sdpi-item-label">Interaction Style</div>
             <select class="sdpi-item-value select" data-setting="interaction" >
                 <option value="button">Button</option>
                 <option value="momentaryButton">Momentary Button</option>
@@ -61,18 +67,28 @@
 
         <div class="sdpi-item" data-show='hasController()'>
             <div class="sdpi-item-label" id="controllerName">Controller</div>
-            <input class="sdpi-item-value" type="number" value = "0" data-setting="controller" >
+            <input class="sdpi-item-value" type="number" value = "0" id="controller" data-setting="controller" >
+        </div>
+
+        <div class="sdpi-item" data-show='hasReleasedValue()'>
+            <div class="sdpi-item-label" id="releasedName">Released Value</div>
+            <input class="sdpi-item-value" type="number" value = "0" min="0" placeholder="0" max="127" id="releasedValue" data-setting="releasedValue" >
         </div>
 
         <div class="sdpi-item" data-show='hasPressedValue()'>
             <div class="sdpi-item-label" id="pressedName">Pressed Value</div>
-            <input class="sdpi-item-value" type="number" value = "0" data-setting="pressedValue" >
-        </div>
+            <input class="sdpi-item-value" type="number" value = "0" min="0" placeholder="127" max="127" id="pressedValue" data-setting="pressedValue" >
+        </div>    
 
-        <div class="sdpi-item" data-show='hasReleasedValue()'>
-            <div class="sdpi-item-label">Released Value</div>
-            <input class="sdpi-item-value" type="number" value = "0" data-setting="releasedValue" >
-        </div>
+        <div class="sdpi-item">
+            <div class="sdpi-item-label">Title</div>
+            <input class="sdpi-item-value" data-setting="title" >
+        </div>    
+
+        <div class="sdpi-item" data-show='currentSettings.interaction == "toggleButton"'>
+            <div class="sdpi-item-label">Active Title</div>
+            <input class="sdpi-item-value" data-setting="activeTitle" >
+        </div>    
 
         <div type="color" class="sdpi-item" >
             <div class="sdpi-item-label">Back Color</div>
@@ -84,12 +100,12 @@
             <input type="color" class="sdpi-item-value" value="#848484" data-setting="foreColor" >
         </div>
 
-        <div type="color" class="sdpi-item" data-show='currentSettings.interaction == "toggleButton"''>
+        <div type="color" class="sdpi-item" data-show='currentSettings.interaction == "toggleButton"'>
             <div class="sdpi-item-label">Active Back</div>
             <input type="color" class="sdpi-item-value" value="#0487f3" data-broadcast data-setting="activeBackColor" >
         </div>
 
-        <div type="color" class="sdpi-item" data-show='currentSettings.interaction == "toggleButton"''>
+        <div type="color" class="sdpi-item" data-show='currentSettings.interaction == "toggleButton"'>
             <div class="sdpi-item-label">Active Fore</div>
             <input type="color" class="sdpi-item-value" value="#FFFFFF" data-broadcast data-setting="activeForeColor" >
         </div>
@@ -132,52 +148,157 @@
             "NRpnFine": "Parameter",
         };
 
-        function doesControllerUseValue()
+        function maxControllerNumber()
+        {
+            switch (currentSettings.controllerKind)
+            {
+                case "FineController":
+                    return 31;
+
+                case "Note":
+                case "Controller":
+                case "ProgramChange":
+                    return 127;
+
+                case "BankedProgramChange":
+                    return 127*127*127;
+
+                case "RpnCoarse":
+                case "NRpnCoarse":
+                case "RpnFine":
+                case "NRpnFine":
+                    return 16383;
+            }
+        }
+
+        function maxControllerValue()
         {
             switch (currentSettings.controllerKind)
             {
                 case "Note":
                 case "Controller":
-                case "FineController":
-                case "PitchBend":
                 case "ChannelPressure":
                 case "RpnCoarse":
-                case "RpnFine":
                 case "NRpnCoarse":
+                    return 127;
+
+                case "RpnFine":
                 case "NRpnFine":
+                case "FineController":
+                case "PitchBend":
                 case "MasterVolume":
                 case "MasterBalance":
-                    return true;
+                    return 16383;
             }
-            return false;
+            return 0;
         }
 
         function hasController()
         {
-            var name = controllerName[currentSettings.controllerKind];
-            if (name)
-                document.getElementById("controllerName").innerHTML=name;
-            return !!name;
+            return !!controllerName[currentSettings.controllerKind];
         }
 
         function hasPressedValue()
         {
-            return doesControllerUseValue();
+            return maxControllerValue() != 0;;
         }
 
         function hasReleasedValue()
         {
-            if (currentSettings.interaction == "toggleButton" || 
-                currentSettings.interaction == "momentaryButton")
+            return maxControllerValue() != 0 && currentSettings.interaction != "button";
+        }
+
+        function willLoadSettings()
+        {
+            configureFields();
+        }
+
+        function configureFields()
+        {
+            // Update the labels on the pressed/released value fields
+            if (currentSettings.controllerKind == "Note")
             {
-                document.getElementById("pressedName").innerHTML="Pressed Value";
-                return doesControllerUseValue();
+                document.getElementById("pressedName").innerHTML="Release Velocity";
+                document.getElementById("releasedName").innerHTML="Press Velocity";
             }
             else
             {
-                document.getElementById("pressedName").innerHTML="Value";
+                if (currentSettings.interaction == "toggleButton" || 
+                    currentSettings.interaction == "momentaryButton")
+                {
+                    document.getElementById("pressedName").innerHTML="Pressed Value";
+                    document.getElementById("releasedName").innerHTML="Released Value";
+                }
+                else
+                {
+                    document.getElementById("pressedName").innerHTML="Value";
+                }
             }
+
+            // Update the max controller values
+            let maxVal = maxControllerValue();
+            document.getElementById("pressedValue").setAttribute("max",maxVal);
+            document.getElementById("releasedValue").setAttribute("max", maxVal);
+            document.getElementById("pressedValue").setAttribute("placeholder", maxVal);
+
+            // Update max controller number
+            document.getElementById("controller").setAttribute("max", maxControllerNumber());
+
+            // When using banked program change, need to allow our x.y.z format which isn't supported by number field
+            document.getElementById("controller").setAttribute("type", currentSettings.controllerKind == "BankedProgramChange" ? "text" : "number");
+
+            // Display the controller name
+            let cname = controllerName[currentSettings.controllerKind];
+            if (cname)
+                document.getElementById("controllerName").innerHTML=cname;
+
         }
+
+        $SD.on('sendToPropertyInspector', jsonObj => {
+
+            // When the plugin is notified that this property inspector is appearing, it will automatically send
+            // a payload containing the available ports.  Use it to populate the target drop down.
+
+            if (jsonObj.payload.portList)
+            {
+                // Get the target drop down
+                let targetList = document.getElementById('target');
+
+                // Now that we've received the full port list, remove any temp placeholders added during didReceiveSettings below...
+                for (let i=targetList.options.length-1; i>=0; i--)
+                {
+                    let o = targetList.options[i];
+                    o.remove();
+                }
+
+                // ... and properly populate the list from the received port list
+                for (let i=0; i<jsonObj.payload.portList.length; i++)
+                {
+                    let p = jsonObj.payload.portList[i];
+                    targetList.appendChild(new Option(p.name, p.bindingPoint));
+                }
+
+                // Select the correct one
+                targetList.value = currentSettings.target;
+            }
+            });
+            $SD.on('didReceiveSettings', (jsonObj) => {
+
+                // When settings are first received, we don't yet have the port list. Until we 
+                // get it, create a temporary entry for the currently selected port.
+                let targetList = document.getElementById('target');
+                if (targetList.value == "")
+                {
+                    let name = currentSettings.target;
+
+                    // Add it
+                    targetList.appendChild(new Option(name, name));
+                }
+
+                // Select it
+                targetList.value = currentSettings.target;
+            });
+
     </script>
 
 </body>
