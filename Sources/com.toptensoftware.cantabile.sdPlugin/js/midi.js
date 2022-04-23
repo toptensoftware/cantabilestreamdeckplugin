@@ -62,7 +62,9 @@ function midiAction(json)
 
     function sendMidi(payload)
     {
-        if (settings.target)
+        if (true || settings.target == "oskDevice")
+            C.onscreenKeyboard.injectMidi(payload);
+        else if (settings.target)
             C.bindings.invoke(settings.target, payload);
     }
 
@@ -75,6 +77,66 @@ function midiAction(json)
             // Only send the off value when there is an actual controller value
             if (maxControllerValue() != 0)
                sendMidi(makePayload(settings.releasedValue == "" ? 0 : parseInt(settings.releasedValue)));
+        }
+    }
+
+    let watching = false;
+    let watcher = null;
+
+    function watchName()
+    {
+        switch (settings.controllerKind)
+        {
+            case "Controller":
+            case "FineController":
+            case "Program":
+            case "BankedProgram":
+            case "PitchBend":
+            case "ChannelPressure":
+            case "RpnCoarse":
+            case "RpnFine":
+            case "NRpnCoarse":
+            case "NRpnFine":
+                return settings.controllerKind;
+        }
+        return null;
+    }
+
+    function onControllerChanged(value)
+    {
+        isPressed = value == settings.pressedValue;
+        updateImage();
+    }
+
+    function startWatching()
+    {
+        stopWatching();
+        if (settings.target == "oskDevice")
+        {
+            if (settings.interaction == "toggleButton")
+            {
+                var watchController = watchName();
+                if (watchController)
+                {
+                    watcher = C.onscreenKeyboard.watch(parseInt(settings.channel) - 1, watchController, parseInt(settings.controller), onControllerChanged);
+                }
+            }
+
+            // Open OSK device so events sent by websocket instead of http
+            C.onscreenKeyboard.open();
+            watching = true;
+        }
+    }
+
+    function stopWatching()
+    {
+        watcher?.unwatch();
+        watcher = null;
+
+        if (watching)
+        {
+            C.onscreenKeyboard.close();
+            watching = false;
         }
     }
 
@@ -119,14 +181,16 @@ function midiAction(json)
             }
 
             updateImage();
+            startWatching();
         },
         onPropertyInspectorDidAppear: async function(jsonEvent)
         {
             let pl = await GetMidiPortList();
             $SD.api.sendToPropertyInspector(json.context, { portList: pl }, json.action);
         },
-       onWillDisappear: function(jsonEvent)
+        onWillDisappear: function(jsonEvent)
         {   
+            stopWatching();
         },
         onConnectionStateChanged: function()
         {
