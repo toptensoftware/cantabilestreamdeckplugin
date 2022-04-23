@@ -13,15 +13,12 @@ function statesAction(json)
     let watching = false;
     let isPageController = false;
 
-    // Get page info for this device
-    pageInfo = deviceStatePageInfo.get(json.device) ?? null;
-
     // Work out the actual item index by combining our index
     // setting with the current page base
     function resolveIndex()
     {
         let ri = parseInt(settings.index);
-        if (pageInfo)
+        if (pageInfo && settings.pageable)
             ri += pageInfo.page * pageInfo.pageSize;
         return ri;
     }
@@ -275,8 +272,11 @@ function statesAction(json)
     // Receives page info from another button on the same device/view
     function onPageInfo(info)
     {
-        pageInfo = info;
-        updateImage();
+        if (settings.pageable)
+        {
+            pageInfo = info;
+            updateImage();
+        }
     }
 
     // Start watching
@@ -371,7 +371,10 @@ function statesAction(json)
                 hilightBackColor: "#0487f3",
                 hilightForeColor: "#FFFFFF",
                 exitProfile: false,
+                pageable: true,
             });
+
+            pageInfo = settings.pageable ? (deviceStatePageInfo.get(json.device) ?? null) : null;
 
             startWatching();
             updateImage();
@@ -398,8 +401,13 @@ function statesAction(json)
             if (jsonEvent.device != json.device)
                 return;
 
-            // loadByIndex
+            // Get New Settings
             let newSettings = jsonEvent.payload.settings;
+
+            // Must both be pageable
+            if (!settings.pageable || !newSettings.pageable)
+                return; 
+
             if (settings.action == "loadByIndex" && newSettings.action == "loadByIndex")
             {
                 // Copy shared settings

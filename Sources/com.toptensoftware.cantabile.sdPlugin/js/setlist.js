@@ -13,15 +13,12 @@ function setlistAction(json)
     let watching = false;
     let isPageController = false;
 
-    // Get page info for this device
-    pageInfo = deviceSongPageInfo.get(json.device) ?? null;
-
     // Work out the actual item index by combining our index
     // setting with the current page base
     function resolveIndex()
     {
         let ri = parseInt(settings.index);
-        if (pageInfo)
+        if (pageInfo && settings.pageable)
             ri += pageInfo.page * pageInfo.pageSize;
         return ri;
     }
@@ -280,14 +277,17 @@ function setlistAction(json)
     function broadcastPageInfo(info)
     {
         deviceSongPageInfo.set(json.device, info);
-        songPageEvents.emit(`${json.device}.onPageInfo`, pageInfo);
+        songPageEvents.emit(`${json.device}.onPageInfo`, info);
     }
 
     // Receives page info from another button on the same device/view
     function onPageInfo(info)
     {
-        pageInfo = info;
-        updateImage();
+        if (settings.pageable)
+        {
+            pageInfo = info;
+            updateImage();
+        }
     }
 
     // Start watching
@@ -384,7 +384,10 @@ function setlistAction(json)
                 activeBackColor: "#0487f3",
                 activeForeColor: "#FFFFFF",
                 exitProfile: false,
+                pageable: true,
             });
+
+            pageInfo = settings.pageable ? (deviceSongPageInfo.get(json.device) ?? null) : null;
 
             startWatching();
             updateImage();
@@ -411,8 +414,13 @@ function setlistAction(json)
             if (jsonEvent.device != json.device)
                 return;
 
-            // loadByIndex
+            // Get New Settings
             let newSettings = jsonEvent.payload.settings;
+
+            // Must both be pageable
+            if (!settings.pageable || !newSettings.pageable)
+                return; 
+
             if (settings.action == "loadByIndex" && newSettings.action == "loadByIndex")
             {
                 // Copy shared settings
