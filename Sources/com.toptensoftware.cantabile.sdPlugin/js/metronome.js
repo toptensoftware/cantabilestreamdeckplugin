@@ -54,10 +54,12 @@ function metronomeAction(json)
         var ts = parseTimeSig();
 
         image.disabled = C.state != "connected";
-        image.setSvg(`action/images/${imageMap[settings.action]}${isHot ? "_hot" : ""}.svg`, {
+        image.setSvg(`action/images/${imageMap[settings.action]}.svg`, {
             "$(T)": settings.tempo,
             "$(n)": ts?.n ?? "?",
             "$(d)": ts?.d ?? "?",
+            "#hot.display": isHot ? "show" : "none",
+            "#cold.display": isHot ? "none" : "show",
             "#background.fill": settings.backColor,
             "#848484": settings.foreColor ?? "#848484",
         });

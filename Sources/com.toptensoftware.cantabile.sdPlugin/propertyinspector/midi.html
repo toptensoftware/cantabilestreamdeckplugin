@@ -86,7 +86,7 @@
             <input class="sdpi-item-value" data-setting="title" >
         </div>    
 
-        <div class="sdpi-item" data-show='currentSettings.interaction == "toggleButton"'>
+        <div class="sdpi-item" data-show='settings.interaction == "toggleButton"'>
             <div class="sdpi-item-label">Active Title</div>
             <input class="sdpi-item-value" data-setting="activeTitle" >
         </div>    
@@ -101,12 +101,12 @@
             <input type="color" class="sdpi-item-value" value="#848484" data-setting="foreColor" >
         </div>
 
-        <div type="color" class="sdpi-item" data-show='currentSettings.interaction == "toggleButton"'>
+        <div type="color" class="sdpi-item" data-show='settings.interaction == "toggleButton"'>
             <div class="sdpi-item-label">Active Back</div>
             <input type="color" class="sdpi-item-value" value="#0487f3" data-broadcast data-setting="activeBackColor" >
         </div>
 
-        <div type="color" class="sdpi-item" data-show='currentSettings.interaction == "toggleButton"'>
+        <div type="color" class="sdpi-item" data-show='settings.interaction == "toggleButton"'>
             <div class="sdpi-item-label">Active Fore</div>
             <input type="color" class="sdpi-item-value" value="#FFFFFF" data-broadcast data-setting="activeForeColor" >
         </div>
@@ -119,7 +119,7 @@
     <script>
         function hasChannel()
         {
-            switch (currentSettings.controllerKind)
+            switch (settings.controllerKind)
             {
                 case "Note":
                 case "Controller":
@@ -151,7 +151,7 @@
 
         function maxControllerNumber()
         {
-            switch (currentSettings.controllerKind)
+            switch (settings.controllerKind)
             {
                 case "FineController":
                     return 31;
@@ -174,7 +174,7 @@
 
         function maxControllerValue()
         {
-            switch (currentSettings.controllerKind)
+            switch (settings.controllerKind)
             {
                 case "Note":
                 case "Controller":
@@ -196,7 +196,7 @@
 
         function hasController()
         {
-            return !!controllerName[currentSettings.controllerKind];
+            return !!controllerName[settings.controllerKind];
         }
 
         function hasPressedValue()
@@ -206,7 +206,7 @@
 
         function hasReleasedValue()
         {
-            return maxControllerValue() != 0 && currentSettings.interaction != "button";
+            return maxControllerValue() != 0 && settings.interaction != "button";
         }
 
         function willLoadSettings()
@@ -217,15 +217,15 @@
         function configureFields()
         {
             // Update the labels on the pressed/released value fields
-            if (currentSettings.controllerKind == "Note")
+            if (settings.controllerKind == "Note")
             {
                 document.getElementById("pressedName").innerHTML="Release Velocity";
                 document.getElementById("releasedName").innerHTML="Press Velocity";
             }
             else
             {
-                if (currentSettings.interaction == "toggleButton" || 
-                    currentSettings.interaction == "momentaryButton")
+                if (settings.interaction == "toggleButton" || 
+                    settings.interaction == "momentaryButton")
                 {
                     document.getElementById("pressedName").innerHTML="Pressed Value";
                     document.getElementById("releasedName").innerHTML="Released Value";
@@ -246,10 +246,10 @@
             document.getElementById("controller").setAttribute("max", maxControllerNumber());
 
             // When using banked program change, need to allow our x.y.z format which isn't supported by number field
-            document.getElementById("controller").setAttribute("type", currentSettings.controllerKind == "BankedProgramChange" ? "text" : "number");
+            document.getElementById("controller").setAttribute("type", settings.controllerKind == "BankedProgramChange" ? "text" : "number");
 
             // Display the controller name
-            let cname = controllerName[currentSettings.controllerKind];
+            let cname = controllerName[settings.controllerKind];
             if (cname)
                 document.getElementById("controllerName").innerHTML=cname;
 
@@ -281,7 +281,7 @@
                 }
 
                 // Select the correct one
-                targetList.value = currentSettings.target;
+                targetList.value = settings.target;
             }
             });
             $SD.on('didReceiveSettings', (jsonObj) => {
@@ -291,14 +291,14 @@
                 let targetList = document.getElementById('target');
                 if (targetList.value == "")
                 {
-                    let name = currentSettings.target;
+                    let name = settings.target;
 
                     // Add it
                     targetList.appendChild(new Option(name, name));
                 }
 
                 // Select it
-                targetList.value = currentSettings.target;
+                targetList.value = settings.target;
             });
 
     </script>

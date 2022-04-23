@@ -61,7 +61,7 @@
          style="stroke-width:0.264583" /></text>
     <path
        id="path5100"
-       style="font-variation-settings:normal;fill:#9c9c9c;fill-opacity:0.223529;stroke:#848484;stroke-width:0.338208;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000"
+       style="font-variation-settings:normal;fill:#848484;fill-opacity:0.223529;stroke:#848484;stroke-width:0.338208;stroke-linecap:butt;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000"
        d="M 5.244305,11.438588 8.087507,6.921745 8.468558,7.149023 9.072157,6.502257 8.549486,6.188652 9.194227,5.16428 9.041133,5.0712 8.395044,6.097259 7.888559,5.793773 7.581022,6.618112 7.934421,6.829879 5.031729,11.438586 Z M 4.33831,3.977315 1.400209,14.489524 1.987626,15.072896 H 8.450703 L 9.03812,14.489524 6.100227,3.977104 Z m 3.03684,7.591646 H 3.002565 L 4.460386,5.684333 H 5.91733 Z" />
   </g>
   <g
@@ -73,7 +73,7 @@
        id="g88027"
        transform="matrix(0.90271006,0,0,0.90271006,-68.733276,-71.764117)">
       <ellipse
-         style="fill:#9c9c9c;fill-opacity:0.223529;stroke:#848484;stroke-width:0.749964;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;stop-color:#000000"
+         style="fill:#848484;fill-opacity:0.223529;stroke:#848484;stroke-width:0.749964;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;stop-color:#000000"
          id="path54861"
          cx="91.72126"
          cy="90.050041"
@@ -103,7 +103,7 @@
        id="g50281"
        transform="matrix(0.90271006,0,0,0.90271006,-68.733276,-71.764117)">
       <ellipse
-         style="fill:#9c9c9c;fill-opacity:0.223529;stroke:#848484;stroke-width:0.749964;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;stop-color:#000000"
+         style="fill:#848484;fill-opacity:0.223529;stroke:#848484;stroke-width:0.749964;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;stop-color:#000000"
          id="ellipse50273"
          cx="91.72126"
          cy="90.050041"

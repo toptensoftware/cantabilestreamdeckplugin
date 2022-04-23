@@ -28,17 +28,17 @@
             </select>
         </div>
 
-        <div class="sdpi-item" data-show='currentSettings.action == "loadByIndex"'>
+        <div class="sdpi-item" data-show='settings.action == "loadByIndex"'>
             <div class="sdpi-item-label">Song Index</div>
             <input class="sdpi-item-value" type="number" data-setting="index" >
         </div>
 
-        <div class="sdpi-item" data-show='currentSettings.action == "nextPage"'>
+        <div class="sdpi-item" data-show='settings.action == "nextPage"'>
             <div class="sdpi-item-label">Page Size</div>
             <input class="sdpi-item-value" type="number" data-setting="pageSize" >
         </div>
 
-        <div class="sdpi-item" data-show='currentSettings.action.endsWith("Page")'>
+        <div class="sdpi-item" data-show='settings.action.endsWith("Page")'>
             <div class="sdpi-item-label">Horz. Arrow</div>
             <div class="sdpi-item-value">
                 <div class="sdpi-item-child">
@@ -48,7 +48,7 @@
             </div>
         </div>
 
-        <div class="sdpi-item" data-show='currentSettings.action == "loadByIndex" || currentSettings.action == "choose"' >
+        <div class="sdpi-item" data-show='settings.action == "loadByIndex" || settings.action == "choose"' >
             <div class="sdpi-item-label">Show Prog. No.</div>
             <div class="sdpi-item-value">
                 <div class="sdpi-item-child">
@@ -58,7 +58,7 @@
             </div>
         </div>
 
-        <div class="sdpi-item" data-show='currentSettings.action == "loadByIndex" || currentSettings.action == "choose"' >
+        <div class="sdpi-item" data-show='settings.action == "loadByIndex" || settings.action == "choose"' >
             <div class="sdpi-item-label">Use Song Color</div>
             <div class="sdpi-item-value">
                 <div class="sdpi-item-child">
@@ -78,7 +78,7 @@
             <input type="color" class="sdpi-item-value" value="#000000" data-broadcast data-setting="foreColor" >
         </div>
 
-        <div class="sdpi-item" data-show='currentSettings.action == "loadByIndex"' >
+        <div class="sdpi-item" data-show='settings.action == "loadByIndex"' >
             <div class="sdpi-item-label">Highlight Active</div>
             <div class="sdpi-item-value">
                 <div class="sdpi-item-child">
@@ -89,17 +89,17 @@
         </div>
 
 
-        <div type="color" class="sdpi-item" data-show='currentSettings.action == "loadByIndex" && currentSettings.showActive'>
+        <div type="color" class="sdpi-item" data-show='settings.action == "loadByIndex" && settings.showActive'>
             <div class="sdpi-item-label">Active Back</div>
             <input type="color" class="sdpi-item-value" value="#0487f3" data-broadcast data-setting="activeBackColor" >
         </div>
 
-        <div type="color" class="sdpi-item" data-show='currentSettings.action == "loadByIndex" && currentSettings.showActive'>
+        <div type="color" class="sdpi-item" data-show='settings.action == "loadByIndex" && settings.showActive'>
             <div class="sdpi-item-label">Active Fore</div>
             <input type="color" class="sdpi-item-value" value="#FFFFFF" data-broadcast data-setting="activeForeColor" >
         </div>
 
-        <div class="sdpi-item" data-show='currentSettings.action == "loadByIndex"'' >
+        <div class="sdpi-item" data-show='settings.action == "loadByIndex"'' >
             <div class="sdpi-item-label">Exit Profile</div>
             <div class="sdpi-item-value">
                 <div class="sdpi-item-child">

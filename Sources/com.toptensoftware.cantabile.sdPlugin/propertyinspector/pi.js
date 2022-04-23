@@ -1,4 +1,4 @@
-let currentSettings = {};
+let settings = {};
 let connectedObj;
 
 $SD.on('connected', (jsonObj) => {
@@ -40,10 +40,10 @@ $SD.on('connected', (jsonObj) => {
 $SD.on('didReceiveSettings', (jsonObj) => {
 
     // Store new current settings
-    currentSettings = jsonObj?.payload?.settings ?? {};
+    settings = jsonObj?.payload?.settings ?? {};
 
     // Call optional handler to configure fields before trying to set their values
-    willLoadSettings?.();
+    window.willLoadSettings?.();
 
     // Find all fields with 'data-setting' attribute and set the value from the
     // settings object
@@ -53,12 +53,12 @@ $SD.on('didReceiveSettings', (jsonObj) => {
         let setting = f.getAttribute('data-setting');
 
         // If we have that setting then apply it to the field
-        if (currentSettings.hasOwnProperty(setting))
+        if (settings.hasOwnProperty(setting))
         {
             if (f.type == 'checkbox')
-                f.checked = currentSettings[setting];
+                f.checked = settings[setting];
             else
-                f.value = currentSettings[setting];
+                f.value = settings[setting];
         }
     }
 
@@ -70,17 +70,17 @@ $SD.on('didReceiveSettings', (jsonObj) => {
 function sendValueToPlugin(value, param, broadcast) {
 
     // Store new value
-    currentSettings[param] = value;
+    settings[param] = value;
 
     // Send it
     if($SD && $SD.connection) 
     {
-        $SD.api.setSettings(null, currentSettings);
+        $SD.api.setSettings(null, settings);
         if (broadcast)
         {
             $SD.api.sendToPlugin(connectedObj.uuid, connectedObj.actionInfo.action, {
                 event: "broadcastSettings",
-                settings: currentSettings,
+                settings: settings,
             });
         }
     }
@@ -92,7 +92,7 @@ function sendValueToPlugin(value, param, broadcast) {
 // Show/Hide fields according to 'data-show' attribute
 function showFields()
 {
-    configureFields?.();
+    window.configureFields?.();
     for (var f of document.querySelectorAll('[data-show]'))
     {
         let condition = eval(f.getAttribute('data-show'));

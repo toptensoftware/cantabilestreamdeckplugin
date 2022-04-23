@@ -25,9 +25,10 @@ function recordAction(json)
     function updateImage()
     {
         image.disabled = C.state != "connected";
-        image.setSvg(`action/images/record${isRecording ? "_hot" : ""}${isAutoRecord ? "_auto" : ""}.svg`, {
+        image.setSvg(`action/images/record.svg`, {
             "#background.fill": settings.backColor,
-            "#848484": settings.foreColor ?? "#848484",
+            "#848484": isRecording ? "#FF0000" : settings.foreColor,
+            "#autoRing.display": isAutoRecord ? "show" : "none",
         });
     }
 

@@ -23,13 +23,13 @@
             </select>
         </div>
 
-        <div type="select" class="sdpi-item" data-show="currentSettings.action == 'uiCommand'">
+        <div type="select" class="sdpi-item" data-show="settings.action == 'uiCommand'">
             <div class="sdpi-item-label">Command</div>
             <select class="sdpi-item-value select" id="command" data-setting="command">
             </select>
         </div>
 
-        <div type="select" class="sdpi-item" data-show="currentSettings.action == 'bindingPoint'">
+        <div type="select" class="sdpi-item" data-show="settings.action == 'bindingPoint'">
             <div class="sdpi-item-label">Binding Point</div>
             <select class="sdpi-item-value select" id="bindingPoint" data-setting="bindingPoint">
             </select>
@@ -61,7 +61,7 @@
             <input type="color" data-setting="foreColor" class="sdpi-item-value" value="#848484" >
         </div>
 
-        <div class="sdpi-item"  data-show="currentSettings.action == 'powerButton'">
+        <div class="sdpi-item"  data-show="settings.action == 'powerButton'">
             <div class="sdpi-item-label empty"></div>
             <button onclick="openConnectionSettings()" class="sdpi-item-value">Connection Settings</button>
         </div>
@@ -76,12 +76,12 @@
 
     function currentBindingPoint()
     {
-        if (!bindingPointList || currentSettings.action != 'bindingPoint')
+        if (!bindingPointList || settings.action != 'bindingPoint')
             return {
                 kind: "command",
                 parameterKind: "none",
             };
-        return bindingPointList.find(x => x.name == currentSettings.bindingPoint);
+        return bindingPointList.find(x => x.name == settings.bindingPoint);
     }
 
     $SD.on('sendToPropertyInspector', jsonObj => {
@@ -108,7 +108,7 @@
             }
 
             // Select the correct one
-            commandList.value = currentSettings.command;
+            commandList.value = settings.command;
         }
 
         if (jsonObj.payload.bindingPoints)
@@ -131,7 +131,7 @@
             }
 
             // Select the correct one
-            bindingPointDropdown.value = currentSettings.bindingPoint;
+            bindingPointDropdown.value = settings.bindingPoint;
 
             showFields();
         }
@@ -146,11 +146,11 @@
         if (commandList.value == "")
         {
             // Add it
-            commandList.appendChild(new Option(currentSettings.command, currentSettings.command));
+            commandList.appendChild(new Option(settings.command, settings.command));
         }
 
         // Select it
-        commandList.value = currentSettings.command;
+        commandList.value = settings.command;
     });
 
 

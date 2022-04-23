@@ -28,7 +28,7 @@
      fit-margin-right="0"
      fit-margin-bottom="0"
      inkscape:zoom="3.6233469"
-     inkscape:cx="7.1756861"
+     inkscape:cx="7.0376921"
      inkscape:cy="8.8316137"
      inkscape:window-width="1920"
      inkscape:window-height="1018"
@@ -51,7 +51,7 @@
        y="0" />
     <path
        id="rect908-9"
-       style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#848484;fill-opacity:1;stroke-width:1.43022;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
+       style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#848484;fill-opacity:0.223529;stroke-width:0.363999;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1;stroke:#848484"
        d="m 8.4348745,3.5720003 v 4.584892 L 1.5901235,3.6841003 V 15.478 l 6.844751,-4.472339 v 4.359762 L 17.459877,9.4687003 Z" />
   </g>
 </svg>

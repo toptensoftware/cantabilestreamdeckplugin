@@ -11,11 +11,16 @@ function transportAction(json)
 
     function updateImage()
     {
-        isChecked = showChecked();
+        let foreColor = settings.foreColor;
+        if (showChecked())
+        {
+            foreColor = settings.action == "play" ? "#00FF00" : "#FF5500";
+        }
+
         image.disabled = C.state != "connected";
-        image.setSvg(`action/images/transport_${settings.action}${isChecked ? "_hot" : ""}.svg`, {
+        image.setSvg(`action/images/transport_${settings.action}.svg`, {
             "#background.fill": settings.backColor,
-            "#848484": settings.foreColor ?? "#848484"
+            "#848484": foreColor,
         });
     }
 
@@ -31,10 +36,7 @@ function transportAction(json)
 
     function stateChanged()
     {
-        if (isChecked != showChecked())
-        {
-            updateImage();
-        }
+        updateImage();
     }
 
 

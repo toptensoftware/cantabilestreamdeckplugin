@@ -55,7 +55,7 @@
             </select>
         </div>
 
-        <div type="select" class="sdpi-item" data-show="currentSettings.action!='gainSet'">
+        <div type="select" class="sdpi-item" data-show="settings.action!='gainSet'">
             <div class="sdpi-item-label">Step Mode</div>
             <select class="sdpi-item-value select" data-setting="mode">
                 <option value="fixed">Fixed Steps</option>
@@ -63,17 +63,17 @@
             </select>
         </div>
 
-        <div class="sdpi-item" data-show="currentSettings.mode=='fixed' && currentSettings.action!='gainSet'">
+        <div class="sdpi-item" data-show="settings.mode=='fixed' && settings.action!='gainSet'">
             <div class="sdpi-item-label">Step dB</div>
             <input class="sdpi-item-value" type="number" value = "0.5" data-setting="step" >
         </div>
 
-        <div class="sdpi-item" data-show="currentSettings.mode=='stops' && currentSettings.action!='gainSet'">
+        <div class="sdpi-item" data-show="settings.mode=='stops' && settings.action!='gainSet'">
             <div class="sdpi-item-label">Stops (dB)</div>
             <input class="sdpi-item-value" type="text" value = "-Inf -45 -30 -20 -15 -9 -6 -3 0 3 6" data-setting="stops" >
         </div>
 
-        <div class="sdpi-item" data-show="currentSettings.action=='gainSet'">
+        <div class="sdpi-item" data-show="settings.action=='gainSet'">
             <div class="sdpi-item-label">Set dB</div>
             <input class="sdpi-item-value" type="number" value = "0" data-setting="dB" >
         </div>
@@ -119,7 +119,7 @@
                 }
 
                 // Select the correct one
-                targetList.value = currentSettings.target;
+                targetList.value = settings.target;
             }
         });
         $SD.on('didReceiveSettings', (jsonObj) => {
@@ -129,7 +129,7 @@
             let targetList = document.getElementById('target');
             if (targetList.value == "")
             {
-                let name = currentSettings.target;
+                let name = settings.target;
 
                 // Try to nicely format it from the target id
                 if (name.startsWith('in.'))
@@ -138,11 +138,11 @@
                     name = `Port: ${name.substring(4)} (out)`;
 
                 // Add it
-                targetList.appendChild(new Option(name, currentSettings.target));
+                targetList.appendChild(new Option(name, settings.target));
             }
 
             // Select it
-            targetList.value = currentSettings.target;
+            targetList.value = settings.target;
         });
     </script>
 

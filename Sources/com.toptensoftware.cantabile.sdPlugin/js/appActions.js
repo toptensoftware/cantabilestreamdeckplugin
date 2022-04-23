@@ -29,8 +29,13 @@ function appActionsAction(json)
         {
             image.disabled = C.state != "connected";
         }
+
+        if (isHot)
+        {
+            foreColor = "#00FF00";
+        }
         
-        image.setSvg(`action/images/appactions_${settings.action}${isHot ? "_hot" : ""}.svg`, {
+        image.setSvg(`action/images/appactions_${settings.action}.svg`, {
             "#background.fill": settings.backColor,
             "#848484": foreColor,
         });
