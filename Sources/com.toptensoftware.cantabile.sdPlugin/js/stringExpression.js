@@ -34,7 +34,7 @@ function stringExpressionAction(json)
         },
         onDidReceiveSettings: function(jsonEvent)
         {
-            settings = $SD.api.initDefaultSettings({
+            settings = $SD.api.initDefaultSettings(jsonEvent, {
                 expression: "$(SongTitle)",
                 backColor: "#000000",
                 foreColor: "#848484",

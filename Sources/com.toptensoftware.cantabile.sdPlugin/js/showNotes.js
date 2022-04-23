@@ -87,7 +87,7 @@ function showNotesAction(json)
         },
         onDidReceiveSettings: function(jsonEvent)
         {
-            settings = $SD.api.initDefaultSettings({
+            settings = $SD.api.initDefaultSettings(jsonEvent, {
                 action: "lineUp",
                 backColor: "#000000",
                 foreColor: "#848484",

@@ -123,7 +123,7 @@ function tempoAction(json)
         },
         onDidReceiveSettings: function(jsonEvent)
         {
-            settings = $SD.api.initDefaultSettings({
+            settings = $SD.api.initDefaultSettings(jsonEvent, {
                 action: "tapTempo",
                 flashBeat: true,
                 flashMeasure: true,

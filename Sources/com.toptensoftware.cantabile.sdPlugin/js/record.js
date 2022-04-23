@@ -50,7 +50,7 @@ function recordAction(json)
         },
         onDidReceiveSettings: function(jsonEvent)
         {
-            settings = $SD.api.initDefaultSettings({
+            settings = $SD.api.initDefaultSettings(jsonEvent, {
                 backColor: "#000000",
                 foreColor: "#848484",
             });

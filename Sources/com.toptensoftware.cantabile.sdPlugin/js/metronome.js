@@ -180,7 +180,7 @@ function metronomeAction(json)
         },
         onDidReceiveSettings: function(jsonEvent)
         {
-            settings = $SD.api.initDefaultSettings({
+            settings = $SD.api.initDefaultSettings(jsonEvent, {
                 action: "tempoInc",
                 tempo: 120,
                 timesig: "4/4",

@@ -169,7 +169,7 @@ function midiAction(json)
         },
         onDidReceiveSettings: function(jsonEvent)
         {
-            settings = $SD.api.initDefaultSettings({
+            settings = $SD.api.initDefaultSettings(jsonEvent, {
                 target: "oskDevice",
                 interaction: "button",
                 controllerKind: "Controller",

@@ -41,7 +41,7 @@ function gainControlsAction(json)
                     break;
 
                 default:
-                    if (settings.target.startsWith('in.') || settings.target.startsWith('out.'))
+                    if (settings.target && (settings.target.startsWith('in.') || settings.target.startsWith('out.')))
                         symbolName = "cable";
                     else
                         symbolName = "none";
@@ -272,7 +272,7 @@ function gainControlsAction(json)
         },
         onDidReceiveSettings: function(jsonEvent)
         {
-            settings = $SD.api.initDefaultSettings({
+            settings = $SD.api.initDefaultSettings(jsonEvent, {
                 action: "gainInc",
                 target: "masterOutput",
                 symbol: "",

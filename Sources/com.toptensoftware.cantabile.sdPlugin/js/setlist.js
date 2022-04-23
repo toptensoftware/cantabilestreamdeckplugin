@@ -371,7 +371,7 @@ function setlistAction(json)
         },
         onDidReceiveSettings: function(jsonEvent)
         {
-            settings = $SD.api.initDefaultSettings({
+            settings = $SD.api.initDefaultSettings(jsonEvent, {
                 action: "choose",
                 index: 0,
                 pageSize: 12,

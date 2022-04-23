@@ -203,7 +203,7 @@ function transposeAction(json)
         },
         onDidReceiveSettings: function(jsonEvent)
         {
-            settings = $SD.api.initDefaultSettings({
+            settings = $SD.api.initDefaultSettings(jsonEvent, {
                 action: "transposeUp",
                 showValue: "localChange",
                 transpose: 0,

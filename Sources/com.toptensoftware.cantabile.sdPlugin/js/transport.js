@@ -71,7 +71,7 @@ function transportAction(json)
         },
         onDidReceiveSettings: function(jsonEvent)
         {
-            settings = $SD.api.initDefaultSettings({
+            settings = $SD.api.initDefaultSettings(jsonEvent, {
                 action: "play",
                 backColor: "#000000",
                 foreColor: "#848484",
