@@ -71,17 +71,11 @@ function transportAction(json)
         },
         onDidReceiveSettings: function(jsonEvent)
         {
-            settings = jsonEvent?.payload?.settings || {};
-
-            if (!settings.hasOwnProperty('backColor'))
-            {
-                settings = {
-                    action: "play",
-                    backColor: "#000000",
-                    foreColor: "#848484",
-                };
-                $SD.api.setSettings(json.context, settings);
-            }
+            settings = $SD.api.initDefaultSettings({
+                action: "play",
+                backColor: "#000000",
+                foreColor: "#848484",
+            });
 
             updateImage();
             startWatching();

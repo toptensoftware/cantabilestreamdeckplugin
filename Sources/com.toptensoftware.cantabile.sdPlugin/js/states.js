@@ -13,29 +13,6 @@ function statesAction(json)
     let watching = false;
     let isPageController = false;
 
-    /*
-    // Work out new default index
-    if (settings.action == "loadByIndex")
-    {
-        let didSetIndex = false;
-        for (var aa of activeActions)
-        {
-            if (aa[1].json.device == json.device)
-            {
-                let index = aa[1].handler.getIndex?.();
-                if (index !== undefined)
-                {
-                    if (!settings.hasOwnProperty("index") || index == settings.index)
-                    {
-                        settings.index = parseInt(index) + 1;
-                        didSetIndex = true;
-                    }
-                }
-            }
-        }
-    }
-    */
-
     // Get page info for this device
     pageInfo = deviceStatePageInfo.get(json.device) ?? null;
 
@@ -381,22 +358,20 @@ function statesAction(json)
         },
         onDidReceiveSettings: function(jsonEvent)
         {
-            settings = jsonEvent?.payload?.settings || {};
-
-            // initialize default settings
-            if (!settings.hasOwnProperty('backColor'))
-            {
-                settings = {
-                    action: "next",
-                    backColor: "#000000",
-                    foreColor: "#848484",
-                    pageSize: 12,
-                    useStateColor: true,
-                    hilightBackColor: "#0487f3",
-                    hilightForeColor: "#FFFFFF",
-                };
-                $SD.api.setSettings(json.context, settings);
-            }
+            settings = $SD.api.initDefaultSettings({
+                action: "choose",
+                index: 0,
+                pageSize: 12,
+                horizontalArrows: false,
+                showProgramNumber: false,
+                useStateColor: true,
+                showActive: true,
+                backColor: "#000000",
+                foreColor: "#848484",
+                hilightBackColor: "#0487f3",
+                hilightForeColor: "#FFFFFF",
+                exitProfile: false,
+            });
 
             startWatching();
             updateImage();

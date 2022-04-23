@@ -272,29 +272,24 @@ function gainControlsAction(json)
         },
         onDidReceiveSettings: function(jsonEvent)
         {
-            settings = jsonEvent?.payload?.settings || {};
-
-            // initialize default settings
-            if (!settings.hasOwnProperty('backColor'))
-            {
-                settings = {
-                    action: "gainInc",
-                    target: "masterOutput",
-                    symbol: "",
-                    step: 0.5,
-                    mode: "fixed",
-                    stops: "-Inf 0 3 6 -45 -30  -20 -15 -9 -6 -3",
-                    backColor: "#000000",
-                    foreColor: "#848484",
-                };
-                $SD.api.setSettings(json.context, settings);
-            }
+            settings = $SD.api.initDefaultSettings({
+                action: "gainInc",
+                target: "masterOutput",
+                symbol: "",
+                showValue: "localChange",
+                mode: "fixed",
+                step: 0.5,
+                stops: "-Inf 0 3 6 -45 -30  -20 -15 -9 -6 -3",
+                dB: 0,
+                backColor: "#000000",
+                foreColor: "#848484",
+            });
 
             startWatching();
             updateImage();
         },
         onWillDisappear: function(jsonEvent)
-        {   
+        {
             stopWatching();
         },
         onConnectionStateChanged: function()

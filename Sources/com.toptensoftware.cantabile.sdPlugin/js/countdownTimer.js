@@ -183,17 +183,11 @@ function countdownTimerAction(json)
         },
         onDidReceiveSettings: function(jsonEvent)
         {
-            settings = jsonEvent?.payload?.settings || {};
-
-            if (!settings.hasOwnProperty('backColor'))
-            {
-                settings = {
+            settings = $SD.api.initDefaultSettings(jsonEvent, {
                     backColor: "#000000",
                     foreColor: "#848484",
                     presets: "15m 20m 30m 40m 1h"
-                };
-                $SD.api.setSettings(json.context, settings);
-            }
+            });
 
             startWatching();
             updateImage();

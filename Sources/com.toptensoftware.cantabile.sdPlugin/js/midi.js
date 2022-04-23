@@ -169,16 +169,21 @@ function midiAction(json)
         },
         onDidReceiveSettings: function(jsonEvent)
         {
-            settings = jsonEvent?.payload?.settings || {};
-
-            if (!settings.hasOwnProperty('backColor'))
-            {
-                settings = {
-                    backColor: "#000000",
-                    foreColor: "#848484",
-                };
-                $SD.api.setSettings(json.context, settings);
-            }
+            settings = $SD.api.initDefaultSettings({
+                target: "oskDevice",
+                interaction: "button",
+                controllerKind: "Controller",
+                channel: 1,
+                controller: 64,
+                releasedValue: "",
+                pressedValue: "",
+                title: "MIDI",
+                activeTitle: "MIDI",
+                backColor: "#000000",
+                foreColor: "#848484",
+                activeBackColor: "#0487f3",
+                activeForeColor: "#FFFFFF",
+            });
 
             updateImage();
             startWatching();

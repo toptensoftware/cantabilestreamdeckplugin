@@ -203,18 +203,13 @@ function transposeAction(json)
         },
         onDidReceiveSettings: function(jsonEvent)
         {
-            settings = jsonEvent?.payload?.settings || {};
-
-            // initialize default settings
-            if (!settings.hasOwnProperty('backColor'))
-            {
-                settings = {
-                    action: "transposeUp",
-                    backColor: "#000000",
-                    foreColor: "#848484",
-                };
-                $SD.api.setSettings(json.context, settings);
-            }
+            settings = $SD.api.initDefaultSettings({
+                action: "transposeUp",
+                showValue: "localChange",
+                transpose: 0,
+                backColor: "#000000",
+                foreColor: "#848484",
+            });
 
             startWatching();
             updateImage();

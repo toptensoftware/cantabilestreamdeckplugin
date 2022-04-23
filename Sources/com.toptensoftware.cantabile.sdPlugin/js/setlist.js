@@ -13,29 +13,6 @@ function setlistAction(json)
     let watching = false;
     let isPageController = false;
 
-    /*
-    // Work out new default index
-    if (settings.action == "loadByIndex")
-    {
-        let didSetIndex = false;
-        for (var aa of activeActions)
-        {
-            if (aa[1].json.device == json.device)
-            {
-                let index = aa[1].handler.getIndex?.();
-                if (index !== undefined)
-                {
-                    if (!settings.hasOwnProperty("index") || index == settings.index)
-                    {
-                        settings.index = parseInt(index) + 1;
-                        didSetIndex = true;
-                    }
-                }
-            }
-        }
-    }
-    */
-
     // Get page info for this device
     pageInfo = deviceSongPageInfo.get(json.device) ?? null;
 
@@ -77,8 +54,8 @@ function setlistAction(json)
                 if (settings.showActive && C.setList?.currentSong == s)
                 {
                     // The active item uses highlight colors
-                    foreColor = settings.hilightForeColor ?? "#FFFFFF";
-                    backColor = settings.hilightBackColor ?? "#0487f3";
+                    foreColor = settings.activeForeColor ?? "#FFFFFF";
+                    backColor = settings.activeBackColor ?? "#0487f3";
                 }
                 else if (settings.useSongColor)
                 {
@@ -394,22 +371,20 @@ function setlistAction(json)
         },
         onDidReceiveSettings: function(jsonEvent)
         {
-            settings = jsonEvent?.payload?.settings || {};
-
-            // initialize default settings
-            if (!settings.hasOwnProperty('backColor'))
-            {
-                settings = {
-                    action: "next",
-                    backColor: "#000000",
-                    foreColor: "#848484",
-                    pageSize: 12,
-                    useSongColor: true,
-                    hilightBackColor: "#0487f3",
-                    hilightForeColor: "#FFFFFF",
-                };
-                $SD.api.setSettings(json.context, settings);
-            }
+            settings = $SD.api.initDefaultSettings({
+                action: "choose",
+                index: 0,
+                pageSize: 12,
+                horizontalArrows: false,
+                showProgramNumber: false,
+                useSongColor: true,
+                showActive: true,
+                backColor: "#000000",
+                foreColor: "#848484",
+                activeBackColor: "#0487f3",
+                activeForeColor: "#FFFFFF",
+                exitProfile: false,
+            });
 
             startWatching();
             updateImage();

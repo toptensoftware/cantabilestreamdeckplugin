@@ -50,16 +50,10 @@ function recordAction(json)
         },
         onDidReceiveSettings: function(jsonEvent)
         {
-            settings = jsonEvent?.payload?.settings || {};
-
-            if (!settings.hasOwnProperty('backColor'))
-            {
-                settings = {
-                    backColor: "#000000",
-                    foreColor: "#848484",
-                };
-                $SD.api.setSettings(json.context, settings);
-            }
+            settings = $SD.api.initDefaultSettings({
+                backColor: "#000000",
+                foreColor: "#848484",
+            });
 
             updateImage();
         },

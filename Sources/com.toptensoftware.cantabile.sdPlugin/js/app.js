@@ -120,4 +120,22 @@ $SD.on('connected', jsn => {
         }
     }
 
+    $SD.api.initDefaultSettings = function(jsonEvent, defaultSettings)
+    {
+        // Remember the old settings in JSON format
+        var oldSettings = jsonEvent?.payload?.settings || {};
+
+        // Apply the old settings over the default settings
+        var newSettings = Object.assign({}, defaultSettings, oldSettings);
+
+        // If the settings changed, save them
+        if (!_.isEqual(newSettings, oldSettings))
+        {
+            this.setSettings(jsonEvent.context, newSettings);
+        };
+
+        // Return the new settings
+        return newSettings;
+    };
+
 });

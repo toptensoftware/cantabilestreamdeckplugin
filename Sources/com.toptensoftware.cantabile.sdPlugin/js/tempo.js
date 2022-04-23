@@ -123,24 +123,17 @@ function tempoAction(json)
         },
         onDidReceiveSettings: function(jsonEvent)
         {
-            settings = jsonEvent?.payload?.settings || {};
-
-            // initialize default settings
-            if (!settings.hasOwnProperty('backColor'))
-            {
-                settings = {
-                    action: "tapTempo",
-                    flashMeasure: true,
-                    flashBeat: true,
-                    showTempo: true,
-                    showTimeSignature: true,
-                    backColor: "#000000",
-                    foreColor: "#848484",
-                    measureColor: "#00a500",
-                    beatColor: "#666666",
-                };
-                $SD.api.setSettings(json.context, settings);
-            }
+            settings = $SD.api.initDefaultSettings({
+                action: "tapTempo",
+                flashBeat: true,
+                flashMeasure: true,
+                showTempo: true,
+                showTimeSignature: true,
+                backColor: "#000000",
+                foreColor: "#848484",
+                measureColor: "#00a500",
+                beatColor: "#666666",
+            });
 
             // Pre-calculate the image url query strings to save doing it every time
             // the beat on/off occurs

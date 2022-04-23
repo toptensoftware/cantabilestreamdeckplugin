@@ -87,17 +87,11 @@ function showNotesAction(json)
         },
         onDidReceiveSettings: function(jsonEvent)
         {
-            settings = jsonEvent?.payload?.settings || {};
-
-            if (!settings.hasOwnProperty('backColor'))
-            {
-                settings = {
-                    action: "lineUp",
-                    backColor: "#000000",
-                    foreColor: "#848484",
-                };
-                $SD.api.setSettings(json.context, settings);
-            }
+            settings = $SD.api.initDefaultSettings({
+                action: "lineUp",
+                backColor: "#000000",
+                foreColor: "#848484",
+            });
 
             updateImage();
         },

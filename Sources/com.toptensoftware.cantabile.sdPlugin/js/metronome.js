@@ -180,26 +180,14 @@ function metronomeAction(json)
         },
         onDidReceiveSettings: function(jsonEvent)
         {
-            settings = jsonEvent?.payload?.settings || {};
+            settings = $SD.api.initDefaultSettings({
+                action: "tempoInc",
+                tempo: 120,
+                timesig: "4/4",
+                backColor: "#000000",
+                foreColor: "#848484",
+            });
 
-            // initialize default settings
-            if (!settings.hasOwnProperty('backColor'))
-            {
-                settings = {
-                    action: "tempoInc",
-                    tempo: 120,
-                    timesig: "4/4",
-                    backColor: "#000000",
-                    foreColor: "#848484",
-                };
-                $SD.api.setSettings(json.context, settings);
-            }
-
-            if (parseInt(settings.tempo) < 5)
-                settings.tempo = 5;
-            if (parseInt(settings.tempo) > 300)
-                settings.tempo = 300;
-            
             startWatching();
             updateImage();
         },

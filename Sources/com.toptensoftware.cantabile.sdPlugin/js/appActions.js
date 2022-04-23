@@ -142,17 +142,11 @@ function appActionsAction(json)
         },
         onDidReceiveSettings: function(jsonEvent)
         {
-            settings = jsonEvent?.payload?.settings || {};
-
-            if (!settings.hasOwnProperty('backColor'))
-            {
-                settings = {
+            settings = $SD.api.initDefaultSettings(jsonEvent, {
                     action: "powerButton",
                     backColor: "#000000",
                     foreColor: "#848484",
-                };
-                $SD.api.setSettings(json.context, settings);
-            }
+            });
 
             startWatching();
             updateImage();
