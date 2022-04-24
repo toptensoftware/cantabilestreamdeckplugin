@@ -1,0 +1,236 @@
+{
+    "Actions": [
+        {
+            "Icon": "images/actionAppActions",
+            "Name": "Cantabile Actions",
+            "PropertyInspectorPath": "propertyinspector/appActions.html",
+            "States": 
+            [
+                {
+                    "Image": "images/blank"
+                }
+            ],
+            "SupportedInMultiActions": true,
+            "Tooltip": "Invoke Cantabile UI commands, bindings, triggers and other miscellaneous commands",
+            "UUID": "com.toptensoftware.cantabile.appactions"
+        },
+        {
+            "Icon": "images/actionCountdownTimer",
+            "Name": "Countdown Timer",
+            "PropertyInspectorPath": "propertyinspector/countdownTimer.html",
+            "States": 
+            [
+                {
+                    "Image": "images/blank"
+                }
+            ],
+            "SupportedInMultiActions": true,
+            "Tooltip": "Control Cantabile's built-in countdown timer",
+            "UUID": "com.toptensoftware.cantabile.countdowntimer"
+        },
+        {
+            "Icon": "images/actionGainControls",
+            "Name": "Gain Controls",
+            "PropertyInspectorPath": "propertyinspector/gainControls.html",
+            "States": 
+            [
+                {
+                    "Image": "images/blank"
+                }
+            ],
+            "SupportedInMultiActions": true,
+            "Tooltip": "Controls for adjusting various gain settings",
+            "UUID": "com.toptensoftware.cantabile.gaincontrols"
+        },
+        {
+            "Icon": "images/actionMetronome",
+            "Name": "Metronome",
+            "PropertyInspectorPath": "propertyinspector/metronome.html",
+            "States": 
+            [
+                {
+                    "Image": "images/blank"
+                }
+            ],
+            "SupportedInMultiActions": true,
+            "Tooltip": "Metronome Tempo, Time Signature and Volume Controls",
+            "UUID": "com.toptensoftware.cantabile.metronome"
+        },
+        {
+            "Icon": "images/actionMidi",
+            "Name": "MIDI",
+            "PropertyInspectorPath": "propertyinspector/midi.html",
+            "States": 
+            [
+                {
+                    "Image": "images/blank"
+                }
+            ],
+            "SupportedInMultiActions": true,
+            "Tooltip": "Send MIDI Events",
+            "UUID": "com.toptensoftware.cantabile.midi"
+        },
+        {
+            "Icon": "images/actionRecord",
+            "Name": "Record",
+            "PropertyInspectorPath": "propertyinspector/record.html",
+            "States": 
+            [
+                {
+                    "Image": "images/blank"
+                }
+            ],
+            "SupportedInMultiActions": true,
+            "Tooltip": "Record and Auto-Record Controls",
+            "UUID": "com.toptensoftware.cantabile.record"
+        },
+        {
+            "Icon": "images/actionShowNotes",
+            "Name": "Show Notes",
+            "PropertyInspectorPath": "propertyinspector/showNotes.html",
+            "States": 
+            [
+                {
+                    "Image": "images/blank"
+                }
+            ],
+            "SupportedInMultiActions": true,
+            "Tooltip": "Buttons for scrolling show notes",
+            "UUID": "com.toptensoftware.cantabile.shownotes"
+        },
+        {
+            "Icon": "images/actionSetList",
+            "Name": "Set List",
+            "PropertyInspectorPath": "propertyinspector/setlist.html",
+            "States": 
+            [
+                {
+                    "Image": "images/blank"
+                }
+            ],
+            "SupportedInMultiActions": false,
+            "Tooltip": "Actions for switching between songs in a set list",
+            "UUID": "com.toptensoftware.cantabile.setlist",
+            "DisableCaching": true
+        },
+        {
+            "Icon": "images/actionStates",
+            "Name": "States",
+            "PropertyInspectorPath": "propertyinspector/states.html",
+            "States": 
+            [
+                {
+                    "Image": "images/blank"
+                }
+            ],
+            "SupportedInMultiActions": false,
+            "Tooltip": "Actions for switching states",
+            "UUID": "com.toptensoftware.cantabile.states",
+            "DisableCaching": true
+        },
+        {
+            "Icon": "images/actionStringExpression",
+            "Name": "String Expression",
+            "PropertyInspectorPath": "propertyinspector/stringExpression.html",
+            "States": 
+            [
+                {
+                    "Image": "images/blank"
+                }
+            ],
+            "SupportedInMultiActions": false,
+            "Tooltip": "Display Cantabile string expressions",
+            "UUID": "com.toptensoftware.cantabile.stringexpression"
+        },
+        {
+            "Icon": "images/actionTempo",
+            "Name": "Tempo",
+            "PropertyInspectorPath": "propertyinspector/tempo.html",
+            "States": 
+            [
+                {
+                    "Image": "images/blank",
+                    "TitleAlignment": "bottom"
+                }
+            ],
+            "SupportedInMultiActions": true,
+            "Tooltip": "Show Tempo, Tempo Flasher and Tap Tempo",
+            "UUID": "com.toptensoftware.cantabile.tempo"
+        },
+        {
+            "Icon": "images/actionTransport",
+            "Name": "Transport",
+            "PropertyInspectorPath": "propertyinspector/transport.html",
+            "States": 
+            [
+                {
+                    "Image": "images/blank"
+                }
+            ],
+            "SupportedInMultiActions": false,
+            "Tooltip": "Master Transport Controls",
+            "UUID": "com.toptensoftware.cantabile.transport"
+        },
+        {
+            "Icon": "images/actionTranspose",
+            "Name": "Transpose",
+            "PropertyInspectorPath": "propertyinspector/transpose.html",
+            "States": 
+            [
+                {
+                    "Image": "images/blank"
+                }
+            ],
+            "SupportedInMultiActions": false,
+            "Tooltip": "Transpose Controls",
+            "UUID": "com.toptensoftware.cantabile.transpose"
+        }
+    ],
+    "Profiles": [
+		{
+			"Name": "Profiles/Cantabile Choose State", 
+			"ReadOnly": true,
+			"DeviceType": 0,
+            "DontAutoSwitchWhenInstalled": true
+		},
+		{
+			"Name": "Profiles/Cantabile Choose State XL", 
+			"ReadOnly": true,
+			"DeviceType": 2,
+            "DontAutoSwitchWhenInstalled": true
+		},
+		{
+			"Name": "Profiles/Cantabile Choose Song", 
+			"ReadOnly": true,
+			"DeviceType": 0,
+            "DontAutoSwitchWhenInstalled": true
+		},
+		{
+			"Name": "Profiles/Cantabile Choose Song XL", 
+			"ReadOnly": true,
+			"DeviceType": 2,
+            "DontAutoSwitchWhenInstalled": true
+		}
+    ],
+    "SDKVersion": 2,
+    "Author": "Topten Software",
+    "CodePath": "index.html",
+    "PropertyInspectorPath": "propertyinspector/index.html",
+    "Description": "Control Cantabile from your Stream Deck",
+    "Name": "Cantabile",
+    "Icon": "pluginIcon",
+    "Category": "Cantabile",
+    "CategoryIcon": "pluginIcon",
+    "URL": "https://www.cantabilesoftware.com/",
+    "DefaultWindowSize": [330, 410],
+    "Version": "1.0.0",
+    "OS": [
+        {
+            "Platform": "windows",
+            "MinimumVersion": "10"
+        }
+    ],
+    "Software": {
+        "MinimumVersion": "5.0"
+    }
+}
