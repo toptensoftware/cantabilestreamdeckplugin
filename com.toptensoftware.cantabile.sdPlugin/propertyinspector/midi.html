@@ -88,7 +88,7 @@
             <input class="sdpi-item-value" data-setting="title">
         </div>
 
-        <div class="sdpi-item" data-show='settings.interaction == "toggleButton"'>
+        <div class="sdpi-item" data-show='hasActiveState()'>
             <div class="sdpi-item-label">Active Title</div>
             <input class="sdpi-item-value" data-setting="activeTitle">
         </div>
@@ -103,12 +103,12 @@
             <input type="color" class="sdpi-item-value" value="#848484" data-setting="foreColor">
         </div>
 
-        <div type="color" class="sdpi-item" data-show='settings.interaction == "toggleButton"'>
+        <div type="color" class="sdpi-item" data-show='hasActiveState()'>
             <div class="sdpi-item-label">Active Back</div>
             <input type="color" class="sdpi-item-value" value="#0487f3" data-broadcast data-setting="activeBackColor">
         </div>
 
-        <div type="color" class="sdpi-item" data-show='settings.interaction == "toggleButton"'>
+        <div type="color" class="sdpi-item" data-show='hasActiveState()'>
             <div class="sdpi-item-label">Active Fore</div>
             <input type="color" class="sdpi-item-value" value="#FFFFFF" data-broadcast data-setting="activeForeColor">
         </div>
@@ -217,6 +217,18 @@
         function hasReleasedValue()
         {
             return maxControllerValue() != 0 && settings.interaction != "button";
+        }
+
+        // Should the active state fields be displayed
+        function hasActiveState()
+        {
+            if (settings.interaction == "toggleButton")
+                return true;
+
+            if (settings.target == "oskDevice" && settings.controllerKind.endsWith("ProgramChange"))
+                return true;
+
+            return false;
         }
 
         // Called by pi.js before loading settings.

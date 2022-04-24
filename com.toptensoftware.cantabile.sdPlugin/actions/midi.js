@@ -11,7 +11,7 @@ function midiAction(json)
         image.disabled = C.state != "connected";
         let foreColor = settings.foreColor;
         let backColor = settings.backColor;
-        if (isActive && settings.interaction == "toggleButton")
+        if (isActive)
         {
             foreColor = settings.activeForeColor;
             backColor = settings.activeBackColor;
@@ -92,8 +92,8 @@ function midiAction(json)
         {
             case "Controller":
             case "FineController":
-            case "Program":
-            case "BankedProgram":
+            case "ProgramChange":
+            case "BankedProgramChange":
             case "PitchBend":
             case "ChannelPressure":
             case "RpnCoarse":
@@ -108,7 +108,14 @@ function midiAction(json)
     // Receive from Cantabile a change of value of the controller
     function onControllerChanged(value)
     {
-        isActive = value == settings.pressedValue;
+        if (settings.controllerKind.endsWith("ProgramChange"))
+        {
+            isActive = value == settings.controller;
+        }
+        else
+        {
+            isActive = value == settings.pressedValue;
+        }
         updateImage();
     }
 
@@ -121,7 +128,7 @@ function midiAction(json)
         if (settings.target == "oskDevice")
         {
             // It's only worth doing for toggle buttons
-            if (settings.interaction == "toggleButton")
+            if (settings.interaction == "toggleButton" || settings.controllerKind.endsWith("ProgramChange"))
             {
                 var watchController = watchName();
                 if (watchController)
