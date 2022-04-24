@@ -225,6 +225,14 @@ function setlistAction(json)
         updateImage();
     }
 
+    // Called when the current song changes
+    function onCurrentSongChanged()
+    {
+        if (settings.action == "nextPage")
+            updatePageInfo(true);
+        updateImage();
+    }
+
     // Called when the color table from Cantabile is loaded
     function onAppColorsChanged()
     {
@@ -238,7 +246,7 @@ function setlistAction(json)
     }
 
     // Updates the shared page info with the number of pages
-    function updatePageInfo()
+    function updatePageInfo(selectCurrentPage)
     {
         // Create default page info if none
         if (!pageInfo)
@@ -259,7 +267,7 @@ function setlistAction(json)
             pageInfo.pageCount++;
 
         // Work out new page
-        if (pageInfo.page === undefined)
+        if (pageInfo.page === undefined || selectCurrentPage)
             pageInfo.page = Math.floor(C.setList.currentSongIndex / pageInfo.pageSize);
 
         // Work out new actual offset
@@ -301,6 +309,7 @@ function setlistAction(json)
         if (settings.action == "nextPage")
         {
             C.setList.on('changed', updatePageInfo);
+            C.setList.on('currentSongChanged', onCurrentSongChanged);
             updatePageInfo();
             isPageController = true;
         }
@@ -319,7 +328,7 @@ function setlistAction(json)
         if (settings.action == "loadByIndex")
         {
             C.setList.on('changed', onSetListChanged);
-            C.setList.on('currentSongChanged', onSetListChanged);
+            C.setList.on('currentSongChanged', onCurrentSongChanged);
             C.application.on('changed', onAppColorsChanged);
         }
 
@@ -327,7 +336,7 @@ function setlistAction(json)
         if (settings.action == "choose")
         {
             C.setList.on('changed', onSetListChanged);
-            C.setList.on('currentSongChanged', onSetListChanged);
+            C.setList.on('currentSongChanged', onCurrentSongChanged);
             C.application.on('changed', onAppColorsChanged);
             C.song.on('changed', onSongChanged);
         }
@@ -350,7 +359,7 @@ function setlistAction(json)
         if (watching)
         {
             C.setList.off('changed', onSetListChanged);
-            C.setList.off('currentSongChanged', onSetListChanged);
+            C.setList.off('currentSongChanged', onCurrentSongChanged);
             C.application.off('changed', onAppColorsChanged);
             C.song.off('changed', onSongChanged);
 

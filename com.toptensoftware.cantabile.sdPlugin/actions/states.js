@@ -220,6 +220,14 @@ function statesAction(json)
         updateImage();
     }
 
+    // Called when current state changed
+    function onCurrentStateChanged()
+    {
+        if (settings.action == "nextPage")
+            updatePageInfo(true);
+        updateImage();
+    }
+
     // Called when the color table from Cantabile is loaded
     function onAppColorsChanged()
     {
@@ -227,7 +235,7 @@ function statesAction(json)
     }
 
     // Updates the shared page info with the number of pages
-    function updatePageInfo()
+    function updatePageInfo(selectCurrentPage)
     {
         // Create default page info if none
         if (!pageInfo)
@@ -249,7 +257,8 @@ function statesAction(json)
             pageInfo.pageCount++;
 
         // Work out new page
-        pageInfo.page = Math.floor(C.songStates.currentStateIndex / pageInfo.pageSize);
+        if (pageInfo.page === undefined || selectCurrentPage)
+            pageInfo.page = Math.floor(C.songStates.currentStateIndex / pageInfo.pageSize);
 
         // Work out new actual offset
         if (pageInfo.page >= pageInfo.pageCount)
@@ -290,6 +299,7 @@ function statesAction(json)
         if (settings.action == "nextPage")
         {
             C.songStates.on('changed', updatePageInfo);
+            C.songStates.on('currentStateChanged', onCurrentStateChanged);
             updatePageInfo();
             isPageController = true;
         }
@@ -308,7 +318,7 @@ function statesAction(json)
         if (settings.action == "loadByIndex")
         {
             C.songStates.on('changed', onSongStatesChanged);
-            C.songStates.on('currentStateChanged', onSongStatesChanged);
+            C.songStates.on('currentStateChanged', onCurrentStateChanged);
             C.application.on('changed', onAppColorsChanged);
         }
 
@@ -317,7 +327,7 @@ function statesAction(json)
         if (settings.action == "choose")
         {
             C.songStates.on('changed', onSongStatesChanged);
-            C.songStates.on('currentStateChanged', onSongStatesChanged);
+            C.songStates.on('currentStateChanged', onCurrentStateChanged);
             C.application.on('changed', onAppColorsChanged);
         }
 
@@ -339,7 +349,7 @@ function statesAction(json)
         if (watching)
         {
             C.songStates.off('changed', onSongStatesChanged);
-            C.songStates.off('currentStateChanged', onSongStatesChanged);
+            C.songStates.off('currentStateChanged', onCurrentStateChanged);
             C.application.off('changed', onAppColorsChanged);
             statePageEvents.off(`${json.device}.onPageInfo`, onPageInfo);
             watching = false;
