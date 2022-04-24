@@ -1,70 +1,8 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Created with Inkscape (http://www.inkscape.org/) -->
-
-<svg
-   width="72"
-   height="72"
-   viewBox="0 0 19.049999 19.049999"
-   version="1.1"
-   id="svg19813"
-   inkscape:version="1.1.1 (3bf5ae0d25, 2021-09-20)"
-   sodipodi:docname="metronome_tempo_prev.svg"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg">
-  <sodipodi:namedview
-     id="namedview19815"
-     pagecolor="#ffffff"
-     bordercolor="#666666"
-     borderopacity="1.0"
-     inkscape:pageshadow="2"
-     inkscape:pageopacity="0"
-     inkscape:pagecheckerboard="0"
-     inkscape:document-units="mm"
-     showgrid="false"
-     fit-margin-top="0"
-     fit-margin-left="0"
-     fit-margin-right="0"
-     fit-margin-bottom="0"
-     inkscape:zoom="4"
-     inkscape:cx="27"
-     inkscape:cy="34.25"
-     inkscape:window-width="1920"
-     inkscape:window-height="1018"
-     inkscape:window-x="-1926"
-     inkscape:window-y="428"
-     inkscape:window-maximized="1"
-     inkscape:current-layer="layer1"
-     units="px" />
-  <defs
-     id="defs19810" />
-  <g
-     inkscape:label="Layer 1"
-     inkscape:groupmode="layer"
-     id="layer1">
-    <rect
-       style="fill:#000000;stroke:none;stroke-width:440.514;stop-color:#000000"
-       id="background-3"
-       width="19.050001"
-       height="19.050001"
-       x="-5.7220461e-07"
-       y="-5.7220461e-07" />
-    <rect
-       style="fill:#000000;fill-opacity:0"
-       id="background"
-       width="19.049999"
-       height="19.049999"
-       x="-5.7220461e-07"
-       y="-5.7220461e-07"
-       ry="0" />
-    <path
-       id="rect27089"
-       style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#848484;fill-opacity:1;stroke:none;stroke-width:1.19452;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
-       d="m 5.9389969,11.556245 c -0.273194,-0.136597 -0.793348,-0.631608 -2.004405,-0.06043 -1.171288,0.55243 -1.511994,2.101534 -0.727712,2.651728 1.120095,0.785793 3.508724,-0.24116 3.534713,-1.663337 l -0.01203,-8.0084352 h -0.802595 z" />
-    <path
-       id="rect908-9"
-       style="font-variation-settings:normal;vector-effect:none;fill:#848484;fill-opacity:0.223529;stroke:#848484;stroke-width:0.589792;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000"
-       d="M 15.580121,12.75201 V 6.2979808 l -6.4540301,3.226946 z" />
-  </g>
+<svg width="72" height="72" viewBox="0 0 19.05 19.05" version="1.1" id="svg19813" xmlns="http://www.w3.org/2000/svg">
+    <g id="layer1">
+        <path style="fill:#000;stroke:none;stroke-width:440.514;stop-color:#000" id="background-3" d="M0 0h19.05v19.05H0z"/>
+        <rect style="fill:#000;fill-opacity:0" id="background" width="19.05" height="19.05" x="0" y="0" ry="0"/>
+        <path id="rect27089" style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:#848484;fill-opacity:1;stroke:none;stroke-width:1.19452;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000;stop-opacity:1" d="M5.939 11.556c-.273-.136-.793-.631-2.004-.06-1.172.552-1.512 2.101-.728 2.652 1.12.785 3.509-.242 3.535-1.664L6.73 4.476h-.803z"/>
+        <path id="rect908-9" style="font-variation-settings:normal;vector-effect:none;fill:#848484;fill-opacity:.223529;stroke:#848484;stroke-width:.589792;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000" d="M15.58 12.752V6.298L9.126 9.525z"/>
+    </g>
 </svg>

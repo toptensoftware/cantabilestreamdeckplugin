@@ -1,65 +1,8 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Created with Inkscape (http://www.inkscape.org/) -->
-
-<svg
-   width="19.049999mm"
-   height="19.049999mm"
-   viewBox="0 0 19.049999 19.049999"
-   version="1.1"
-   id="svg19813"
-   inkscape:version="1.1.1 (3bf5ae0d25, 2021-09-20)"
-   sodipodi:docname="appActions_liveMode.svg"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg">
-  <sodipodi:namedview
-     id="namedview19815"
-     pagecolor="#ffffff"
-     bordercolor="#666666"
-     borderopacity="1.0"
-     inkscape:pageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:document-units="mm"
-     showgrid="false"
-     fit-margin-top="0"
-     fit-margin-left="0"
-     fit-margin-right="0"
-     fit-margin-bottom="0"
-     inkscape:zoom="3.6233469"
-     inkscape:cx="-67.755036"
-     inkscape:cy="44.158068"
-     inkscape:window-width="1920"
-     inkscape:window-height="1018"
-     inkscape:window-x="-1926"
-     inkscape:window-y="428"
-     inkscape:window-maximized="1"
-     inkscape:current-layer="layer1" />
-  <defs
-     id="defs19810" />
-  <g
-     inkscape:label="Layer 1"
-     inkscape:groupmode="layer"
-     id="layer1">
-    <rect
-       style="fill:#000000;stroke:none;stroke-width:440.514;stop-color:#000000"
-       id="background"
-       width="19.049999"
-       height="19.049999"
-       x="0"
-       y="0" />
-    <path
-       id="rect846"
-       style="opacity:0.3;fill:#848484;stroke-width:0.276244;stop-color:#000000"
-       d="M 2.6466515,3.5720003 4.4032075,13.644584 H 14.899406 Z" />
-    <path
-       id="path951"
-       style="opacity:0.3;fill:#848484;stroke-width:0.276244;stop-color:#000000"
-       d="M 14.81667,13.638986 H 4.4296515 L 16.403348,3.5720003 Z" />
-    <path
-       id="path953"
-       style="fill:#848484;stroke-width:0.276244;stop-color:#000000"
-       d="m 14.814785,13.653746 a 5.2121516,1.8242531 0 0 1 -5.2121505,1.824253 5.2121516,1.8242531 0 0 1 -5.212152,-1.824253 5.2121516,1.8242531 0 0 1 5.212152,-1.824253 5.2121516,1.8242531 0 0 1 5.2121505,1.824253 z" />
-  </g>
+<svg width="72" height="72" viewBox="0 0 19.05 19.05" version="1.1" id="svg19813" xmlns="http://www.w3.org/2000/svg">
+    <g id="layer1">
+        <path style="fill:#000;stroke:none;stroke-width:440.514;stop-color:#000" id="background" d="M0 0h19.05v19.05H0z"/>
+        <path id="rect846" style="opacity:.3;fill:#848484;stroke-width:.276244;stop-color:#000" d="m2.647 3.572 1.756 10.073H14.9Z"/>
+        <path id="path951" style="opacity:.3;fill:#848484;stroke-width:.276244;stop-color:#000" d="M14.817 13.639H4.43L16.403 3.572Z"/>
+        <path id="path953" style="fill:#848484;stroke-width:.276244;stop-color:#000" d="M14.815 13.654a5.212 1.824 0 0 1-5.212 1.824 5.212 1.824 0 0 1-5.213-1.824 5.212 1.824 0 0 1 5.213-1.825 5.212 1.824 0 0 1 5.212 1.825z"/>
+    </g>
 </svg>

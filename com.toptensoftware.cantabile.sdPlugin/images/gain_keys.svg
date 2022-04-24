@@ -1,159 +1,31 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Created with Inkscape (http://www.inkscape.org/) -->
-
-<svg
-   width="72"
-   height="72"
-   viewBox="0 0 19.049999 19.049999"
-   version="1.1"
-   id="svg19813"
-   inkscape:version="1.1.1 (3bf5ae0d25, 2021-09-20)"
-   sodipodi:docname="gain_keys.svg"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg">
-  <sodipodi:namedview
-     id="namedview19815"
-     pagecolor="#ffffff"
-     bordercolor="#666666"
-     borderopacity="1.0"
-     inkscape:pageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:document-units="mm"
-     showgrid="false"
-     fit-margin-top="0"
-     fit-margin-left="0"
-     fit-margin-right="0"
-     fit-margin-bottom="0"
-     inkscape:zoom="4.5444184"
-     inkscape:cx="46.320559"
-     inkscape:cy="36.528327"
-     inkscape:window-width="1920"
-     inkscape:window-height="1018"
-     inkscape:window-x="-1926"
-     inkscape:window-y="428"
-     inkscape:window-maximized="1"
-     inkscape:current-layer="Symbol"
-     units="px" />
-  <defs
-     id="defs19810" />
-  <g
-     inkscape:label="Symbol"
-     inkscape:groupmode="layer"
-     id="Symbol">
-    <rect
-       style="fill:#000000;stroke:none;stroke-width:440.514;stop-color:#000000"
-       id="background"
-       width="19.050001"
-       height="19.050001"
-       x="0"
-       y="0" />
-    <text
-       xml:space="preserve"
-       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.5833px;line-height:1.25;font-family:'Zombie Holocaust';-inkscape-font-specification:'Zombie Holocaust';letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.264583"
-       x="25.151733"
-       y="5.1817226"
-       id="text45767"><tspan
-         sodipodi:role="line"
-         id="tspan45765"
-         style="stroke-width:0.264583" /></text>
-    <g
-       id="g832-5"
-       transform="matrix(0,0.6850344,-0.56405933,0,57.739649,-64.924841)">
-      <path
-         id="path10442-0"
-         style="fill:#ffffff;fill-opacity:0.749186;stroke:#000000;stroke-width:0.314101;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stop-color:#000000"
-         d="m 115.30495,88.668261 h 2.62601 c -4e-5,2.756342 -1e-4,5.512686 -1.5e-4,8.269029 0,0.213674 -0.22098,0.385695 -0.49546,0.385695 h -1.63479 c -0.27447,0 -0.49545,-0.172021 -0.49545,-0.385695 -2e-5,-2.756343 -1.6e-4,-5.512687 -1.6e-4,-8.269029 z m -2.64583,0 h 2.626 c -4e-5,2.756342 -1e-4,5.512686 -1.5e-4,8.269029 0,0.213674 -0.22098,0.385695 -0.49546,0.385695 h -1.63478 c -0.27448,0 -0.49545,-0.172021 -0.49545,-0.385695 -3e-5,-2.756343 -1.6e-4,-5.512687 -1.6e-4,-8.269029 z m -2.64584,0 h 2.626 c -4e-5,2.756342 -1e-4,5.512686 -1.5e-4,8.269029 0,0.213674 -0.22098,0.385695 -0.49546,0.385695 h -1.63478 c -0.27448,0 -0.49545,-0.172021 -0.49545,-0.385695 -3e-5,-2.756343 -1.6e-4,-5.512687 -1.6e-4,-8.269029 z m -2.64584,0 h 2.626 c -4e-5,2.756342 -1e-4,5.512686 -1.5e-4,8.269029 0,0.213674 -0.22098,0.385695 -0.49546,0.385695 h -1.63478 c -0.27448,0 -0.49545,-0.172021 -0.49545,-0.385695 -3e-5,-2.756343 -1.6e-4,-5.512687 -1.6e-4,-8.269029 z m -2.64584,0 h 2.626 c -4e-5,2.756342 -1e-4,5.512686 -1.5e-4,8.269029 0,0.213674 -0.22098,0.385695 -0.49546,0.385695 h -1.63478 c -0.27448,0 -0.49545,-0.172021 -0.49545,-0.385695 -3e-5,-2.756343 -1.6e-4,-5.512687 -1.6e-4,-8.269029 z m -2.64584,0 h 2.626 c -3e-5,2.756342 -10e-5,5.512686 -1.5e-4,8.269029 0,0.213674 -0.22097,0.385695 -0.49546,0.385695 h -1.63478 c -0.27448,0 -0.49545,-0.172021 -0.49545,-0.385695 -3e-5,-2.756343 -1.6e-4,-5.512687 -1.6e-4,-8.269029 z m -2.645839,0 h 2.625999 c -3e-5,2.756342 -1e-4,5.512686 -1.5e-4,8.269029 0,0.213674 -0.22097,0.385695 -0.49546,0.385695 h -1.634779 c -0.274475,0 -0.49545,-0.172021 -0.49545,-0.385695 -2.7e-5,-2.756343 -1.6e-4,-5.512687 -1.6e-4,-8.269029 z" />
-      <path
-         id="path10940-3"
-         style="fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:0.138864;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stop-color:#000000"
-         d="m 114.54917,88.668261 h 1.52977 c -2e-5,1.710632 -5e-5,3.421262 -9e-5,5.131893 0,0.132611 -0.12872,0.239369 -0.28862,0.239369 h -0.95235 c -0.1599,0 -0.28862,-0.106758 -0.28862,-0.239369 -2e-5,-1.710631 -9e-5,-3.421261 -9e-5,-5.131893 z m -2.64584,0 h 1.52977 c -2e-5,1.710632 -5e-5,3.421262 -9e-5,5.131893 0,0.132611 -0.12872,0.239369 -0.28862,0.239369 h -0.95235 c -0.1599,0 -0.28862,-0.106758 -0.28862,-0.239369 -2e-5,-1.710631 -9e-5,-3.421261 -9e-5,-5.131893 z m -2.64584,0 h 1.52977 c -2e-5,1.710632 -5e-5,3.421262 -9e-5,5.131893 0,0.132611 -0.12872,0.239369 -0.28862,0.239369 h -0.95235 c -0.1599,0 -0.28862,-0.106758 -0.28862,-0.239369 -2e-5,-1.710631 -9e-5,-3.421261 -9e-5,-5.131893 z m -7.93752,0 h 1.52978 c -2e-5,1.710632 -6e-5,3.421262 -9e-5,5.131893 0,0.132611 -0.12873,0.239369 -0.28863,0.239369 h -0.95235 c -0.15989,0 -0.28862,-0.106758 -0.28862,-0.239369 -2e-5,-1.710631 -9e-5,-3.421261 -9e-5,-5.131893 z m 2.64584,0 h 1.52977 c -1e-5,1.710632 -5e-5,3.421262 -8e-5,5.131893 0,0.132611 -0.12873,0.239369 -0.28863,0.239369 h -0.95235 c -0.15989,0 -0.28862,-0.106758 -0.28862,-0.239369 -2e-5,-1.710631 -9e-5,-3.421261 -9e-5,-5.131893 z" />
+<svg width="72" height="72" viewBox="0 0 19.05 19.05" version="1.1" id="svg19813" xmlns="http://www.w3.org/2000/svg">
+    <g id="Symbol">
+        <path style="fill:#000;stroke:none;stroke-width:440.514;stop-color:#000" id="background" d="M0 0h19.05v19.05H0z"/>
+        <text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:400;font-stretch:normal;font-size:10.5833px;line-height:1.25;font-family:'Zombie Holocaust';-inkscape-font-specification:'Zombie Holocaust';letter-spacing:0;word-spacing:0;fill:#000;fill-opacity:1;stroke:none;stroke-width:.264583" x="25.152" y="5.182" id="text45767"/>
+        <g id="g832-5" transform="matrix(0 .68503 -.56406 0 57.74 -64.925)">
+            <path id="path10442-0" style="fill:#fff;fill-opacity:.749186;stroke:#000;stroke-width:.314101;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stop-color:#000" d="M115.305 88.668h2.626v8.27c0 .213-.221.385-.496.385h-1.634c-.275 0-.496-.172-.496-.386v-8.269zm-2.646 0h2.626v8.27c0 .213-.221.385-.495.385h-1.635c-.275 0-.496-.172-.496-.386v-8.269zm-2.646 0h2.626v8.27c0 .213-.22.385-.495.385h-1.635c-.275 0-.496-.172-.496-.386v-8.269zm-2.646 0h2.626v8.27c0 .213-.22.385-.495.385h-1.635c-.274 0-.495-.172-.495-.386v-8.269zm-2.645 0h2.626v8.27c0 .213-.222.385-.496.385h-1.635c-.274 0-.495-.172-.495-.386v-8.269zm-2.646 0h2.626v8.27c0 .213-.221.385-.496.385h-1.635c-.274 0-.495-.172-.495-.386v-8.269zm-2.646 0h2.626v8.27c0 .213-.221.385-.496.385h-1.634c-.275 0-.496-.172-.496-.386v-8.269z"/>
+            <path id="path10940-3" style="fill:#000;fill-opacity:1;stroke:#000;stroke-width:.138864;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stop-color:#000" d="M114.55 88.668h1.529V93.8c0 .133-.129.24-.289.24h-.952c-.16 0-.289-.107-.289-.24v-5.132zm-2.647 0h1.53V93.8c0 .133-.129.24-.289.24h-.952c-.16 0-.289-.107-.289-.24v-5.132zm-2.646 0h1.53V93.8c0 .133-.129.24-.288.24h-.953c-.16 0-.288-.107-.288-.24v-5.132zm-7.937 0h1.53V93.8c0 .133-.13.24-.289.24h-.952c-.16 0-.289-.107-.289-.24v-5.132zm2.646 0h1.53V93.8c0 .133-.13.24-.29.24h-.951c-.16 0-.29-.107-.29-.24v-5.132z"/>
+        </g>
     </g>
-  </g>
-  <g
-     inkscape:groupmode="layer"
-     id="Inc"
-     inkscape:label="Inc"
-     style="display:none">
-    <g
-       id="g88027"
-       transform="matrix(0.90271006,0,0,0.90271006,-68.733276,-71.764117)">
-      <ellipse
-         style="fill:#848484;fill-opacity:0.223529;stroke:#848484;stroke-width:0.749964;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;stop-color:#000000"
-         id="path54861"
-         cx="91.72126"
-         cy="90.050041"
-         rx="3.7283847"
-         ry="3.7283871" />
-      <g
-         id="g87858"
-         transform="matrix(0.98630256,0,0,0.98630134,-11.334939,1.2009482)"
-         style="stroke-width:0.760416;stroke-miterlimit:4;stroke-dasharray:none">
-        <path
-           style="font-variation-settings:normal;opacity:1;fill:none;fill-opacity:1;stroke:#848484;stroke-width:0.760416;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;stop-opacity:1"
-           d="m 104.48741,87.66879 v 4.828646"
-           id="path87655" />
-        <path
-           style="font-variation-settings:normal;opacity:1;fill:none;fill-opacity:1;stroke:#848484;stroke-width:0.760416;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;stop-opacity:1"
-           d="m 106.90173,90.083113 h -4.82864"
-           id="path87774" />
-      </g>
+    <g id="Inc" style="display:none">
+        <g id="g88027" transform="translate(-68.733 -71.764) scale(.90271)">
+            <circle style="fill:#848484;fill-opacity:.223529;stroke:#848484;stroke-width:.749964;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;stop-color:#000" id="path54861" cx="91.721" cy="90.05" r="3.728"/>
+            <g id="g87858" transform="translate(-11.335 1.2) scale(.9863)" style="stroke-width:.760416;stroke-miterlimit:4;stroke-dasharray:none">
+                <path style="font-variation-settings:normal;opacity:1;fill:none;fill-opacity:1;stroke:#848484;stroke-width:.760416;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000;stop-opacity:1" d="M104.487 87.669v4.828" id="path87655"/>
+                <path style="font-variation-settings:normal;opacity:1;fill:none;fill-opacity:1;stroke:#848484;stroke-width:.760416;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000;stop-opacity:1" d="M106.902 90.083h-4.829" id="path87774"/>
+            </g>
+        </g>
     </g>
-  </g>
-  <g
-     inkscape:groupmode="layer"
-     id="Dec"
-     inkscape:label="Dec"
-     style="display:none">
-    <g
-       id="g50281"
-       transform="matrix(0.90271006,0,0,0.90271006,-68.733276,-71.764117)">
-      <ellipse
-         style="fill:#848484;fill-opacity:0.223529;stroke:#848484;stroke-width:0.749964;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;stop-color:#000000"
-         id="ellipse50273"
-         cx="91.72126"
-         cy="90.050041"
-         rx="3.7283847"
-         ry="3.7283871" />
-      <g
-         id="g50279"
-         transform="matrix(0.98630256,0,0,0.98630134,-11.334939,1.2009482)"
-         style="stroke-width:0.760416;stroke-miterlimit:4;stroke-dasharray:none">
-        <path
-           style="font-variation-settings:normal;opacity:1;fill:none;fill-opacity:1;stroke:#848484;stroke-width:0.760416;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000000;stop-opacity:1"
-           d="m 106.90173,90.083113 h -4.82864"
-           id="path50277" />
-      </g>
+    <g id="Dec" style="display:none">
+        <g id="g50281" transform="translate(-68.733 -71.764) scale(.90271)">
+            <circle style="fill:#848484;fill-opacity:.223529;stroke:#848484;stroke-width:.749964;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;stop-color:#000" id="ellipse50273" cx="91.721" cy="90.05" r="3.728"/>
+            <g id="g50279" transform="translate(-11.335 1.2) scale(.9863)" style="stroke-width:.760416;stroke-miterlimit:4;stroke-dasharray:none">
+                <path style="font-variation-settings:normal;opacity:1;fill:none;fill-opacity:1;stroke:#848484;stroke-width:.760416;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;stop-color:#000;stop-opacity:1" d="M106.902 90.083h-4.829" id="path50277"/>
+            </g>
+        </g>
     </g>
-  </g>
-  <g
-     inkscape:groupmode="layer"
-     id="dB"
-     inkscape:label="dB"
-     style="display:inline">
-    <text
-       xml:space="preserve"
-       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;line-height:1.25;font-family:'Zombie Holocaust';-inkscape-font-specification:'Zombie Holocaust';text-align:end;letter-spacing:-0.454728px;word-spacing:0px;text-anchor:end;fill:#848484;fill-opacity:1;stroke:none;stroke-width:0.180282"
-       x="18.305105"
-       y="10.71529"
-       id="text46773"><tspan
-         sodipodi:role="line"
-         id="tspan46771"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.93889px;font-family:Verdana;-inkscape-font-specification:Verdana;text-align:end;text-anchor:end;fill:#848484;fill-opacity:1;stroke-width:0.180282"
-         x="17.850378"
-         y="10.71529">$(x)</tspan></text>
-    <text
-       xml:space="preserve"
-       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.23333px;line-height:1.25;font-family:'Zombie Holocaust';-inkscape-font-specification:'Zombie Holocaust';text-align:center;letter-spacing:-0.454728px;word-spacing:0px;text-anchor:middle;fill:#848484;fill-opacity:1;stroke:none;stroke-width:0.180282"
-       x="15.625822"
-       y="14.557917"
-       id="text36119"><tspan
-         sodipodi:role="line"
-         id="tspan36117"
-         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:4.23333px;font-family:Verdana;-inkscape-font-specification:Verdana;text-align:center;text-anchor:middle;fill:#848484;fill-opacity:1;stroke-width:0.180282"
-         x="15.398458"
-         y="14.557917">dB</tspan></text>
-  </g>
+    <g id="dB" style="display:inline">
+        <text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:400;font-stretch:normal;font-size:4.93889px;line-height:1.25;font-family:'Zombie Holocaust';-inkscape-font-specification:'Zombie Holocaust';text-align:end;letter-spacing:-.454728px;word-spacing:0;text-anchor:end;fill:#848484;fill-opacity:1;stroke:none;stroke-width:.180282" x="18.305" y="10.715" id="text46773"><tspan id="tspan46771" style="font-style:normal;font-variant:normal;font-weight:400;font-stretch:normal;font-size:4.93889px;font-family:Verdana;-inkscape-font-specification:Verdana;text-align:end;text-anchor:end;fill:#848484;fill-opacity:1;stroke-width:.180282" x="17.85" y="10.715">$(x)</tspan></text>
+        <text xml:space="preserve" style="font-style:normal;font-variant:normal;font-weight:400;font-stretch:normal;font-size:4.23333px;line-height:1.25;font-family:'Zombie Holocaust';-inkscape-font-specification:'Zombie Holocaust';text-align:center;letter-spacing:-.454728px;word-spacing:0;text-anchor:middle;fill:#848484;fill-opacity:1;stroke:none;stroke-width:.180282" x="15.626" y="14.558" id="text36119"><tspan id="tspan36117" style="font-style:normal;font-variant:normal;font-weight:400;font-stretch:normal;font-size:4.23333px;font-family:Verdana;-inkscape-font-specification:Verdana;text-align:center;text-anchor:middle;fill:#848484;fill-opacity:1;stroke-width:.180282" x="15.398" y="14.558">dB</tspan></text>
+    </g>
 </svg>

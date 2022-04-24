@@ -1,8 +1,13 @@
-{
-    plugins: extendDefaultPlugins([
-      {
-        name: 'cleanupIDs',
-        active: false,
-      }
-    ])
-  }
+module.exports = {
+  plugins: [
+    {
+      name: 'preset-default',
+      params: {
+        overrides: {
+          cleanupIDs: false,
+          removeHiddenElems: false,
+        },
+      },
+    },
+  ],
+};
