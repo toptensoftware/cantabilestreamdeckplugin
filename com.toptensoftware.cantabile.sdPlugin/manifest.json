@@ -188,6 +188,18 @@
     ],
     "Profiles": [
 		{
+			"Name": "Profiles/Cantabile", 
+			"ReadOnly": false,
+			"DeviceType": 0,
+            "DontAutoSwitchWhenInstalled": false
+		},
+		{
+			"Name": "Profiles/Cantabile XL", 
+			"ReadOnly": false,
+			"DeviceType": 2,
+            "DontAutoSwitchWhenInstalled": false
+		},
+		{
 			"Name": "Profiles/Cantabile Choose State", 
 			"ReadOnly": true,
 			"DeviceType": 0,
