@@ -63,7 +63,7 @@ function appActionsAction(json)
         // Connect
         if (settings.action == "liveMode")
         {
-            let watch = C.bindings.watch("global.view.liveMode", null, null, value =>
+            watch = C.bindings.watch("global.view.liveMode", null, null, value =>
             {
                 isLiveMode = value;
                 updateImage();
