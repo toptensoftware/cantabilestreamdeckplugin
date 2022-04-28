@@ -13,7 +13,7 @@ function sdImage(context)
             if (this.disabled)
             {
                 if (!params) params = {};
-                params["</svg>"] = '<rect style="fill:#000000;opacity:.90" x="0" y="0" width="20" height="20" /></svg>';
+                params["</svg>"] = '<rect style="fill:#000000;opacity:.75" x="0" y="0" width="20" height="20" /></svg>';
             }
 
             if (params !== undefined)
