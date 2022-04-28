@@ -40,6 +40,7 @@ function recordAction(json)
             {
                 // Short press, toggle recording on/off
                 clearTimeout(longHoldTimeout);
+                longHoldTimeout = null;
                 C.bindings.invoke("global.recorder.toggleRecording");
             }
         },
