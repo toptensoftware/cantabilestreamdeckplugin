@@ -43,6 +43,20 @@
             "UUID": "com.toptensoftware.cantabile.gaincontrols"
         },
         {
+            "Icon": "images/actionMediaPlayer",
+            "Name": "Media Player Controls",
+            "PropertyInspectorPath": "propertyinspector/mediaPlayer.html",
+            "States": 
+            [
+                {
+                    "Image": "images/blank"
+                }
+            ],
+            "SupportedInMultiActions": true,
+            "Tooltip": "Control media players",
+            "UUID": "com.toptensoftware.cantabile.mediaplayer"
+        },
+        {
             "Icon": "images/actionMetronome",
             "Name": "Metronome",
             "PropertyInspectorPath": "propertyinspector/metronome.html",

@@ -1,0 +1,52 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <title>Cantabile Property Inspector - Media Player</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../common/css/sdpi.css">
+</head>
+
+<body>
+    <div class="sdpi-wrapper hidden">
+
+        <div type="select" class="sdpi-item">
+            <div class="sdpi-item-label">Action</div>
+            <select class="sdpi-item-value select" data-setting="action">
+                <option value="play">Play</option>
+                <option value="pause">Pause</option>
+                <option value="stop">Stop</option>
+                <option value="playPause">Play/Pause (long press Stop)</option>
+                <option value="playStop">Play/Stop (long press Pause)</option>
+                <option value="nextMarker">Next Marker</option>
+                <option value="previousMarker">Previous Marker</option>
+                <option value="fastForwardSpeed1">Fast Forward (Speed 1)</option>
+                <option value="rewindSpeed1">Rewind (Speed 1)</option>
+                <option value="fastForwardSpeed2">Fast Forward (Speed 2)</option>
+                <option value="rewindSpeed2">Rewind (Speed 2)</option>
+            </select>
+        </div>
+
+        <div class="sdpi-item">
+            <div class="sdpi-item-label">Media Player Index</div>
+            <input class="sdpi-item-value" type="number" value="1" data-setting="mediaPlayerIndex">
+        </div>
+
+        <div type="color" class="sdpi-item">
+            <div class="sdpi-item-label">Back Color</div>
+            <input type="color" class="sdpi-item-value" value="#000000" data-setting="backColor">
+        </div>
+
+        <div type="color" class="sdpi-item">
+            <div class="sdpi-item-label">Fore Color</div>
+            <input type="color" class="sdpi-item-value" value="#848484" data-setting="foreColor">
+        </div>
+
+    </div>
+
+    <script src="../common/common.js"></script>
+    <script src="pi.js"></script>
+
+</body>
+
+</html>
