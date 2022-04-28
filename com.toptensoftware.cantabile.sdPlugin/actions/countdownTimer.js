@@ -144,6 +144,7 @@ function countdownTimerAction(json)
                 //  - when finished, reset
                 //  - otherwise toggle between running and paused
                 clearTimeout(longHoldTimeout);
+                longHoldTimeout = null;
                 if (timerState == 3)
                     C.bindings.invoke("global.countdownTimer.stop");
                 else
