@@ -6,6 +6,7 @@ function appActionsAction(json)
     let watching;
     let isLiveMode = false;
     let attemptingEngineStart = false;
+    let longHoldTimeout = false;
 
     function updateImage()
     {
@@ -99,6 +100,8 @@ function appActionsAction(json)
                         // reset the fake busy state after 3 seconds
                         setTimeout(updateImage, 3000);
                     }
+                    else if (settings.requireLongPress)
+                        break;
                     C.engine.startStop();
                     break;
 
@@ -142,6 +145,24 @@ function appActionsAction(json)
                     C.bindings.invoke(settings.bindingPoint, value, indicies, param);
                     break;
             }
+
+            if (longHoldTimeout)
+            {
+                clearTimeout(longHoldTimeout);
+                longHoldTimeout = null;
+            }
+
+        },
+        onKeyDown: function (jsonEvent)
+        {
+            if (settings.action == "powerButton" && settings.requireLongPress && C.state == "connected")
+            {
+                longHoldTimeout = setTimeout(function() {
+                    // Long press, toggle auto-record on/off
+                    longHoldTimeout = null;
+                    C.engine.stop();
+                }, 1000);
+            }
         },
         onDidReceiveSettings: function (jsonEvent)
         {
@@ -149,6 +170,7 @@ function appActionsAction(json)
                 action: "powerButton",
                 backColor: "#000000",
                 foreColor: "#848484",
+                requireLongPress: false,
             });
 
             startWatching();

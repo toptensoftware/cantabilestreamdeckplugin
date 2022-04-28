@@ -63,6 +63,17 @@
 
         <div class="sdpi-item"  data-show="settings.action == 'powerButton'">
             <div class="sdpi-item-label empty"></div>
+            <div class="sdpi-item-value">
+                <div class="sdpi-item-child">
+                    <input id="requireLongPress" type="checkbox" data-setting='requireLongPress'>
+                    <label for="requireLongPress" class="sdpi-item-label"><span></span>Require long press to power off</label>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="sdpi-item"  data-show="settings.action == 'powerButton'">
+            <div class="sdpi-item-label empty"></div>
             <button onclick="openConnectionSettings()" class="sdpi-item-value">Connection Settings</button>
         </div>
 
