@@ -44,7 +44,7 @@ function stringExpressionAction(json)
         },
         onConnectionStateChanged: function()
         {
-            updateImage();
+            onText("-");
         }
     }
 }
