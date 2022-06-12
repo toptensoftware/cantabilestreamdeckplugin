@@ -299,6 +299,7 @@ function statesAction(json)
         if (settings.action == "nextPage")
         {
             C.songStates.on('changed', updatePageInfo);
+            C.songStates.on('reload', () => updatePageInfo(true));
             C.songStates.on('currentStateChanged', onCurrentStateChanged);
             updatePageInfo();
             isPageController = true;
