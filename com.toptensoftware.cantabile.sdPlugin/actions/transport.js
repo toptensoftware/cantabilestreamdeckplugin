@@ -11,17 +11,17 @@ function transportAction(json)
         switch (settings.action)
         {
             case "play":
-                symbol = "play";
+                symbol = "transport_play";
                 foreColor = C.transport.state == "playing" ? "#00FF00" : settings.foreColor;
                 break;
 
             case "pause":
-                symbol = "pause";
+                symbol = "transport_pause";
                 foreColor = C.transport.state == "paused" ? "#FF5500" : settings.foreColor;
                 break;
 
             case "stop":
-                symbol = "stop";
+                symbol = "transport_stop";
                 break;
 
             case "playPause":
@@ -29,24 +29,34 @@ function transportAction(json)
                 switch (C.transport.state)
                 {
                     case "playing":
-                        symbol = "play";
+                        symbol = "transport_play";
                         foreColor = "#00FF00";
                         break;
 
                     case "paused":
-                        symbol = "pause";
+                        symbol = "transport_pause";
                         foreColor = "#FF5500";
                         break;
 
                     case "stopped":
-                        symbol = "play";
+                        symbol = "transport_play";
                         break;
                 }
                 break;
+
+            case "loopCycleModes":
+            case "loopAutoBreak":
+            case "loopAutoLoopOnce":
+            case "loopAutoLoop":
+            case "loopBreakLoopOnce":
+            case "loopBreakLoop":
+                symbol = "loopmode_" + C.transport.loopMode;
+                break;
+
         }
 
         image.disabled = C.state != "connected";
-        image.setSvg(`images/transport_${symbol}.svg`, {
+        image.setSvg(`images/${symbol}.svg`, {
             "#background.fill": settings.backColor,
             "#848484": foreColor,
         });
@@ -63,11 +73,13 @@ function transportAction(json)
         stopWatching();
 
         C.transport.on('stateChanged', onStateChanged);
+        C.transport.on('loopStateChanged', onStateChanged);
     }
 
     function stopWatching()
     {
         C.transport.off('stateChanged', onStateChanged);
+        C.transport.off('loopStateChanged', onStateChanged);
     }
 
     function wantsLongPress()
@@ -76,7 +88,9 @@ function transportAction(json)
         {
             case "playPause":
             case "playStop":
-                return true;
+            case "loopBreakLoopOnce":
+            case "loopBreakLoop":
+                        return true;
         }
         return false;
     }
@@ -90,6 +104,13 @@ function transportAction(json)
             case "stop": C.transport.stop(); break;
             case "playPause": C.transport.togglePlayPause(); break;
             case "playStop": C.transport.togglePlayStop(); break;
+            case "loopCycleModes": C.transport.cycleLoopMode(); break;
+            case "loopAutoBreak": C.transport.loopMode = C.transport.loopMode == "auto" ? "break" : "auto"; break;
+            case "loopAutoLoopOnce": C.transport.loopMode = C.transport.loopMode == "auto" ? "loopOnce" : "auto"; break;
+            case "loopAutoLoop": C.transport.loopMode = C.transport.loopMode == "auto" ? "loop" : "auto"; break;
+            case "loopBreakLoopOnce": C.transport.loopMode = C.transport.loopMode == "break" ? "loopOnce" : "break"; break;
+            case "loopBreakLoop": C.transport.loopMode = C.transport.loopMode == "break" ? "loop" : "break"; break;
+                break;
         }
     }
 
@@ -99,6 +120,8 @@ function transportAction(json)
         {
             case "playPause": C.transport.stop(); break;
             case "playStop": C.transport.pause(); break;
+            case "loopBreakLoopOnce": C.transport.loopMode = "auto"; break;
+            case "loopBreakLoop": C.transport.loopMode = "auto"; break;
         }
     }
 

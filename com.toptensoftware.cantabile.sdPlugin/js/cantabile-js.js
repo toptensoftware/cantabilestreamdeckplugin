@@ -2906,7 +2906,7 @@ var OnscreenKeyboard = function (_EndPoint) {
    *         console.log(value);
    *     });
    *     
-   * 	   // The "onscreenKeyboard" end point must be opened before callbacks will happen
+   *     // The "onscreenKeyboard" end point must be opened before callbacks will happen
    *     C.onscreenKeyboard.open();
    *     
    *     /// later, stop listening
@@ -2940,24 +2940,27 @@ var OnscreenKeyboard = function (_EndPoint) {
 		/**
    * Inject MIDI from the on-screen keyboard device
    * 
+   * @method injectMidi
+   * @param {object} data		An array of bytes or a MidiControllerEvent
+   * 
    * @example
    * 
    * Using a callback function:
    * 
-   * 	   // Send a note on event
+   *     // Send a note on event
    *     C.onscreenKeyboard.inject([0x90, 64, 64]);
    * 
    * @example
    * 
    * Using the MidiControllerEvent
    * 
-   * 		// Send Midi CC 23 = 127
-   *      let watcher = C.onscreenKeyboard.inject({
-   * 			channel: 0,
-   * 			kind: "controller",
-   * 			controller: 23,
-   * 			value: 127,
-   * 		});
+   *     // Send Midi CC 23 = 127
+   *     let watcher = C.onscreenKeyboard.inject({
+   *          channel: 0,
+   *          kind: "controller",
+   *          controller: 23,
+   *          value: 127,
+   *     });
    *
    */
 
@@ -3618,6 +3621,18 @@ var SongStates = function (_EndPoint) {
 		}
 
 		/**
+   * The set list program number of the song (or -1 if not in set list, or not set)
+   * @property name
+   * @type {Number}
+   */
+
+	}, {
+		key: 'pr',
+		get: function get() {
+			return this._data ? this._data.pr : null;
+		}
+
+		/**
    * The name of the current song state
    * @property currentState
    * @type {String}
@@ -4037,6 +4052,7 @@ var Transport = function (_EndPoint) {
         key: '_onOpen',
         value: function _onOpen() {
             this.emit('stateChanged');
+            this.emit('loopStateChanged');
             this.emit('timeSignatureChanged');
             this.emit('tempoChanged');
         }
@@ -4044,6 +4060,7 @@ var Transport = function (_EndPoint) {
         key: '_onClose',
         value: function _onClose() {
             this.emit('stateChanged');
+            this.emit('loopStateChanged');
             this.emit('timeSignatureChanged');
             this.emit('tempoChanged');
         }
@@ -4091,11 +4108,23 @@ var Transport = function (_EndPoint) {
             this._data.tempo = data.tempo;
             this.emit('tempoChanged');
         }
+    }, {
+        key: '_onEvent_loopStateChanged',
+        value: function _onEvent_loopStateChanged(data) {
+            /**
+             * Fired when the current loop state, iteration or count has changed
+             *
+             * @event loopStateChanged
+             */
+
+            Object.assign(this._data, data);
+            this.emit('loopStateChanged');
+        }
 
         /**
-         * Starts transport playback
-         * @method play
-         */
+        * Starts transport playback
+        * @method play
+        */
 
     }, {
         key: 'play',
@@ -4168,6 +4197,33 @@ var Transport = function (_EndPoint) {
         value: function stop() {
             if (this.state != "stopped") this.post("/stop", {});
         }
+
+        /**
+         * Stops the master transport
+         * @method stop
+         */
+
+    }, {
+        key: 'cycleLoopMode',
+        value: function cycleLoopMode() {
+            switch (this.loopMode) {
+                case "auto":
+                    this.loopMode = "break";
+                    break;
+
+                case "break":
+                    this.loopMode = "loopOnce";
+                    break;
+
+                case "loopOnce":
+                    this.loopMode = "loop";
+                    break;
+
+                case "loop":
+                    this.loopMode = "auto";
+                    break;
+            }
+        }
     }, {
         key: 'state',
         get: function get() {
@@ -4231,6 +4287,54 @@ var Transport = function (_EndPoint) {
         key: 'tempo',
         get: function get() {
             return this._data ? this._data.tempo : 0;
+        }
+
+        /**
+         * Gets the current loopMode
+         * @property loopMode
+         * @type {String}
+         */
+
+    }, {
+        key: 'loopMode',
+        get: function get() {
+            return this._data ? this._data.loopMode : "none";
+        }
+
+        /**
+         * Sets the current loopMode
+         * @property loopMode
+         * @type {String}
+         */
+        ,
+        set: function set(value) {
+            if (this.loopMode == value) return;
+
+            this.post("/setLoopMode", { loopMode: value });
+        }
+
+        /**
+         * Gets the current loopCount
+         * @property loopCount
+         * @type {Number}
+         */
+
+    }, {
+        key: 'loopCount',
+        get: function get() {
+            return this._data ? this._data.loopCount : -1;
+        }
+
+        /**
+         * Gets the current loopIteration
+         * @property loopIteration
+         * @type {Number}
+         */
+
+    }, {
+        key: 'loopIteration',
+        get: function get() {
+            return this._data ? this._data.loopIteration : -1;
         }
     }]);
     return Transport;
