@@ -4,6 +4,10 @@ function mediaPlayerAction(json)
     let image = new sdImage(json.context);
     let longHoldTimeout = false;
     let state = "stopped";
+    let loopMode = "none";
+
+    let loopModeNames = ["none", "auto", "break", "loopOnce", "loop"];
+    let loopModeValues = { none: 0, auto: 1, break: 2, loopOnce: 3, loop: 4 };
 
     function updateImage()
     {
@@ -12,17 +16,17 @@ function mediaPlayerAction(json)
         switch (settings.action)
         {
             case "play":
-                symbol = "play";
+                symbol = "transport_play";
                 foreColor = state == "playing" ? "#00FF00" : settings.foreColor;
                 break;
 
             case "pause":
-                symbol = "pause";
+                symbol = "transport_pause";
                 foreColor = state == "paused" ? "#FF5500" : settings.foreColor;
                 break;
 
             case "stop":
-                symbol = "stop";
+                symbol = "transport_stop";
                 break;
 
             case "playPause":
@@ -30,41 +34,56 @@ function mediaPlayerAction(json)
                 switch (state)
                 {
                     case "playing":
-                        symbol = "play";
+                        symbol = "transport_play";
                         foreColor = "#00FF00";
                         break;
 
                     case "paused":
-                        symbol = "pause";
+                        symbol = "transport_pause";
                         foreColor = "#FF5500";
                         break;
 
                     case "stopped":
-                        symbol = "play";
+                        symbol = "transport_play";
                         break;
                 }
                 break;
 
             case "fastForwardSpeed1":
             case "fastForwardSpeed2":
-                symbol = "fastForward";
+                symbol = "transport_fastForward";
                 break;
     
             case "rewindSpeed1":
             case "rewindSpeed2":
-                symbol = "rewind";
+                symbol = "transport_rewind";
                 break;
 
+            case "loopCycleModes":
+            case "loopAutoBreak":
+            case "loopAutoLoopOnce":
+            case "loopAutoLoop":
+            case "loopBreakLoopOnce":
+            case "loopBreakLoop":
+                symbol = "loopmode_" + loopMode;
+                break;
+        
             default:
-                symbol = settings.action;
+                symbol = "transport_" + settings.action;
                 break;
         }
 
         image.disabled = C.state != "connected";
-        image.setSvg(`images/transport_${symbol}.svg`, {
+        image.setSvg(`images/${symbol}.svg`, {
             "#background.fill": settings.backColor,
             "#848484": foreColor,
         });
+    }
+
+    function onLoopModeChanged(value)
+    {
+        loopMode = loopModeNames[value];
+        updateImage();
     }
 
     // Callback from Cantabile that transport state has changed
@@ -104,15 +123,35 @@ function mediaPlayerAction(json)
         return false;
     }
 
+    function needsLoopMode()
+    {
+        switch (settings.action)
+        {
+            case "loopCycleModes":
+            case "loopAutoBreak":
+            case "loopAutoLoopOnce":
+            case "loopAutoLoop":
+            case "loopBreakLoopOnce":
+            case "loopBreakLoop":
+                return true;
+        }
+        return false;
+    }
+
     function startWatching()
     {
         stopWatching();
+
+        state = "stopped";
 
         if (needsState())
         {
             watch = C.bindings.watch("global.indexedMediaPlayer.state", [0, parseInt(settings.mediaPlayerIndex)-1], null, onStateChanged);
         }
-        state = "stopped";
+        else if (needsLoopMode())
+        {
+            watch = C.bindings.watch("global.indexedMediaPlayer.loopMode", [0, parseInt(settings.mediaPlayerIndex)-1], null, onLoopModeChanged);
+        }
     }
 
     function stopWatching()
@@ -120,6 +159,7 @@ function mediaPlayerAction(json)
         watch?.unwatch();
         watch = null;
         state = "stopped";
+        loopMode = "none";
     }
 
     function wantsLongPress()
@@ -128,6 +168,8 @@ function mediaPlayerAction(json)
         {
             case "playPause":
             case "playStop":
+            case "loopBreakLoopOnce":
+            case "loopBreakLoop":
                 return true;
         }
         return false;
@@ -163,7 +205,35 @@ function mediaPlayerAction(json)
 
     function onPress()
     {
-        C.bindings.invoke(`global.indexedMediaPlayer.${mapActionToBindingPoint()}`, null, [0, parseInt(settings.mediaPlayerIndex)-1], null);
+        switch (settings.action)
+        {
+            case "loopCycleModes":
+                C.bindings.invoke(`global.indexedMediaPlayer.cycleLoopMode`, null, [0, parseInt(settings.mediaPlayerIndex)-1], null);
+                break;
+
+            case "loopAutoBreak":
+                C.bindings.invoke(`global.indexedMediaPlayer.loopMode`, loopModeValues[loopMode == "auto" ? "break" : "auto"], [0, parseInt(settings.mediaPlayerIndex)-1], null);
+                break;
+
+            case "loopAutoLoopOnce":
+                C.bindings.invoke(`global.indexedMediaPlayer.loopMode`, loopModeValues[loopMode == "auto" ? "loopOnce" : "auto"], [0, parseInt(settings.mediaPlayerIndex)-1], null);
+                break;
+
+            case "loopAutoLoop":
+                C.bindings.invoke(`global.indexedMediaPlayer.loopMode`, loopModeValues[loopMode == "auto" ? "loop" : "auto"], [0, parseInt(settings.mediaPlayerIndex)-1], null);
+                break;
+
+            case "loopBreakLoopOnce": 
+                C.bindings.invoke(`global.indexedMediaPlayer.loopMode`, loopModeValues[loopMode == "break" ? "loopOnce" : "break"], [0, parseInt(settings.mediaPlayerIndex)-1], null);
+                break;
+
+            case "loopBreakLoop": 
+                C.bindings.invoke(`global.indexedMediaPlayer.loopMode`, loopModeValues[loopMode == "break" ? "loop" : "break"], [0, parseInt(settings.mediaPlayerIndex)-1], null);
+                break;
+
+            default:
+                C.bindings.invoke(`global.indexedMediaPlayer.${mapActionToBindingPoint()}`, null, [0, parseInt(settings.mediaPlayerIndex)-1], null);
+        }
     }
 
     function onLongPress()
@@ -176,6 +246,11 @@ function mediaPlayerAction(json)
 
             case "playStop":
                 C.bindings.invoke(`global.indexedMediaPlayer.pause`, null, [0, parseInt(settings.mediaPlayerIndex)-1], null);
+                break;
+
+            case "loopBreakLoopOnce": 
+            case "loopBreakLoop": 
+                C.bindings.invoke(`global.indexedMediaPlayer.loopMode`, loopModeValues["auto"], [0, parseInt(settings.mediaPlayerIndex)-1], null);
                 break;
         }
     }
