@@ -308,7 +308,7 @@ function setlistAction(json)
         // and monitor Cantabile for changes
         if (settings.action == "nextPage")
         {
-            C.setList.on('changed', updatePageInfo);
+            C.setList.on('changed', () => updatePageInfo(true));
             C.setList.on('currentSongChanged', onCurrentSongChanged);
             updatePageInfo();
             isPageController = true;
@@ -340,6 +340,8 @@ function setlistAction(json)
             C.application.on('changed', onAppColorsChanged);
             C.song.on('changed', onSongChanged);
         }
+
+        onSongChanged();
 
         // Open the set list
         watching = true;
