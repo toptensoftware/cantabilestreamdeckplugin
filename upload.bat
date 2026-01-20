@@ -1,1 +1,1 @@
-scp .\Release\com.toptensoftware.cantabile.streamDeckPlugin www@cantabilesoftware.com:/var/www/download.cantabilesoftware.com/
+scp .\Release\com.toptensoftware.cantabile.streamDeckPlugin cantabile:./cantabile/data/download/
