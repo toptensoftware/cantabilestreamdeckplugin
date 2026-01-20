@@ -114,7 +114,7 @@ function midiAction(json)
         }
         else
         {
-            isActive = value == settings.pressedValue;
+            isActive = value == (settings.pressedValue == "" ? maxControllerValue() : 127);
         }
         updateImage();
     }
